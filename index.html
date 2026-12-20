@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WEBCRAFT.STUDIO — Digital Experience</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#05070c;color:#f4f7ff;font-family:Arial,sans-serif}
+header{height:85px;padding:0 8%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #182638}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px;color:#62e5ff}
+.logo span{color:white}
+nav a{color:#aab5c5;text-decoration:none;margin-left:28px;font-size:13px}
+nav a:hover{color:#62e5ff}
+.hero{min-height:720px;padding:145px 8%;background:radial-gradient(ellipse at 80% 35%,#10314b 0%,transparent 55%)}
+.tag{color:#62e5ff;letter-spacing:5px;font-size:11px}
+h1{font-size:clamp(55px,10vw,112px);line-height:.98;margin:35px 0;font-weight:900;letter-spacing:-5px}
+h1 span{color:#62e5ff;text-shadow:0 0 35px #159bcf}
+.hero p{color:#9ba9bd;max-width:470px;line-height:1.9;font-size:15px}
+.btn{display:inline-block;margin-top:35px;padding:18px 30px;background:#62e5ff;color:#061019;text-decoration:none;font-size:12px;font-weight:bold;letter-spacing:2px;transition:.3s}
+.btn:hover{box-shadow:0 0 30px #62e5ff;transform:translateY(-3px)}
+section{padding:110px 8%}
+.heading{font-size:clamp(32px,5vw,48px);margin:18px 0 50px}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#0d1420;border:1px solid #1c3045;padding:38px;transition:.3s}
+.card:hover{border-color:#62e5ff;transform:translateY(-6px)}
+.number{color:#62e5ff;font-size:12px;letter-spacing:2px}
+.card h3{margin:25px 0 15px;font-size:22px}
+.card p,.project p{color:#91a0b4;line-height:1.8;font-size:14px}
+.projects{background:#090e17}
+.project{background:linear-gradient(120deg,#102338,#111722);padding:50px;border:1px solid #254158}
+.project h3{font-size:42px;color:#62e5ff;margin:20px 0}
+.project a{color:#62e5ff;display:inline-block;margin-top:25px;text-decoration:none}
+.about{background:#080c14}
+.about p{max-width:650px;color:#9ba9bd;line-height:2;font-size:16px}
+.contact{text-align:center;background:radial-gradient(ellipse at center,#102c43,#05070c 70%)}
+.contact p{color:#9ba9bd;margin-top:20px;line-height:1.8}
+footer{padding:35px 8%;border-top:1px solid #182536;display:flex;justify-content:space-between;gap:15px;color:#718096;font-size:12px}
+@media(max-width:700px){
+nav{display:none}
+.hero{padding-top:120px;min-height:620px}
+.services{grid-template-columns:1fr}
+section{padding:80px 7%}
+h1{letter-spacing:-2px}
+footer{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">WEBCRAFT<span>.</span></div>
+<nav>
+<a href="#services">УСЛУГИ</a>
+<a href="#projects">ПРОЕКТЫ</a>
+<a href="#about">О НАС</a>
+<a href="#contact">КОНТАКТЫ</a>
+</nav>
+</header>
+
+<main>
+<div class="hero">
+<div class="tag">INDEPENDENT DIGITAL STUDIO / 2026</div>
+<h1>WE CREATE<br><span>DIGITAL</span><br>FUTURE.</h1>
+<p>Создаём современные сайты, которые превращают идеи в цифровые продукты. Уникальный дизайн, технологии и креатив в одном пространстве.</p>
+<a class="btn" href="#projects">НАШИ ПРОЕКТЫ ↗</a>
+</div>
+
+<section id="services">
+<div class="tag">WHAT WE DO</div>
+<h2 class="heading">Что мы создаём.</h2>
+<div class="services">
+<div class="card">
+<div class="number">01 / DESIGN</div>
+<h3>Web Design</h3>
+<p>Современные интерфейсы, уникальный стиль и продуманная структура.</p>
+</div>
+<div class="card">
+<div class="number">02 / DEVELOPMENT</div>
+<h3>Development</h3>
+<p>Быстрые и адаптивные сайты для смартфонов и компьютеров.</p>
+</div>
+<div class="card">
+<div class="number">03 / LAUNCH</div>
+<h3>Launch</h3>
+<p>Подготовка проекта и публикация сайта в интернете.</p>
+</div>
+</div>
+</section>
+
+<section class="projects" id="projects">
+<div class="tag">SELECTED WORK</div>
+<h2 class="heading">Наши проекты.</h2>
+<div class="project">
+<div class="tag">01 / RESTAURANT WEBSITE</div>
+<h3>NOIR.</h3>
+<p>Демонстрационный сайт ресторана с тёмной эстетикой и элегантным дизайном.</p>
+<a href="https://noir-restaurant-puce.vercel.app" target="_blank">ОТКРЫТЬ ПРОЕКТ ↗</a>
+</div>
+</section>
+
+<section class="about" id="about">
+<div class="tag">WHO WE ARE</div>
+<h2 class="heading">Идеи становятся цифровыми.</h2>
+<p>WEBCRAFT.STUDIO — независимая веб-студия. Мы экспериментируем с дизайном и технологиями, создавая современные цифровые решения для бизнеса.</p>
+</section>
+
+<section class="contact" id="contact">
+<div class="tag">LET'S BUILD SOMETHING</div>
+<h2 class="heading">Есть идея?</h2>
+<p>Давайте превратим её в цифровой продукт.<br>Свяжитесь с нами в Instagram.</p>
+<a class="btn" href="https://www.instagram.com/" target="_blank">CONTACT US ↗</a>
+</section>
+</main>
+
+<footer>
+<div class="logo">WEBCRAFT.</div>
+<div>DIGITAL DESIGN & DEVELOPMENT</div>
+<div>© 2026 WEBCRAFT.STUDIO</div>
+</footer>
+</body>
+</html>
