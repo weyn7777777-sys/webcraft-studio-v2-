@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -6,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#05070c">
 <title>WEBCRAFT.STUDIO — Digital Experience</title>
+<meta name="description" content="WEBCRAFT.STUDIO — создание современных сайтов для бизнеса.">
 
 <script>
 window.va = window.va || function () {
@@ -76,6 +76,26 @@ section{padding:100px 8%}
 .price-card li::before{content:"✦ ";color:#00c8ff}
 .price-card .btn{text-align:center;width:100%}
 
+/* CALCULATOR */
+.calculator{background:#080d16}
+.calculator-wrap{max-width:1000px;margin:45px auto 0}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.calc-group{padding:25px;background:#0b1420;border:1px solid #172b40;border-radius:9px}
+.calc-group h3{font-size:17px;margin-bottom:18px}
+.calc-option{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px;margin-top:9px;border:1px solid #1b3045;border-radius:6px;cursor:pointer;transition:.25s;color:#b9c7d8}
+.calc-option:hover{border-color:#00c8ff;background:#0b1c2b}
+.calc-option:has(input:checked){border-color:#00c8ff;background:#092235;color:white}
+.calc-option input{accent-color:#00c8ff;width:17px;height:17px;flex-shrink:0}
+.calc-option span{font-size:14px}
+.calc-option strong{color:#00c8ff;font-size:13px;white-space:nowrap}
+.calc-total{margin-top:25px;padding:30px;background:linear-gradient(120deg,#0b2538,#0b1420);border:1px solid #00c8ff55;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.calc-total p{color:#91a2b7;font-size:13px;margin-bottom:10px}
+.calc-total strong{font-size:clamp(30px,5vw,43px);color:#00c8ff}
+.calc-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.calc-reset{background:transparent;color:#9eafc3;border:1px solid #30445a;padding:15px 20px;border-radius:5px;cursor:pointer;transition:.3s}
+.calc-reset:hover{border-color:#00c8ff;color:white}
+.calc-note{font-size:12px;color:#71849a;margin-top:20px;line-height:1.7}
+
 /* PROJECTS */
 .projects{background:#05070c}
 .project{margin-top:40px;padding:35px;border:1px solid #16344b;border-radius:12px;background:linear-gradient(120deg,#0b1927,#080d16);display:flex;justify-content:space-between;align-items:center;gap:20px}
@@ -118,6 +138,10 @@ section{padding:75px 6%}
 .hero h1{letter-spacing:-2px}
 .btn-outline{margin:12px 0 0}
 .price-value{font-size:34px}
+.calc-grid{grid-template-columns:1fr}
+.calc-total{align-items:flex-start;flex-direction:column}
+.calc-actions{width:100%}
+.calc-actions .btn,.calc-actions .calc-reset{width:100%;text-align:center;margin:0}
 }
 </style>
 </head>
@@ -136,6 +160,7 @@ section{padding:75px 6%}
   <nav id="nav">
     <a href="#services">Услуги</a>
     <a href="#pricing">Цены</a>
+    <a href="#calculator">Калькулятор</a>
     <a href="#projects">Проекты</a>
     <a href="#about">О нас</a>
     <a href="#contact">Контакты</a>
@@ -177,7 +202,6 @@ section{padding:75px 6%}
   </div>
 </section>
 
-<!-- PRICING -->
 <section class="pricing" id="pricing">
   <div class="section-tag">OUR PRICING</div>
   <h2 class="section-title">Выберите свой тариф.</h2>
@@ -222,9 +246,122 @@ section{padding:75px 6%}
   </div>
 </section>
 
+<!-- CALCULATOR -->
+<section class="calculator" id="calculator">
+  <div class="section-tag">PROJECT CALCULATOR</div>
+  <h2 class="section-title">Рассчитайте стоимость.</h2>
+  <p class="section-text">Соберите свой проект и узнайте предварительную стоимость разработки.</p>
+
+  <div class="calculator-wrap">
+
+    <div class="calc-grid">
+
+      <div class="calc-group">
+        <h3>01 / Тип сайта</h3>
+
+        <label class="calc-option">
+          <span><input type="radio" name="site" value="5000" checked> Лендинг</span>
+          <strong>5 000 ₽</strong>
+        </label>
+
+        <label class="calc-option">
+          <span><input type="radio" name="site" value="10000"> Сайт компании</span>
+          <strong>10 000 ₽</strong>
+        </label>
+
+        <label class="calc-option">
+          <span><input type="radio" name="site" value="8000"> Портфолио</span>
+          <strong>8 000 ₽</strong>
+        </label>
+
+        <label class="calc-option">
+          <span><input type="radio" name="site" value="20000"> Индивидуальный проект</span>
+          <strong>20 000 ₽</strong>
+        </label>
+      </div>
+
+      <div class="calc-group">
+        <h3>02 / Уровень дизайна</h3>
+
+        <label class="calc-option">
+          <span><input type="radio" name="design" value="0" checked> Стандартный</span>
+          <strong>Бесплатно</strong>
+        </label>
+
+        <label class="calc-option">
+          <span><input type="radio" name="design" value="5000"> Premium-дизайн</span>
+          <strong>+5 000 ₽</strong>
+        </label>
+      </div>
+
+      <div class="calc-group">
+        <h3>03 / Анимации</h3>
+
+        <label class="calc-option">
+          <span><input type="radio" name="animation" value="0" checked> Базовые</span>
+          <strong>Бесплатно</strong>
+        </label>
+
+        <label class="calc-option">
+          <span><input type="radio" name="animation" value="3000"> Продвинутые</span>
+          <strong>+3 000 ₽</strong>
+        </label>
+
+        <label class="calc-option">
+          <span><input type="radio" name="animation" value="7000"> Сложные анимации</span>
+          <strong>+7 000 ₽</strong>
+        </label>
+      </div>
+
+      <div class="calc-group">
+        <h3>04 / Дополнительные функции</h3>
+
+        <label class="calc-option">
+          <span><input type="checkbox" name="extra" value="2000"> Форма заявок</span>
+          <strong>+2 000 ₽</strong>
+        </label>
+
+        <label class="calc-option">
+          <span><input type="checkbox" name="extra" value="3000"> SEO-оптимизация</span>
+          <strong>+3 000 ₽</strong>
+        </label>
+
+        <label class="calc-option">
+          <span><input type="checkbox" name="extra" value="2000"> Интеграции</span>
+          <strong>+2 000 ₽</strong>
+        </label>
+
+        <label class="calc-option">
+          <span><input type="checkbox" name="extra" value="3000"> Расширенная структура</span>
+          <strong>+3 000 ₽</strong>
+        </label>
+      </div>
+
+    </div>
+
+    <div class="calc-total">
+      <div>
+        <p>ПРЕДВАРИТЕЛЬНАЯ СТОИМОСТЬ ПРОЕКТА</p>
+        <strong id="calc-price">5 000 ₽</strong>
+      </div>
+
+      <div class="calc-actions">
+        <button class="btn" type="button" id="calc-order">Обсудить проект ↗</button>
+        <button class="calc-reset" type="button" id="calc-reset">Сбросить выбор</button>
+      </div>
+    </div>
+
+    <p class="calc-note">
+      * Расчёт является предварительным. Финальная стоимость зависит от сложности проекта, объёма работ и согласованного технического задания.
+    </p>
+
+  </div>
+</section>
+
 <section class="projects" id="projects">
   <div class="section-tag">SELECTED WORK</div>
   <h2 class="section-title">Избранные проекты</h2>
+
   <div class="project">
     <div>
       <div class="project-label">01 / RESTAURANT WEBSITE</div>
@@ -258,6 +395,7 @@ section{padding:75px 6%}
     <form id="order-form">
       <input name="name" placeholder="Ваше имя" required>
       <input name="contact" placeholder="Telegram или другой контакт" required>
+
       <select name="service" required>
         <option value="">Выберите услугу</option>
         <option value="Разработка сайта">Разработка сайта</option>
@@ -265,7 +403,9 @@ section{padding:75px 6%}
         <option value="Сайт для бизнеса">Сайт для бизнеса</option>
         <option value="Другое">Другое</option>
       </select>
+
       <textarea name="description" placeholder="Расскажите о вашем проекте"></textarea>
+
       <button class="btn" type="submit" id="submit-btn">Отправить заявку ↗</button>
       <p id="form-message" aria-live="polite"></p>
     </form>
@@ -280,8 +420,10 @@ section{padding:75px 6%}
 </footer>
 
 <script>
+/* LOADER */
 (function(){
   const loader=document.getElementById("loader");
+
   function hideLoader(){
     if(!loader)return;
     loader.classList.add("hide");
@@ -289,12 +431,15 @@ section{padding:75px 6%}
       if(loader.parentNode)loader.remove();
     },700);
   }
+
   setTimeout(hideLoader,2500);
+
   window.addEventListener("pageshow",function(){
     setTimeout(hideLoader,2500);
   });
 })();
 
+/* MOBILE MENU */
 const menuBtn=document.getElementById("menu-btn");
 const nav=document.getElementById("nav");
 
@@ -302,6 +447,7 @@ if(menuBtn&&nav){
   menuBtn.addEventListener("click",function(){
     nav.classList.toggle("open");
   });
+
   nav.querySelectorAll("a").forEach(function(link){
     link.addEventListener("click",function(){
       nav.classList.remove("open");
@@ -309,6 +455,97 @@ if(menuBtn&&nav){
   });
 }
 
+/* CALCULATOR */
+const calcPrice=document.getElementById("calc-price");
+const calcOrder=document.getElementById("calc-order");
+const calcReset=document.getElementById("calc-reset");
+
+function calculatePrice(){
+  let total=0;
+
+  const site=document.querySelector('input[name="site"]:checked');
+  const design=document.querySelector('input[name="design"]:checked');
+  const animation=document.querySelector('input[name="animation"]:checked');
+
+  if(site)total+=Number(site.value);
+  if(design)total+=Number(design.value);
+  if(animation)total+=Number(animation.value);
+
+  document.querySelectorAll('input[name="extra"]:checked').forEach(function(item){
+    total+=Number(item.value);
+  });
+
+  calcPrice.textContent=total.toLocaleString("ru-RU")+" ₽";
+  return total;
+}
+
+document.querySelectorAll('#calculator input').forEach(function(input){
+  input.addEventListener("change",calculatePrice);
+});
+
+if(calcReset){
+  calcReset.addEventListener("click",function(){
+    document.querySelector('input[name="site"][value="5000"]').checked=true;
+    document.querySelector('input[name="design"][value="0"]').checked=true;
+    document.querySelector('input[name="animation"][value="0"]').checked=true;
+
+    document.querySelectorAll('input[name="extra"]').forEach(function(item){
+      item.checked=false;
+    });
+
+    calculatePrice();
+  });
+}
+
+if(calcOrder){
+  calcOrder.addEventListener("click",function(){
+    const total=calculatePrice();
+
+    const site=document.querySelector('input[name="site"]:checked');
+    const design=document.querySelector('input[name="design"]:checked');
+    const animation=document.querySelector('input[name="animation"]:checked');
+
+    const siteNames={
+      "5000":"Лендинг",
+      "10000":"Сайт компании",
+      "8000":"Портфолио",
+      "20000":"Индивидуальный проект"
+    };
+
+    let extras=[];
+
+    document.querySelectorAll('input[name="extra"]:checked').forEach(function(item){
+      extras.push(item.parentElement.textContent.trim());
+    });
+
+    const description=
+      "Заявка через калькулятор WEBCRAFT.STUDIO\n"+
+      "Тип сайта: "+(siteNames[site.value]||"Не выбран")+"\n"+
+      "Дизайн: "+(design.value==="5000"?"Premium":"Стандартный")+"\n"+
+      "Анимации: "+(animation.value==="7000"?"Сложные":animation.value==="3000"?"Продвинутые":"Базовые")+"\n"+
+      "Дополнительные функции: "+(extras.length?extras.join(", "):"Не выбраны")+"\n"+
+      "Предварительная стоимость: "+total.toLocaleString("ru-RU")+" ₽";
+
+    const form=document.getElementById("order-form");
+
+    form.querySelector('[name="service"]').value="Разработка сайта";
+    form.querySelector('[name="description"]').value=description;
+
+    document.getElementById("contact").scrollIntoView({
+      behavior:"smooth"
+    });
+
+    setTimeout(function(){
+      form.querySelector('[name="name"]').focus({
+        preventScroll:true
+      });
+    },700);
+  });
+}
+
+calculatePrice();
+
+/* ORDER FORM */
 const form=document.getElementById("order-form");
 const message=document.getElementById("form-message");
 const submitBtn=document.getElementById("submit-btn");
@@ -316,9 +553,11 @@ const submitBtn=document.getElementById("submit-btn");
 if(form&&message&&submitBtn){
   form.addEventListener("submit",async function(event){
     event.preventDefault();
+
     submitBtn.disabled=true;
     submitBtn.textContent="Отправляем...";
     message.textContent="";
+
     const data=Object.fromEntries(new FormData(form).entries());
 
     try{
@@ -327,14 +566,19 @@ if(form&&message&&submitBtn){
         headers:{"Content-Type":"application/json"},
         body:JSON.stringify(data)
       });
+
       const result=await response.json();
+
       if(!response.ok){
         throw new Error(result.error||"Не удалось отправить заявку");
       }
+
       message.textContent="Заявка №"+result.orderId+" успешно отправлена!";
       form.reset();
+
     }catch(error){
       message.textContent=error.message||"Ошибка. Попробуйте ещё раз.";
+
     }finally{
       submitBtn.disabled=false;
       submitBtn.textContent="Отправить заявку ↗";
