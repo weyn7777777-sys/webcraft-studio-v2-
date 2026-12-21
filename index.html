@@ -107,6 +107,69 @@ footer{flex-direction:column}
 </section>
 
 <section class="contact" id="contact">
+  <div class="tag">LET'S BUILD SOMETHING</div>
+  <h2 class="heading">Оставить заявку.</h2>
+  <p>Расскажите о своём проекте — мы свяжемся с вами в Telegram.</p>
+
+  <form id="orderForm" style="max-width:500px;margin:40px auto 0;text-align:left;">
+    <input name="name" placeholder="Ваше имя" required
+      style="width:100%;padding:16px;margin-bottom:15px;background:#0d1420;border:1px solid #254158;color:white;">
+
+    <input name="contact" placeholder="Ваш Telegram или телефон" required
+      style="width:100%;padding:16px;margin-bottom:15px;background:#0d1420;border:1px solid #254158;color:white;">
+
+    <select name="service" required
+      style="width:100%;padding:16px;margin-bottom:15px;background:#0d1420;border:1px solid #254158;color:white;">
+      <option value="">Выберите услугу</option>
+      <option>Создание сайта</option>
+      <option>Дизайн сайта</option>
+      <option>Интернет-магазин</option>
+      <option>Другое</option>
+    </select>
+
+    <textarea name="description" placeholder="Расскажите о проекте"
+      style="width:100%;height:120px;padding:16px;margin-bottom:15px;background:#0d1420;border:1px solid #254158;color:white;"></textarea>
+
+    <button type="submit" class="btn" style="border:0;cursor:pointer;width:100%;">
+      ОТПРАВИТЬ ЗАЯВКУ ↗
+    </button>
+
+    <p id="formMessage" style="margin-top:20px;"></p>
+  </form>
+</section>
+
+<script>
+document.getElementById("orderForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const form = this;
+  const message = document.getElementById("formMessage");
+  const button = form.querySelector("button");
+
+  button.disabled = true;
+  button.textContent = "ОТПРАВКА...";
+
+  const data = Object.fromEntries(new FormData(form).entries());
+
+  try {
+    const response = await fetch("/api/send-order", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+
+    if (!response.ok) throw new Error("Ошибка отправки");
+
+    message.textContent = "Заявка успешно отправлена!";
+    form.reset();
+  } catch (error) {
+    message.textContent = "Не удалось отправить заявку. Попробуйте позже.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "ОТПРАВИТЬ ЗАЯВКУ ↗";
+  }
+});
+    </script>
 <div class="tag">LET'S BUILD SOMETHING</div>
 <h2 class="heading">Есть идея?</h2>
 <p>Давайте превратим её в цифровой продукт.<br>Свяжитесь с нами в Instagram.</p>
