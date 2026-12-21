@@ -8,7 +8,90 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:#05070c;color:#f4f7ff;font-family:Arial,sans-serif}
+body <div id="loader">
+  <div class="loader-content">
+    <div class="loader-ring"></div>
+    <h1>WEBCRAFT<span>.STUDIO</span></h1>
+    <p>LOADING EXPERIENCE...</p>
+    <div class="loader-line"></div>
+  </div>
+</div>
+
+<style>
+#loader {
+  position: fixed;
+  inset: 0;
+  background: #05070c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999999;
+  transition: opacity .8s ease, visibility .8s ease;
+}
+
+.loader-content {
+  text-align: center;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.loader-ring {
+  width: 75px;
+  height: 75px;
+  border: 3px solid #142b40;
+  border-top: 3px solid #00c8ff;
+  border-radius: 50%;
+  margin: 0 auto 30px;
+  animation: spin 1s linear infinite;
+  box-shadow: 0 0 25px #00aaff55;
+}
+
+.loader-content h1 {
+  font-size: 25px;
+  letter-spacing: 4px;
+  text-shadow: 0 0 15px #00aaff;
+}
+
+.loader-content span {
+  color: #00c8ff;
+}
+
+.loader-content p {
+  color: #7894aa;
+  font-size: 10px;
+  letter-spacing: 5px;
+  margin-top: 15px;
+}
+
+.loader-line {
+  width: 150px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00c8ff, transparent);
+  margin: 25px auto;
+  animation: pulse 1.2s infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  50% { opacity: .2; }
+}
+
+#loader.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+</style>
+
+<script>
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    document.getElementById("loader").classList.add("hide");
+  }, 1200);
+});
+</script> {background:#05070c;color:#f4f7ff;font-family:Arial,sans-serif}
 header{height:85px;padding:0 8%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #182638}
 .logo{font-size:23px;font-weight:900;letter-spacing:2px;color:#62e5ff}
 .logo span{color:white}
