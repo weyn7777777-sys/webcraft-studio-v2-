@@ -1,3 +1,4 @@
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
@@ -15,16 +16,38 @@ export default async function handler(req, res) {
     const token = process.env.TELEGRAM_BOT_TOKEN;
     const chatId = process.env.TELEGRAM_GROUP_ID;
 
-    const text = `
-🚀 НОВАЯ ЗАЯВКА — WEBCRAFT.STUDIO
+    const orderId =
+      "WC-" +
+      new Date().toISOString().slice(0, 10).replace(/-/g, "") +
+      "-" +
+      Math.random().toString(36).slice(2, 7).toUpperCase();
 
-👤 Имя: ${name}
+    const date = new Date().toLocaleString("ru-RU", {
+      timeZone: "Europe/Moscow"
+    });
+
+    const text = `
+🚀 WEBCRAFT.STUDIO
+━━━━━━━━━━━━━━━━
+
+🆕 НОВАЯ ЗАЯВКА
+
+🔖 Номер: ${orderId}
+
+👤 Клиент: ${name}
 📞 Контакт: ${contact}
-📝 Заказ: ${message || "Не указан"}
+
+📝 Описание:
+${message || "Не указано"}
+
+🕒 Дата: ${date}
+
+━━━━━━━━━━━━━━━━
+⚡ DIGITAL EXPERIENCE
 `;
 
     const response = await fetch(
-      `https://api.telegram.org/bot${token}/sendMessage`,
+      \`https://api.telegram.org/bot${token}/sendMessage\`,
       {
         method: "POST",
         headers: {
@@ -43,7 +66,10 @@ export default async function handler(req, res) {
       throw new Error("Telegram error");
     }
 
-    return res.status(200).json({ success: true });
+    return res.status(200).json({
+      success: true,
+      orderId
+    });
 
   } catch (error) {
     return res.status(500).json({
