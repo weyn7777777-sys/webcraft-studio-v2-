@@ -373,7 +373,22 @@ footer span{color:#00c8ff}
 
 <script>
 /* LOADER */
-const loader = document.getElementById("loader");
+<script>
+(function () {
+  function hideLoader() {
+    const loader = document.getElementById("loader");
+    if (loader) {
+      loader.classList.add("hide");
+      loader.style.opacity = "0";
+      loader.style.visibility = "hidden";
+      setTimeout(() => loader.remove(), 1000);
+    }
+  }
+
+  window.addEventListener("load", hideLoader);
+  setTimeout(hideLoader, 3000);
+})();
+</script>
 
 function hideLoader() {
   if (loader) {
