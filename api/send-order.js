@@ -18,15 +18,9 @@ export default async function handler(req, res) {
       deadline
     } = req.body || {};
 
-    const clientName =
-      typeof name === "string" ? name.trim() : "";
-
-    const clientContact =
-      typeof contact === "string" ? contact.trim() : "";
-
-    const clientService =
-      typeof service === "string" ? service.trim() : "";
-
+    const clientName = typeof name === "string" ? name.trim() : "";
+    const clientContact = typeof contact === "string" ? contact.trim() : "";
+    const clientService = typeof service === "string" ? service.trim() : "";
     const clientDescription =
       typeof description === "string"
         ? description.trim()
@@ -61,32 +55,32 @@ export default async function handler(req, res) {
       });
     }
 
-    // Supabase configuration
+    // SUPABASE
     const supabaseUrl = process.env.SUPABASE_URL;
     const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
     const publishableKey = process.env.SUPABASE_PUBLISHABLE_KEY;
 
-    if (!supabaseUrl || !serviceKey || !publishableKey) {
-      console.error("Supabase configuration missing");
+    if (!supabaseUrl || !serviceKey) {
+      console.error("Missing Supabase server configuration");
 
       return res.status(500).json({
         success: false,
-        error: "Сервис временно недоступен"
+        error: "Не настроено подключение к базе данных"
       });
     }
 
-    // Проверяем авторизацию клиента
+    // Проверка авторизации
     let userId = null;
 
     const authorization = req.headers.authorization || "";
 
     if (authorization) {
-      const accessToken = authorization.replace(/^Bearer\s+/i, "");
+      const match = authorization.match(/^Bearer\s+(.+)$/i);
 
-      if (!accessToken || accessToken === authorization) {
+      if (!match || !publishableKey) {
         return res.status(401).json({
           success: false,
-          error: "Некорректный токен авторизации"
+          error: "Не удалось проверить авторизацию"
         });
       }
 
@@ -95,7 +89,7 @@ export default async function handler(req, res) {
         {
           headers: {
             apikey: publishableKey,
-            Authorization: `Bearer ${accessToken}`
+            Authorization: `Bearer ${match[1]}`
           }
         }
       );
@@ -103,7 +97,7 @@ export default async function handler(req, res) {
       if (!authResponse.ok) {
         return res.status(401).json({
           success: false,
-          error: "Сессия истекла. Войдите в аккаунт снова."
+          error: "Сессия истекла. Войдите снова."
         });
       }
 
@@ -118,7 +112,9 @@ export default async function handler(req, res) {
       }
     }
 
-    // Сохраняем заявку в Supabase
+    // СОХРАНЕНИЕ ЗАЯВКИ
+    // ВАЖНО: используем русское название колонки "статус"
+
     const leadResponse = await fetch(
       `${supabaseUrl}/rest/v1/leads`,
       {
@@ -133,7 +129,7 @@ export default async function handler(req, res) {
           "имя": clientName,
           "контакт": clientContact,
           "сообщение": clientDescription,
-          status: "Новая заявка",
+          "статус": "Новая заявка",
           user_id: userId,
           service: clientService,
           budget: clientBudget,
@@ -142,21 +138,36 @@ export default async function handler(req, res) {
       }
     );
 
-    const leadResult = await leadResponse.json();
+    const leadText = await leadResponse.text();
 
-    if (!leadResponse.ok || !leadResult?.[0]?.id) {
-      console.error("Supabase insert error:", leadResult);
+    let leadResult;
+
+    try {
+      leadResult = JSON.parse(leadText);
+    } catch {
+      leadResult = leadText;
+    }
+
+    if (!leadResponse.ok || !Array.isArray(leadResult) || !leadResult[0]?.id) {
+      console.error("SUPABASE INSERT ERROR:", {
+        status: leadResponse.status,
+        response: leadResult
+      });
 
       return res.status(500).json({
         success: false,
-        error: "Не удалось сохранить заявку"
+        error: "Не удалось сохранить заявку",
+        details:
+          typeof leadResult === "object"
+            ? leadResult.message || leadResult.hint || leadResult.details
+            : undefined
       });
     }
 
     const orderId =
       "WC-" + String(leadResult[0].id).padStart(6, "0");
 
-    // Telegram configuration
+    // TELEGRAM
     const token = process.env.TELEGRAM_BOT_TOKEN;
     const chatId = process.env.TELEGRAM_GROUP_ID;
 
@@ -216,17 +227,14 @@ export default async function handler(req, res) {
 
         const telegramResult = await telegramResponse.json();
 
-        telegramSent =
-          telegramResponse.ok && telegramResult.ok;
+        telegramSent = telegramResponse.ok && telegramResult.ok;
 
         if (!telegramSent) {
-          console.error("Telegram error:", telegramResult);
+          console.error("TELEGRAM ERROR:", telegramResult);
         }
       } catch (error) {
-        console.error("Telegram request failed:", error);
+        console.error("TELEGRAM REQUEST ERROR:", error);
       }
-    } else {
-      console.error("Telegram configuration missing");
     }
 
     return res.status(200).json({
