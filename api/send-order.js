@@ -1,14 +1,18 @@
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
-    return res.status(405).json({ error: "Method not allowed" });
+    return res.status(405).json({
+      success: false,
+      error: "Method not allowed"
+    });
   }
 
   try {
-    const { name, contact, message } = req.body;
+    const { name, contact, message } = req.body || {};
 
     if (!name || !contact) {
       return res.status(400).json({
+        success: false,
         error: "Заполните имя и контакт"
       });
     }
@@ -16,38 +20,37 @@ export default async function handler(req, res) {
     const token = process.env.TELEGRAM_BOT_TOKEN;
     const chatId = process.env.TELEGRAM_GROUP_ID;
 
+    if (!token || !chatId) {
+      throw new Error("Telegram environment variables missing");
+    }
+
     const orderId =
       "WC-" +
-      new Date().toISOString().slice(0, 10).replace(/-/g, "") +
-      "-" +
-      Math.random().toString(36).slice(2, 7).toUpperCase();
+      Date.now().toString().slice(-8);
 
     const date = new Date().toLocaleString("ru-RU", {
       timeZone: "Europe/Moscow"
     });
 
-    const text = `
-🚀 WEBCRAFT.STUDIO
-━━━━━━━━━━━━━━━━
+    const text = [
+      "🚀 WEBCRAFT.STUDIO",
+      "━━━━━━━━━━━━━━━━",
+      "🆕 НОВАЯ ЗАЯВКА",
+      "",
+      `🔖 Заказ: ${orderId}`,
+      `👤 Клиент: ${name}`,
+      `📞 Контакт: ${contact}`,
+      "",
+      "📝 Описание:",
+      message || "Не указано",
+      "",
+      `🕒 Дата: ${date}`,
+      "━━━━━━━━━━━━━━━━",
+      "⚡ DIGITAL EXPERIENCE"
+    ].join("\n");
 
-🆕 НОВАЯ ЗАЯВКА
-
-🔖 Номер: ${orderId}
-
-👤 Клиент: ${name}
-📞 Контакт: ${contact}
-
-📝 Описание:
-${message || "Не указано"}
-
-🕒 Дата: ${date}
-
-━━━━━━━━━━━━━━━━
-⚡ DIGITAL EXPERIENCE
-`;
-
-    const response = await fetch(
-      \`https://api.telegram.org/bot${token}/sendMessage\`,
+    const telegramResponse = await fetch(
+      `https://api.telegram.org/bot${token}/sendMessage`,
       {
         method: "POST",
         headers: {
@@ -55,25 +58,30 @@ ${message || "Не указано"}
         },
         body: JSON.stringify({
           chat_id: chatId,
-          text
+          text: text
         })
       }
     );
 
-    const result = await response.json();
+    const telegramResult = await telegramResponse.json();
 
-    if (!result.ok) {
-      throw new Error("Telegram error");
+    if (!telegramResponse.ok || !telegramResult.ok) {
+      throw new Error(
+        telegramResult.description || "Telegram send failed"
+      );
     }
 
     return res.status(200).json({
       success: true,
-      orderId
+      orderId: orderId
     });
 
   } catch (error) {
+    console.error("ORDER ERROR:", error);
+
     return res.status(500).json({
-      error: "Ошибка отправки заявки"
+      success: false,
+      error: "Не удалось отправить заявку"
     });
   }
 }
