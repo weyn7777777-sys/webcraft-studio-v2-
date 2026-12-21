@@ -16,7 +16,7 @@ window.va = window.va || function () {
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{
   background:#05070c;
   color:#f4f7ff;
@@ -27,7 +27,7 @@ body{
 a{color:inherit;text-decoration:none}
 button,input,textarea,select{font:inherit}
 
-/* ANIMATED BACKGROUND */
+/* BACKGROUND */
 #ambient-bg{
   position:fixed;
   inset:0;
@@ -48,11 +48,7 @@ button,input,textarea,select{font:inherit}
   opacity:.22;
   animation:floatGlow 18s ease-in-out infinite alternate;
 }
-.glow-one{
-  background:#007bff;
-  top:-150px;
-  left:-150px;
-}
+.glow-one{background:#007bff;top:-150px;left:-150px}
 .glow-two{
   background:#00c8ff;
   right:-180px;
@@ -90,17 +86,8 @@ button,input,textarea,select{font:inherit}
   to{transform:translateY(-10vh);opacity:0}
 }
 
-/* CONTENT LAYERS */
-header,main,footer{
-  position:relative;
-  z-index:1;
-}
-.services,.pricing,.projects,.about,.contact{
-  background-color:transparent;
-}
-.card,.price-card,.about-box,.calc-group{
-  backdrop-filter:blur(12px);
-}
+/* CONTENT */
+header,main,footer{position:relative;z-index:1}
 
 /* LOADER */
 #loader{
@@ -112,17 +99,10 @@ header,main,footer{
   align-items:center;
   justify-content:center;
   flex-direction:column;
-  opacity:1;
-  visibility:visible;
   transition:opacity .6s ease,visibility .6s ease;
 }
-#loader.hide{
-  opacity:0;
-  visibility:hidden;
-  pointer-events:none;
-}
+#loader.hide{opacity:0;visibility:hidden;pointer-events:none}
 .loader-logo{
-  color:white;
   font-size:clamp(35px,8vw,65px);
   font-weight:900;
   letter-spacing:5px;
@@ -134,8 +114,6 @@ header,main,footer{
   font-size:11px;
   letter-spacing:7px;
   margin-top:15px;
-  text-align:center;
-  animation:fadeIn .7s ease 1s both;
 }
 .loader-line{
   width:180px;
@@ -156,7 +134,6 @@ header,main,footer{
   from{opacity:0;transform:translateY(20px);filter:blur(10px)}
   to{opacity:1;transform:translateY(0);filter:blur(0)}
 }
-@keyframes fadeIn{to{opacity:1}}
 @keyframes loading{to{width:100%}}
 
 /* HEADER */
@@ -172,12 +149,29 @@ header{
   background:#05070ce8;
   backdrop-filter:blur(15px);
   border-bottom:1px solid #142b40;
+  transition:padding .3s,background .3s;
+}
+header.scrolled{
+  padding-top:14px;
+  padding-bottom:14px;
+  background:#05070cf5;
 }
 .logo{font-size:20px;font-weight:900;letter-spacing:2px}
 .logo span{color:#00c8ff}
 nav{display:flex;gap:25px;font-size:13px;color:#aab8ca}
-nav a{transition:.3s}
+nav a{transition:color .3s;position:relative}
+nav a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:0;
+  height:1px;
+  background:#00c8ff;
+  transition:width .3s;
+}
 nav a:hover{color:#00c8ff}
+nav a:hover::after{width:100%}
 .menu-btn{
   display:none;
   background:none;
@@ -203,26 +197,39 @@ nav a:hover{color:#00c8ff}
   font-size:12px;
   letter-spacing:5px;
   margin-bottom:25px;
+  animation:fadeUp .8s .2s both;
 }
 .hero h1{
   font-size:clamp(42px,9vw,100px);
   font-weight:900;
   letter-spacing:-3px;
-  animation:heroReveal 1.2s ease both;
+  line-height:1.05;
+  animation:heroReveal 1.1s .25s both;
 }
 .hero h1 span{
   color:#00c8ff;
   text-shadow:0 0 35px #00aaff66;
+  animation:textGlow 3s ease-in-out infinite alternate;
 }
 .hero p{
   color:#9eafc3;
   max-width:570px;
   line-height:1.8;
   margin:25px auto 35px;
+  animation:fadeUp .9s .6s both;
 }
+.hero-actions{animation:fadeUp .9s .8s both}
 @keyframes heroReveal{
   from{opacity:0;transform:translateY(35px);filter:blur(8px)}
   to{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(25px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes textGlow{
+  from{text-shadow:0 0 10px #00c8ff33}
+  to{text-shadow:0 0 35px #00c8ff99,0 0 65px #007bff55}
 }
 
 /* BUTTONS */
@@ -234,14 +241,29 @@ nav a:hover{color:#00c8ff}
   font-weight:bold;
   border-radius:5px;
   box-shadow:0 0 25px #00aaff44;
-  transition:.3s;
+  transition:transform .3s,box-shadow .3s;
   border:0;
   cursor:pointer;
+  position:relative;
+  overflow:hidden;
 }
+.btn::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-120%;
+  width:70%;
+  height:100%;
+  background:linear-gradient(90deg,transparent,#ffffff55,transparent);
+  transform:skewX(-20deg);
+  transition:left .6s;
+}
+.btn:hover::before{left:150%}
 .btn:hover{
   transform:translateY(-4px);
   box-shadow:0 0 35px #00aaff88;
 }
+.btn:active{transform:scale(.97)}
 .btn-outline{
   background:transparent;
   color:#00c8ff;
@@ -267,6 +289,37 @@ section{padding:100px 8%}
   max-width:650px;
 }
 
+/* SCROLL REVEAL */
+.reveal{
+  opacity:0;
+  transform:translateY(35px);
+  filter:blur(7px);
+  transition:
+    opacity .8s ease,
+    transform .8s cubic-bezier(.2,.7,.2,1),
+    filter .8s ease;
+}
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
+  filter:blur(0);
+}
+.reveal-left{
+  opacity:0;
+  transform:translateX(-40px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{
+  opacity:0;
+  transform:translateX(40px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.stagger-1{transition-delay:.12s}
+.stagger-2{transition-delay:.24s}
+.stagger-3{transition-delay:.36s}
+
 /* SERVICES */
 .cards{
   display:grid;
@@ -279,10 +332,11 @@ section{padding:100px 8%}
   background:#0b1420dd;
   border:1px solid #172b40;
   border-radius:9px;
-  transition:.35s;
+  transition:transform .35s,border-color .35s,box-shadow .35s;
+  backdrop-filter:blur(12px);
 }
 .card:hover{
-  transform:translateY(-7px);
+  transform:translateY(-8px);
   border-color:#00bfff;
   box-shadow:0 10px 35px #00aaff20;
 }
@@ -301,7 +355,8 @@ section{padding:100px 8%}
   background:linear-gradient(145deg,#0b1927ee,#080d16ee);
   border:1px solid #17334a;
   border-radius:12px;
-  transition:.35s;
+  transition:transform .35s,border-color .35s,box-shadow .35s;
+  backdrop-filter:blur(12px);
 }
 .price-card:hover{
   transform:translateY(-8px);
@@ -336,7 +391,10 @@ section{padding:100px 8%}
   background:#0b1420dd;
   border:1px solid #172b40;
   border-radius:9px;
+  backdrop-filter:blur(12px);
+  transition:border-color .3s,transform .3s;
 }
+.calc-group:hover{border-color:#24516b;transform:translateY(-3px)}
 .calc-group h3{font-size:17px;margin-bottom:18px}
 .calc-option{
   display:flex;
@@ -351,10 +409,7 @@ section{padding:100px 8%}
   transition:.25s;
   color:#b9c7d8;
 }
-.calc-option:hover{
-  border-color:#00c8ff;
-  background:#0b1c2b;
-}
+.calc-option:hover{border-color:#00c8ff;background:#0b1c2b}
 .calc-option:has(input:checked){
   border-color:#00c8ff;
   background:#092235;
@@ -365,13 +420,10 @@ section{padding:100px 8%}
   width:17px;
   height:17px;
   flex-shrink:0;
+  cursor:pointer;
 }
 .calc-option span{font-size:14px}
-.calc-option strong{
-  color:#00c8ff;
-  font-size:13px;
-  white-space:nowrap;
-}
+.calc-option strong{color:#00c8ff;font-size:13px;white-space:nowrap}
 .calc-total{
   margin-top:25px;
   padding:30px;
@@ -383,12 +435,10 @@ section{padding:100px 8%}
   align-items:center;
   gap:20px;
   flex-wrap:wrap;
+  transition:box-shadow .3s;
 }
-.calc-total p{
-  color:#91a2b7;
-  font-size:13px;
-  margin-bottom:10px;
-}
+.calc-total:hover{box-shadow:0 0 30px #00aaff18}
+.calc-total p{color:#91a2b7;font-size:13px;margin-bottom:10px}
 .calc-total strong{
   font-size:clamp(30px,5vw,43px);
   color:#00c8ff;
@@ -410,12 +460,7 @@ section{padding:100px 8%}
   transition:.3s;
 }
 .calc-reset:hover{border-color:#00c8ff;color:white}
-.calc-note{
-  font-size:12px;
-  color:#71849a;
-  margin-top:20px;
-  line-height:1.7;
-}
+.calc-note{font-size:12px;color:#71849a;margin-top:20px;line-height:1.7}
 
 /* PROJECTS */
 .project{
@@ -437,12 +482,8 @@ section{padding:100px 8%}
 }
 .project h3{font-size:32px;margin-bottom:12px}
 .project p{color:#91a2b7;line-height:1.7}
-.project-label{
-  color:#00c8ff;
-  font-size:11px;
-  letter-spacing:3px;
-  margin-bottom:15px;
-}
+.project-label{color:#00c8ff;font-size:11px;letter-spacing:3px;margin-bottom:15px}
+.project-note{font-size:11px;color:#71849a;margin-top:12px}
 
 /* ABOUT */
 .about-grid{
@@ -457,11 +498,9 @@ section{padding:100px 8%}
   background:#0b1420dd;
   border-radius:10px;
   transition:.35s;
+  backdrop-filter:blur(12px);
 }
-.about-box:hover{
-  border-color:#00c8ff;
-  transform:translateY(-5px);
-}
+.about-box:hover{border-color:#00c8ff;transform:translateY(-5px)}
 .about-box strong{
   font-size:40px;
   color:#00c8ff;
@@ -484,6 +523,7 @@ input,textarea,select{
   border-radius:5px;
   color:white;
   outline:none;
+  transition:border-color .3s,box-shadow .3s;
 }
 input:focus,textarea:focus,select:focus{
   border-color:#00c8ff;
@@ -508,6 +548,36 @@ footer{
 }
 footer span{color:#00c8ff}
 
+/* TOP BUTTON */
+#top-btn{
+  position:fixed;
+  right:22px;
+  bottom:22px;
+  width:45px;
+  height:45px;
+  border:1px solid #00c8ff66;
+  border-radius:50%;
+  background:#071624eF;
+  color:#00c8ff;
+  font-size:20px;
+  cursor:pointer;
+  z-index:90;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(15px);
+  transition:.3s;
+}
+#top-btn.visible{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+#top-btn:hover{
+  background:#00c8ff;
+  color:#00101a;
+  box-shadow:0 0 25px #00c8ff55;
+}
+
 /* MOBILE */
 @media(max-width:750px){
   header{padding:18px 5%}
@@ -521,6 +591,7 @@ footer span{color:#00c8ff}
     background:#080d16;
     padding:25px;
     flex-direction:column;
+    border-bottom:1px solid #17334a;
   }
   nav.open{display:flex}
   section{padding:75px 6%}
@@ -547,6 +618,11 @@ footer span{color:#00c8ff}
     animation-iteration-count:1!important;
     transition-duration:.01ms!important;
   }
+  .reveal,.reveal-left,.reveal-right{
+    opacity:1!important;
+    transform:none!important;
+    filter:none!important;
+  }
 }
 </style>
 </head>
@@ -565,9 +641,9 @@ footer span{color:#00c8ff}
   <div class="loader-line"><div class="loader-progress"></div></div>
 </div>
 
-<header>
+<header id="site-header">
   <a href="#" class="logo">WEBCRAFT<span>.</span>STUDIO</a>
-  <button class="menu-btn" id="menu-btn" aria-label="Открыть меню">☰</button>
+  <button class="menu-btn" id="menu-btn" aria-label="Открыть меню" aria-expanded="false">☰</button>
   <nav id="nav">
     <a href="#services">Услуги</a>
     <a href="#pricing">Цены</a>
@@ -584,28 +660,28 @@ footer span{color:#00c8ff}
   <div class="tag">DIGITAL WEB STUDIO</div>
   <h1>WE CREATE<br><span>DIGITAL.</span></h1>
   <p>Создаём современные сайты, которые выделяют ваш бизнес, привлекают клиентов и превращают идеи в цифровые продукты.</p>
-  <div>
+  <div class="hero-actions">
     <a href="#contact" class="btn">Обсудить проект ↗</a>
     <a href="#projects" class="btn btn-outline">Наши работы</a>
   </div>
 </section>
 
 <section class="services" id="services">
-  <div class="section-tag">WHAT WE DO</div>
-  <h2 class="section-title">Наши услуги</h2>
-  <p class="section-text">От первой идеи до готового сайта. Разрабатываем цифровые решения для вашего бизнеса.</p>
+  <div class="section-tag reveal">WHAT WE DO</div>
+  <h2 class="section-title reveal">Наши услуги</h2>
+  <p class="section-text reveal">От первой идеи до готового сайта. Разрабатываем цифровые решения для вашего бизнеса.</p>
   <div class="cards">
-    <div class="card">
+    <div class="card reveal">
       <div class="number">01 / DEVELOPMENT</div>
       <h3>Разработка сайтов</h3>
       <p>Создаём современные сайты с адаптивным дизайном и удобной навигацией.</p>
     </div>
-    <div class="card">
+    <div class="card reveal">
       <div class="number">02 / DESIGN</div>
       <h3>Web-дизайн</h3>
       <p>Продумываем визуальный стиль, структуру и пользовательский опыт.</p>
     </div>
-    <div class="card">
+    <div class="card reveal">
       <div class="number">03 / BUSINESS</div>
       <h3>Сайты для бизнеса</h3>
       <p>Лендинги, сайты компаний, ресторанов и презентации проектов.</p>
@@ -614,11 +690,11 @@ footer span{color:#00c8ff}
 </section>
 
 <section class="pricing" id="pricing">
-  <div class="section-tag">OUR PRICING</div>
-  <h2 class="section-title">Выберите свой тариф.</h2>
-  <p class="section-text">Прозрачные цены. Современный дизайн. Результат для вашего бизнеса.</p>
+  <div class="section-tag reveal">OUR PRICING</div>
+  <h2 class="section-title reveal">Выберите свой тариф.</h2>
+  <p class="section-text reveal">Прозрачные цены. Современный дизайн. Результат для вашего бизнеса.</p>
   <div class="cards">
-    <div class="price-card">
+    <div class="price-card reveal">
       <div class="price-name">START</div>
       <div class="price-value">5 000 ₽</div>
       <ul>
@@ -629,7 +705,7 @@ footer span{color:#00c8ff}
       </ul>
       <a href="#contact" class="btn">Заказать ↗</a>
     </div>
-    <div class="price-card featured">
+    <div class="price-card featured reveal">
       <div class="price-name">PRO / POPULAR</div>
       <div class="price-value">10 000 ₽</div>
       <ul>
@@ -640,7 +716,7 @@ footer span{color:#00c8ff}
       </ul>
       <a href="#contact" class="btn">Заказать ↗</a>
     </div>
-    <div class="price-card">
+    <div class="price-card reveal">
       <div class="price-name">ULTRA</div>
       <div class="price-value">20 000 ₽</div>
       <ul>
@@ -655,14 +731,14 @@ footer span{color:#00c8ff}
 </section>
 
 <section class="calculator" id="calculator">
-  <div class="section-tag">PROJECT CALCULATOR</div>
-  <h2 class="section-title">Рассчитайте стоимость.</h2>
-  <p class="section-text">Соберите свой проект и узнайте предварительную стоимость разработки.</p>
+  <div class="section-tag reveal">PROJECT CALCULATOR</div>
+  <h2 class="section-title reveal">Рассчитайте стоимость.</h2>
+  <p class="section-text reveal">Соберите свой проект и узнайте предварительную стоимость разработки.</p>
 
   <div class="calculator-wrap">
     <div class="calc-grid">
 
-      <div class="calc-group">
+      <div class="calc-group reveal">
         <h3>01 / Тип сайта</h3>
         <label class="calc-option">
           <span><input type="radio" name="site" value="5000" checked> Лендинг</span>
@@ -682,7 +758,7 @@ footer span{color:#00c8ff}
         </label>
       </div>
 
-      <div class="calc-group">
+      <div class="calc-group reveal">
         <h3>02 / Уровень дизайна</h3>
         <label class="calc-option">
           <span><input type="radio" name="design" value="0" checked> Стандартный</span>
@@ -694,7 +770,7 @@ footer span{color:#00c8ff}
         </label>
       </div>
 
-      <div class="calc-group">
+      <div class="calc-group reveal">
         <h3>03 / Анимации</h3>
         <label class="calc-option">
           <span><input type="radio" name="animation" value="0" checked> Базовые</span>
@@ -710,7 +786,7 @@ footer span{color:#00c8ff}
         </label>
       </div>
 
-      <div class="calc-group">
+      <div class="calc-group reveal">
         <h3>04 / Дополнительные функции</h3>
         <label class="calc-option">
           <span><input type="checkbox" name="extra" value="2000"> Форма заявок</span>
@@ -732,7 +808,7 @@ footer span{color:#00c8ff}
 
     </div>
 
-    <div class="calc-total">
+    <div class="calc-total reveal">
       <div>
         <p>ПРЕДВАРИТЕЛЬНАЯ СТОИМОСТЬ ПРОЕКТА</p>
         <strong id="calc-price">5 000 ₽</strong>
@@ -743,33 +819,45 @@ footer span{color:#00c8ff}
       </div>
     </div>
 
-    <p class="calc-note">
+    <p class="calc-note reveal">
       * Расчёт является предварительным. Финальная стоимость зависит от сложности проекта, объёма работ и согласованного технического задания.
     </p>
   </div>
 </section>
 
 <section class="projects" id="projects">
-  <div class="section-tag">SELECTED WORK</div>
-  <h2 class="section-title">Избранные проекты</h2>
-  <div class="project">
+  <div class="section-tag reveal">SELECTED WORK</div>
+  <h2 class="section-title reveal">Избранные проекты</h2>
+
+  <div class="project reveal">
     <div>
       <div class="project-label">01 / RESTAURANT WEBSITE</div>
       <h3>NOIR</h3>
       <p>Концептуальный сайт ресторана с атмосферным дизайном<br>и современной цифровой подачей.</p>
+      <div class="project-note">CONCEPT PROJECT — демонстрационная работа.</div>
     </div>
     <a class="btn" href="https://noir-restaurant-puce.vercel.app" target="_blank" rel="noopener">Открыть проект ↗</a>
+  </div>
+
+  <div class="project reveal">
+    <div>
+      <div class="project-label">02 / ARCHITECTURE WEBSITE</div>
+      <h3>ATELIER NOIR</h3>
+      <p>Концептуальный сайт архитектурной студии<br>в минималистичном editorial-стиле.</p>
+      <div class="project-note">CONCEPT PROJECT — демонстрационная работа.</div>
+    </div>
+    <a class="btn" href="https://atelier-noir-portfolio.vercel.app" target="_blank" rel="noopener">Открыть проект ↗</a>
   </div>
 </section>
 
 <section class="about" id="about">
   <div class="about-grid">
-    <div>
+    <div class="reveal-left">
       <div class="section-tag">WHO WE ARE</div>
       <h2 class="section-title">Мы превращаем идеи в цифровой опыт.</h2>
       <p class="section-text">WEBCRAFT.STUDIO — небольшая команда, которая создаёт современные сайты с вниманием к деталям, дизайну и функциональности.</p>
     </div>
-    <div class="about-box">
+    <div class="about-box reveal-right">
       <strong>WEBCRAFT.</strong>
       <p>Дизайн. Разработка. Технологии. Создаём сайты, которые помогают бизнесу заявить о себе в интернете.</p>
     </div>
@@ -778,12 +866,12 @@ footer span{color:#00c8ff}
 
 <section class="contact" id="contact">
   <div class="contact-wrap">
-    <div class="section-tag">LET'S WORK TOGETHER</div>
-    <h2 class="section-title">Есть идея?</h2>
-    <p class="section-text">Расскажите о своём проекте. Мы свяжемся с вами и обсудим детали.</p>
+    <div class="section-tag reveal">LET'S WORK TOGETHER</div>
+    <h2 class="section-title reveal">Есть идея?</h2>
+    <p class="section-text reveal">Расскажите о своём проекте. Мы свяжемся с вами и обсудим детали.</p>
 
-    <form id="order-form">
-      <input name="name" placeholder="Ваше имя" required>
+    <form id="order-form" class="reveal">
+      <input name="name" placeholder="Ваше имя" autocomplete="name" required>
       <input name="contact" placeholder="Telegram или другой контакт" required>
       <select name="service" required>
         <option value="">Выберите услугу</option>
@@ -806,45 +894,43 @@ footer span{color:#00c8ff}
   <div>DESIGNED FOR THE DIGITAL WORLD.</div>
 </footer>
 
+<button id="top-btn" aria-label="Наверх">↑</button>
+
 <script>
 /* LOADER */
 (function(){
   const loader=document.getElementById("loader");
+  let hidden=false;
 
   function hideLoader(){
+    if(hidden)return;
+    hidden=true;
     if(!loader)return;
     loader.classList.add("hide");
-    setTimeout(function(){
-      if(loader.parentNode)loader.remove();
-    },700);
+    setTimeout(()=>loader.remove(),700);
   }
 
-  window.addEventListener("load",function(){
-    setTimeout(hideLoader,1800);
-  });
-
-  setTimeout(hideLoader,3500);
+  window.addEventListener("load",()=>setTimeout(hideLoader,1200));
+  setTimeout(hideLoader,3000);
 })();
 
-/* ANIMATED PARTICLES */
+/* PARTICLES */
 (function(){
   const bg=document.getElementById("ambient-bg");
-  if(!bg)return;
-
-  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!bg||reduced)return;
 
   const count=window.innerWidth<750?12:25;
   const fragment=document.createDocumentFragment();
 
   for(let i=0;i<count;i++){
-    const particle=document.createElement("span");
-    particle.className="particle";
-    particle.style.left=Math.random()*100+"%";
-    particle.style.animationDuration=(12+Math.random()*18)+"s";
-    particle.style.animationDelay=(-Math.random()*25)+"s";
-    fragment.appendChild(particle);
+    const p=document.createElement("span");
+    p.className="particle";
+    p.style.left=Math.random()*100+"%";
+    p.style.animationDuration=(12+Math.random()*18)+"s";
+    p.style.animationDelay=(-Math.random()*25)+"s";
+    fragment.appendChild(p);
   }
-
   bg.appendChild(fragment);
 })();
 
@@ -853,16 +939,56 @@ const menuBtn=document.getElementById("menu-btn");
 const nav=document.getElementById("nav");
 
 if(menuBtn&&nav){
-  menuBtn.addEventListener("click",function(){
-    nav.classList.toggle("open");
+  menuBtn.addEventListener("click",()=>{
+    const opened=nav.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded",String(opened));
+    menuBtn.textContent=opened?"×":"☰";
   });
 
-  nav.querySelectorAll("a").forEach(function(link){
-    link.addEventListener("click",function(){
+  nav.querySelectorAll("a").forEach(link=>{
+    link.addEventListener("click",()=>{
       nav.classList.remove("open");
+      menuBtn.textContent="☰";
+      menuBtn.setAttribute("aria-expanded","false");
     });
   });
 }
+
+/* SCROLL EFFECTS */
+const revealElements=document.querySelectorAll(
+  ".reveal,.reveal-left,.reveal-right"
+);
+
+if("IntersectionObserver" in window){
+  const revealObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add("visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  },{threshold:.12,rootMargin:"0px 0px -35px 0px"});
+
+  revealElements.forEach(el=>revealObserver.observe(el));
+}else{
+  revealElements.forEach(el=>el.classList.add("visible"));
+}
+
+/* HEADER AND TOP BUTTON */
+const header=document.getElementById("site-header");
+const topBtn=document.getElementById("top-btn");
+
+function handleScroll(){
+  const y=window.scrollY;
+  header.classList.toggle("scrolled",y>40);
+  topBtn.classList.toggle("visible",y>500);
+}
+window.addEventListener("scroll",handleScroll,{passive:true});
+handleScroll();
+
+topBtn.addEventListener("click",()=>{
+  window.scrollTo({top:0,behavior:"smooth"});
+});
 
 /* CALCULATOR */
 const calcPrice=document.getElementById("calc-price");
@@ -880,13 +1006,12 @@ function calculatePrice(){
   if(design)total+=Number(design.value);
   if(animation)total+=Number(animation.value);
 
-  document.querySelectorAll('input[name="extra"]:checked').forEach(function(item){
+  document.querySelectorAll('input[name="extra"]:checked').forEach(item=>{
     total+=Number(item.value);
   });
 
-  const previous=calcPrice.textContent;
   const next=total.toLocaleString("ru-RU")+" ₽";
-
+  const previous=calcPrice.textContent;
   calcPrice.textContent=next;
 
   if(previous!==next){
@@ -894,73 +1019,64 @@ function calculatePrice(){
     void calcPrice.offsetWidth;
     calcPrice.classList.add("changed");
   }
-
   return total;
 }
 
-document.querySelectorAll('#calculator input').forEach(function(input){
+document.querySelectorAll('#calculator input').forEach(input=>{
   input.addEventListener("change",calculatePrice);
 });
 
-if(calcReset){
-  calcReset.addEventListener("click",function(){
-    document.querySelector('input[name="site"][value="5000"]').checked=true;
-    document.querySelector('input[name="design"][value="0"]').checked=true;
-    document.querySelector('input[name="animation"][value="0"]').checked=true;
+calcReset.addEventListener("click",()=>{
+  document.querySelector('input[name="site"][value="5000"]').checked=true;
+  document.querySelector('input[name="design"][value="0"]').checked=true;
+  document.querySelector('input[name="animation"][value="0"]').checked=true;
 
-    document.querySelectorAll('input[name="extra"]').forEach(function(item){
-      item.checked=false;
-    });
-
-    calculatePrice();
+  document.querySelectorAll('input[name="extra"]').forEach(item=>{
+    item.checked=false;
   });
-}
+  calculatePrice();
+});
 
-if(calcOrder){
-  calcOrder.addEventListener("click",function(){
-    const total=calculatePrice();
+calcOrder.addEventListener("click",()=>{
+  const total=calculatePrice();
 
-    const site=document.querySelector('input[name="site"]:checked');
-    const design=document.querySelector('input[name="design"]:checked');
-    const animation=document.querySelector('input[name="animation"]:checked');
+  const site=document.querySelector('input[name="site"]:checked');
+  const design=document.querySelector('input[name="design"]:checked');
+  const animation=document.querySelector('input[name="animation"]:checked');
 
-    const siteNames={
-      "5000":"Лендинг",
-      "10000":"Сайт компании",
-      "8000":"Портфолио",
-      "20000":"Индивидуальный проект"
-    };
+  const siteNames={
+    "5000":"Лендинг",
+    "10000":"Сайт компании",
+    "8000":"Портфолио",
+    "20000":"Индивидуальный проект"
+  };
 
-    let extras=[];
-
-    document.querySelectorAll('input[name="extra"]:checked').forEach(function(item){
-      extras.push(item.parentElement.textContent.trim());
-    });
-
-    const description=
-      "Заявка через калькулятор WEBCRAFT.STUDIO\n"+
-      "Тип сайта: "+(siteNames[site.value]||"Не выбран")+"\n"+
-      "Дизайн: "+(design.value==="5000"?"Premium":"Стандартный")+"\n"+
-      "Анимации: "+(animation.value==="7000"?"Сложные":animation.value==="3000"?"Продвинутые":"Базовые")+"\n"+
-      "Дополнительные функции: "+(extras.length?extras.join(", "):"Не выбраны")+"\n"+
-      "Предварительная стоимость: "+total.toLocaleString("ru-RU")+" ₽";
-
-    const form=document.getElementById("order-form");
-
-    form.querySelector('[name="service"]').value="Разработка сайта";
-    form.querySelector('[name="description"]').value=description;
-
-    document.getElementById("contact").scrollIntoView({
-      behavior:"smooth"
-    });
-
-    setTimeout(function(){
-      form.querySelector('[name="name"]').focus({
-        preventScroll:true
-      });
-    },700);
+  const extras=[];
+  document.querySelectorAll('input[name="extra"]:checked').forEach(item=>{
+    extras.push(item.parentElement.textContent.trim());
   });
-}
+
+  const description=
+    "Заявка через калькулятор WEBCRAFT.STUDIO\n"+
+    "Тип сайта: "+(siteNames[site.value]||"Не выбран")+"\n"+
+    "Дизайн: "+(design.value==="5000"?"Premium":"Стандартный")+"\n"+
+    "Анимации: "+(
+      animation.value==="7000"?"Сложные":
+      animation.value==="3000"?"Продвинутые":"Базовые"
+    )+"\n"+
+    "Дополнительные функции: "+(extras.length?extras.join(", "):"Не выбраны")+"\n"+
+    "Предварительная стоимость: "+total.toLocaleString("ru-RU")+" ₽";
+
+  const form=document.getElementById("order-form");
+  form.querySelector('[name="service"]').value="Разработка сайта";
+  form.querySelector('[name="description"]').value=description;
+
+  document.getElementById("contact").scrollIntoView({behavior:"smooth"});
+
+  setTimeout(()=>{
+    form.querySelector('[name="name"]').focus({preventScroll:true});
+  },700);
+});
 
 calculatePrice();
 
@@ -969,41 +1085,38 @@ const form=document.getElementById("order-form");
 const message=document.getElementById("form-message");
 const submitBtn=document.getElementById("submit-btn");
 
-if(form&&message&&submitBtn){
-  form.addEventListener("submit",async function(event){
-    event.preventDefault();
+form.addEventListener("submit",async event=>{
+  event.preventDefault();
 
-    submitBtn.disabled=true;
-    submitBtn.textContent="Отправляем...";
-    message.textContent="";
+  submitBtn.disabled=true;
+  submitBtn.textContent="Отправляем...";
+  message.textContent="";
 
-    const data=Object.fromEntries(new FormData(form).entries());
+  const data=Object.fromEntries(new FormData(form).entries());
 
-    try{
-      const response=await fetch("/api/send-order",{
-        method:"POST",
-        headers:{"Content-Type":"application/json"},
-        body:JSON.stringify(data)
-      });
+  try{
+    const response=await fetch("/api/send-order",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(data)
+    });
 
-      const result=await response.json();
+    const result=await response.json();
 
-      if(!response.ok){
-        throw new Error(result.error||"Не удалось отправить заявку");
-      }
-
-      message.textContent="Заявка №"+result.orderId+" успешно отправлена!";
-      form.reset();
-
-    }catch(error){
-      message.textContent=error.message||"Ошибка. Попробуйте ещё раз.";
-
-    }finally{
-      submitBtn.disabled=false;
-      submitBtn.textContent="Отправить заявку ↗";
+    if(!response.ok){
+      throw new Error(result.error||"Не удалось отправить заявку");
     }
-  });
-}
+
+    message.textContent="Заявка №"+result.orderId+" успешно отправлена!";
+    form.reset();
+
+  }catch(error){
+    message.textContent=error.message||"Ошибка. Попробуйте ещё раз.";
+  }finally{
+    submitBtn.disabled=false;
+    submitBtn.textContent="Отправить заявку ↗";
+  }
+});
 </script>
 
 </body>
