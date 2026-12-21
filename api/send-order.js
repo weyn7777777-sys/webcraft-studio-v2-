@@ -4,42 +4,35 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { name, contact, service, description } = req.body || {};
+    const { name, contact, message } = req.body;
 
-    if (!name || !contact || !service) {
+    if (!name || !contact) {
       return res.status(400).json({
-        error: "Заполните обязательные поля"
+        error: "Заполните имя и контакт"
       });
     }
 
-    const TOKEN = process.env.TELEGRAM_BOT_TOKEN;
-    const GROUP_ID = process.env.TELEGRAM_GROUP_ID;
+    const token = process.env.TELEGRAM_BOT_TOKEN;
+    const chatId = process.env.TELEGRAM_GROUP_ID;
 
-    if (!TOKEN || !GROUP_ID) {
-      return res.status(500).json({
-        error: "Не настроены переменные Telegram"
-      });
-    }
+    const text = `
+🚀 НОВАЯ ЗАЯВКА — WEBCRAFT.STUDIO
 
-    const message = [
-      "🆕 НОВАЯ ЗАЯВКА — WEBCRAFT.STUDIO",
-      "",
-      `👤 Имя: ${name}`,
-      `📞 Контакт: ${contact}`,
-      `💼 Услуга: ${service}`,
-      `📝 Описание: ${description || "Не указано"}`
-    ].join("\n");
+👤 Имя: ${name}
+📞 Контакт: ${contact}
+📝 Заказ: ${message || "Не указан"}
+`;
 
     const response = await fetch(
-      `https://api.telegram.org/bot${TOKEN}/sendMessage`,
+      `https://api.telegram.org/bot${token}/sendMessage`,
       {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          chat_id: GROUP_ID,
-          text: message
+          chat_id: chatId,
+          text
         })
       }
     );
@@ -47,16 +40,14 @@ export default async function handler(req, res) {
     const result = await response.json();
 
     if (!result.ok) {
-      return res.status(500).json({
-        error: "Telegram не принял сообщение"
-      });
+      throw new Error("Telegram error");
     }
 
     return res.status(200).json({ success: true });
 
   } catch (error) {
     return res.status(500).json({
-      error: "Ошибка сервера"
+      error: "Ошибка отправки заявки"
     });
   }
 }
