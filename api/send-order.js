@@ -1,6 +1,7 @@
-
 export default async function handler(req, res) {
+  // Только POST-запросы
   if (req.method !== "POST") {
+    res.setHeader("Allow", "POST");
     return res.status(405).json({
       success: false,
       error: "Method not allowed"
@@ -10,46 +11,90 @@ export default async function handler(req, res) {
   try {
     const { name, contact, message } = req.body || {};
 
-    if (!name || !contact) {
+    // Проверка данных
+    if (
+      typeof name !== "string" ||
+      typeof contact !== "string"
+    ) {
       return res.status(400).json({
         success: false,
         error: "Заполните имя и контакт"
       });
     }
 
+    const clientName = name.trim();
+    const clientContact = contact.trim();
+    const clientMessage =
+      typeof message === "string" ? message.trim() : "";
+
+    if (!clientName || !clientContact) {
+      return res.status(400).json({
+        success: false,
+        error: "Заполните имя и контакт"
+      });
+    }
+
+    if (
+      clientName.length > 80 ||
+      clientContact.length > 120 ||
+      clientMessage.length > 2000
+    ) {
+      return res.status(400).json({
+        success: false,
+        error: "Слишком длинные данные"
+      });
+    }
+
+    // Переменные окружения Vercel
     const token = process.env.TELEGRAM_BOT_TOKEN;
     const chatId = process.env.TELEGRAM_GROUP_ID;
 
     if (!token || !chatId) {
-      throw new Error("Telegram environment variables missing");
+      console.error("Telegram configuration missing");
+
+      return res.status(500).json({
+        success: false,
+        error: "Сервис временно недоступен"
+      });
     }
 
+    // Номер заказа
     const orderId =
-      "WC-" +
-      Date.now().toString().slice(-8);
+      "WC-" + Date.now().toString().slice(-8);
 
     const date = new Date().toLocaleString("ru-RU", {
       timeZone: "Europe/Moscow"
     });
 
+    // Защита HTML-разметки Telegram
+    const escapeHTML = (value) =>
+      value.replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[char]);
+
     const text = [
-      "🚀 WEBCRAFT.STUDIO",
+      "🚀 <b>WEBCRAFT.STUDIO</b>",
       "━━━━━━━━━━━━━━━━",
-      "🆕 НОВАЯ ЗАЯВКА",
+      "🆕 <b>НОВАЯ ЗАЯВКА</b>",
       "",
-      `🔖 Заказ: ${orderId}`,
-      `👤 Клиент: ${name}`,
-      `📞 Контакт: ${contact}`,
+      `🔖 Заказ: <code>${orderId}</code>`,
+      `👤 Клиент: ${escapeHTML(clientName)}`,
+      `📞 Контакт: ${escapeHTML(clientContact)}`,
       "",
-      "📝 Описание:",
-      message || "Не указано",
+      "📝 <b>Описание:</b>",
+      escapeHTML(clientMessage || "Не указано"),
       "",
       `🕒 Дата: ${date}`,
       "━━━━━━━━━━━━━━━━",
-      "⚡ DIGITAL EXPERIENCE"
+      "⚡ <b>DIGITAL EXPERIENCE</b>"
     ].join("\n");
 
-    const telegramResponse = await fetch(
+    // Отправка в Telegram
+    const response = await fetch(
       `https://api.telegram.org/bot${token}/sendMessage`,
       {
         method: "POST",
@@ -58,22 +103,28 @@ export default async function handler(req, res) {
         },
         body: JSON.stringify({
           chat_id: chatId,
-          text: text
+          text,
+          parse_mode: "HTML"
         })
       }
     );
 
-    const telegramResult = await telegramResponse.json();
+    const result = await response.json();
 
-    if (!telegramResponse.ok || !telegramResult.ok) {
-      throw new Error(
-        telegramResult.description || "Telegram send failed"
-      );
+    if (!response.ok || !result.ok) {
+      console.error("Telegram API error:", result.description);
+
+      return res.status(502).json({
+        success: false,
+        error: "Не удалось отправить заявку"
+      });
     }
 
+    // Успешный ответ
     return res.status(200).json({
       success: true,
-      orderId: orderId
+      orderId,
+      message: "Заявка успешно отправлена"
     });
 
   } catch (error) {
@@ -81,7 +132,7 @@ export default async function handler(req, res) {
 
     return res.status(500).json({
       success: false,
-      error: "Не удалось отправить заявку"
+      error: "Внутренняя ошибка сервера"
     });
   }
 }
