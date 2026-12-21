@@ -1,5 +1,4 @@
 export default async function handler(req, res) {
-  // Разрешаем только POST
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     return res.status(405).json({
@@ -19,19 +18,11 @@ export default async function handler(req, res) {
       deadline
     } = req.body || {};
 
-    // Проверка обязательных полей
-    if (
-      typeof name !== "string" ||
-      typeof contact !== "string"
-    ) {
-      return res.status(400).json({
-        success: false,
-        error: "Заполните имя и контакт"
-      });
-    }
+    const clientName =
+      typeof name === "string" ? name.trim() : "";
 
-    const clientName = name.trim();
-    const clientContact = contact.trim();
+    const clientContact =
+      typeof contact === "string" ? contact.trim() : "";
 
     const clientService =
       typeof service === "string" ? service.trim() : "";
@@ -56,7 +47,6 @@ export default async function handler(req, res) {
       });
     }
 
-    // Ограничение длины данных
     if (
       clientName.length > 80 ||
       clientContact.length > 150 ||
@@ -71,12 +61,13 @@ export default async function handler(req, res) {
       });
     }
 
-    // Настройки Telegram
-    const token = process.env.TELEGRAM_BOT_TOKEN;
-    const chatId = process.env.TELEGRAM_GROUP_ID;
+    // Supabase configuration
+    const supabaseUrl = process.env.SUPABASE_URL;
+    const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    const publishableKey = process.env.SUPABASE_PUBLISHABLE_KEY;
 
-    if (!token || !chatId) {
-      console.error("Telegram configuration missing");
+    if (!supabaseUrl || !serviceKey || !publishableKey) {
+      console.error("Supabase configuration missing");
 
       return res.status(500).json({
         success: false,
@@ -84,81 +75,165 @@ export default async function handler(req, res) {
       });
     }
 
-    // Экранирование HTML
-    const escapeHTML = (value) =>
-      value.replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      })[char]);
+    // Проверяем авторизацию клиента
+    let userId = null;
 
-    // Номер заказа
-    const orderId =
-      "WC-" + Date.now().toString().slice(-8);
+    const authorization = req.headers.authorization || "";
 
-    const date = new Date().toLocaleString("ru-RU", {
-      timeZone: "Europe/Moscow"
-    });
+    if (authorization) {
+      const accessToken = authorization.replace(/^Bearer\s+/i, "");
 
-    // Формирование заявки
-    const text = [
-      "🚀 <b>WEBCRAFT.STUDIO</b>",
-      "━━━━━━━━━━━━━━━━",
-      "🆕 <b>НОВАЯ ЗАЯВКА</b>",
-      "",
-      `🔖 Заказ: <code>${orderId}</code>`,
-      `👤 Клиент: ${escapeHTML(clientName)}`,
-      `📞 Контакт: ${escapeHTML(clientContact)}`,
-      `💼 Услуга: ${escapeHTML(clientService || "Не указана")}`,
-      "",
-      "📝 <b>Описание проекта:</b>",
-      escapeHTML(clientDescription || "Не указано"),
-      "",
-      `💰 Бюджет: ${escapeHTML(clientBudget)}`,
-      `⏳ Сроки: ${escapeHTML(clientDeadline)}`,
-      "",
-      `🕒 Дата: ${date}`,
-      "━━━━━━━━━━━━━━━━",
-      "⚡ <b>DIGITAL EXPERIENCE</b>"
-    ].join("\n");
+      if (!accessToken || accessToken === authorization) {
+        return res.status(401).json({
+          success: false,
+          error: "Некорректный токен авторизации"
+        });
+      }
 
-    // Отправка сообщения в Telegram
-    const telegramResponse = await fetch(
-      `https://api.telegram.org/bot${token}/sendMessage`,
+      const authResponse = await fetch(
+        `${supabaseUrl}/auth/v1/user`,
+        {
+          headers: {
+            apikey: publishableKey,
+            Authorization: `Bearer ${accessToken}`
+          }
+        }
+      );
+
+      if (!authResponse.ok) {
+        return res.status(401).json({
+          success: false,
+          error: "Сессия истекла. Войдите в аккаунт снова."
+        });
+      }
+
+      const authUser = await authResponse.json();
+      userId = authUser.id;
+
+      if (!userId) {
+        return res.status(401).json({
+          success: false,
+          error: "Не удалось определить пользователя"
+        });
+      }
+    }
+
+    // Сохраняем заявку в Supabase
+    const leadResponse = await fetch(
+      `${supabaseUrl}/rest/v1/leads`,
       {
         method: "POST",
         headers: {
-          "Content-Type": "application/json"
+          apikey: serviceKey,
+          Authorization: `Bearer ${serviceKey}`,
+          "Content-Type": "application/json",
+          Prefer: "return=representation"
         },
         body: JSON.stringify({
-          chat_id: chatId,
-          text,
-          parse_mode: "HTML"
+          "имя": clientName,
+          "контакт": clientContact,
+          "сообщение": clientDescription,
+          status: "Новая заявка",
+          user_id: userId,
+          service: clientService,
+          budget: clientBudget,
+          deadline: clientDeadline
         })
       }
     );
 
-    const telegramResult = await telegramResponse.json();
+    const leadResult = await leadResponse.json();
 
-    if (!telegramResponse.ok || !telegramResult.ok) {
-      console.error(
-        "Telegram error:",
-        telegramResult.description
-      );
+    if (!leadResponse.ok || !leadResult?.[0]?.id) {
+      console.error("Supabase insert error:", leadResult);
 
-      return res.status(502).json({
+      return res.status(500).json({
         success: false,
-        error: "Не удалось отправить заявку"
+        error: "Не удалось сохранить заявку"
       });
     }
 
-    // Успешная отправка
+    const orderId =
+      "WC-" + String(leadResult[0].id).padStart(6, "0");
+
+    // Telegram configuration
+    const token = process.env.TELEGRAM_BOT_TOKEN;
+    const chatId = process.env.TELEGRAM_GROUP_ID;
+
+    let telegramSent = false;
+
+    if (token && chatId) {
+      const escapeHTML = (value) =>
+        String(value).replace(/[&<>"']/g, char => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        })[char]);
+
+      const date = new Date().toLocaleString("ru-RU", {
+        timeZone: "Europe/Moscow"
+      });
+
+      const telegramText = [
+        "🚀 <b>WEBCRAFT.STUDIO</b>",
+        "━━━━━━━━━━━━━━━━",
+        "🆕 <b>НОВАЯ ЗАЯВКА</b>",
+        "",
+        `🔖 Заказ: <code>${orderId}</code>`,
+        `👤 Клиент: ${escapeHTML(clientName)}`,
+        `📞 Контакт: ${escapeHTML(clientContact)}`,
+        `💼 Услуга: ${escapeHTML(clientService || "Не указана")}`,
+        `👤 Аккаунт: ${userId ? "Авторизован" : "Гость"}`,
+        "",
+        "📝 <b>Описание проекта:</b>",
+        escapeHTML(clientDescription || "Не указано"),
+        "",
+        `💰 Бюджет: ${escapeHTML(clientBudget)}`,
+        `⏳ Сроки: ${escapeHTML(clientDeadline)}`,
+        "",
+        `🕒 Дата: ${date}`,
+        "━━━━━━━━━━━━━━━━",
+        "⚡ <b>DIGITAL EXPERIENCE</b>"
+      ].join("\n");
+
+      try {
+        const telegramResponse = await fetch(
+          `https://api.telegram.org/bot${token}/sendMessage`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              chat_id: chatId,
+              text: telegramText,
+              parse_mode: "HTML"
+            })
+          }
+        );
+
+        const telegramResult = await telegramResponse.json();
+
+        telegramSent =
+          telegramResponse.ok && telegramResult.ok;
+
+        if (!telegramSent) {
+          console.error("Telegram error:", telegramResult);
+        }
+      } catch (error) {
+        console.error("Telegram request failed:", error);
+      }
+    } else {
+      console.error("Telegram configuration missing");
+    }
+
     return res.status(200).json({
       success: true,
       orderId,
-      message: "Заявка успешно отправлена"
+      telegramSent,
+      message: "Заявка успешно сохранена"
     });
 
   } catch (error) {
