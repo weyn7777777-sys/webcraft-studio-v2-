@@ -1,5 +1,5 @@
 export default async function handler(req, res) {
-  // Только POST-запросы
+  // Разрешаем только POST
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     return res.status(405).json({
@@ -9,9 +9,17 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { name, contact, message } = req.body || {};
+    const {
+      name,
+      contact,
+      service,
+      description,
+      message,
+      budget,
+      deadline
+    } = req.body || {};
 
-    // Проверка данных
+    // Проверка обязательных полей
     if (
       typeof name !== "string" ||
       typeof contact !== "string"
@@ -24,8 +32,22 @@ export default async function handler(req, res) {
 
     const clientName = name.trim();
     const clientContact = contact.trim();
-    const clientMessage =
-      typeof message === "string" ? message.trim() : "";
+
+    const clientService =
+      typeof service === "string" ? service.trim() : "";
+
+    const clientDescription =
+      typeof description === "string"
+        ? description.trim()
+        : typeof message === "string"
+          ? message.trim()
+          : "";
+
+    const clientBudget =
+      typeof budget === "string" ? budget.trim() : "Не указан";
+
+    const clientDeadline =
+      typeof deadline === "string" ? deadline.trim() : "Не указаны";
 
     if (!clientName || !clientContact) {
       return res.status(400).json({
@@ -34,10 +56,14 @@ export default async function handler(req, res) {
       });
     }
 
+    // Ограничение длины данных
     if (
       clientName.length > 80 ||
-      clientContact.length > 120 ||
-      clientMessage.length > 2000
+      clientContact.length > 150 ||
+      clientService.length > 100 ||
+      clientDescription.length > 3000 ||
+      clientBudget.length > 100 ||
+      clientDeadline.length > 100
     ) {
       return res.status(400).json({
         success: false,
@@ -45,7 +71,7 @@ export default async function handler(req, res) {
       });
     }
 
-    // Переменные окружения Vercel
+    // Настройки Telegram
     const token = process.env.TELEGRAM_BOT_TOKEN;
     const chatId = process.env.TELEGRAM_GROUP_ID;
 
@@ -58,6 +84,16 @@ export default async function handler(req, res) {
       });
     }
 
+    // Экранирование HTML
+    const escapeHTML = (value) =>
+      value.replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[char]);
+
     // Номер заказа
     const orderId =
       "WC-" + Date.now().toString().slice(-8);
@@ -66,16 +102,7 @@ export default async function handler(req, res) {
       timeZone: "Europe/Moscow"
     });
 
-    // Защита HTML-разметки Telegram
-    const escapeHTML = (value) =>
-      value.replace(/[&<>"']/g, (char) => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      })[char]);
-
+    // Формирование заявки
     const text = [
       "🚀 <b>WEBCRAFT.STUDIO</b>",
       "━━━━━━━━━━━━━━━━",
@@ -84,17 +111,21 @@ export default async function handler(req, res) {
       `🔖 Заказ: <code>${orderId}</code>`,
       `👤 Клиент: ${escapeHTML(clientName)}`,
       `📞 Контакт: ${escapeHTML(clientContact)}`,
+      `💼 Услуга: ${escapeHTML(clientService || "Не указана")}`,
       "",
-      "📝 <b>Описание:</b>",
-      escapeHTML(clientMessage || "Не указано"),
+      "📝 <b>Описание проекта:</b>",
+      escapeHTML(clientDescription || "Не указано"),
+      "",
+      `💰 Бюджет: ${escapeHTML(clientBudget)}`,
+      `⏳ Сроки: ${escapeHTML(clientDeadline)}`,
       "",
       `🕒 Дата: ${date}`,
       "━━━━━━━━━━━━━━━━",
       "⚡ <b>DIGITAL EXPERIENCE</b>"
     ].join("\n");
 
-    // Отправка в Telegram
-    const response = await fetch(
+    // Отправка сообщения в Telegram
+    const telegramResponse = await fetch(
       `https://api.telegram.org/bot${token}/sendMessage`,
       {
         method: "POST",
@@ -109,10 +140,13 @@ export default async function handler(req, res) {
       }
     );
 
-    const result = await response.json();
+    const telegramResult = await telegramResponse.json();
 
-    if (!response.ok || !result.ok) {
-      console.error("Telegram API error:", result.description);
+    if (!telegramResponse.ok || !telegramResult.ok) {
+      console.error(
+        "Telegram error:",
+        telegramResult.description
+      );
 
       return res.status(502).json({
         success: false,
@@ -120,7 +154,7 @@ export default async function handler(req, res) {
       });
     }
 
-    // Успешный ответ
+    // Успешная отправка
     return res.status(200).json({
       success: true,
       orderId,
