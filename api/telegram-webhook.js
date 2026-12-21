@@ -7,28 +7,30 @@ export default async function handler(req, res) {
   const update = req.body;
 
   if (!TOKEN) {
-    return res.status(500).json({ error: "Bot token missing" });
+    return res.status(500).json({
+      error: "Bot token missing"
+    });
   }
 
-  const sendMessage = async (chatId, text, keyboard = true) => {
+  const sendMessage = async (chatId, text) => {
     return fetch(
       `https://api.telegram.org/bot${TOKEN}/sendMessage`,
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json"
+        },
         body: JSON.stringify({
           chat_id: chatId,
           text,
-          reply_markup: keyboard
-            ? {
-                keyboard: [
-                  [{ text: "📥 Заказы" }, { text: "📊 Статистика" }],
-                  [{ text: "👥 Команда" }, { text: "🌐 Проекты" }]
-                ],
-                resize_keyboard: true,
-                is_persistent: true
-              }
-            : undefined
+          reply_markup: {
+            keyboard: [
+              [{ text: "📥 Заказы" }, { text: "📊 Статистика" }],
+              [{ text: "👥 Команда" }, { text: "🌐 Проекты" }]
+            ],
+            resize_keyboard: true,
+            is_persistent: true
+          }
         })
       }
     );
@@ -38,46 +40,49 @@ export default async function handler(req, res) {
     const chatId = update.message.chat.id;
     const text = (update.message.text || "").trim();
 
-    if (text === "/start" || text === "/menu") {
-      await sendMessage(
-        chatId,
-        "🚀 WEBCRAFT CONTROL\n\nПанель управления вашей студией.\n\nВыберите раздел:"
-      );
-    }
+    // Игнорируем обычные сообщения
+    if (
+      text === "/start" ||
+      text === "/menu" ||
+      text === "📥 Заказы" ||
+      text === "📊 Статистика" ||
+      text === "👥 Команда" ||
+      text === "🌐 Проекты"
+    ) {
+      if (text === "/start" || text === "/menu") {
+        await sendMessage(
+          chatId,
+          "🚀 WEBCRAFT CONTROL\n\nПанель управления студией.\n\nВыберите раздел:"
+        );
+      }
 
-    else if (text === "📥 Заказы") {
-      await sendMessage(
-        chatId,
-        "📥 ЗАКАЗЫ\n\nРаздел заказов открыт!\n\nПодключение хранения и просмотра заявок — следующий этап."
-      );
-    }
+      else if (text === "📥 Заказы") {
+        await sendMessage(
+          chatId,
+          "📥 ЗАКАЗЫ\n\nРаздел заказов открыт!"
+        );
+      }
 
-    else if (text === "📊 Статистика") {
-      await sendMessage(
-        chatId,
-        "📊 СТАТИСТИКА\n\nПанель статистики открыта.\n\nРеальные показатели появятся после подключения базы заказов."
-      );
-    }
+      else if (text === "📊 Статистика") {
+        await sendMessage(
+          chatId,
+          "📊 СТАТИСТИКА\n\nСкоро здесь появятся реальные показатели."
+        );
+      }
 
-    else if (text === "👥 Команда") {
-      await sendMessage(
-        chatId,
-        "👥 КОМАНДА WEBCRAFT.STUDIO\n\n💻 Разработка сайтов\n🤝 Работа с клиентами\n🤖 Telegram-боты\n\nМы создаём цифровые решения!"
-      );
-    }
+      else if (text === "👥 Команда") {
+        await sendMessage(
+          chatId,
+          "👥 КОМАНДА WEBCRAFT.STUDIO\n\n💻 Разработка сайтов\n🤝 Работа с клиентами\n🤖 Telegram-боты"
+        );
+      }
 
-    else if (text === "🌐 Проекты") {
-      await sendMessage(
-        chatId,
-        "🌐 ПРОЕКТЫ\n\nWEBCRAFT.STUDIO\n\nНаш сайт:\nhttps://webcraft-studio-v2.vercel.app/"
-      );
-    }
-
-    else {
-      await sendMessage(
-        chatId,
-        "Используйте кнопки меню для управления студией."
-      );
+      else if (text === "🌐 Проекты") {
+        await sendMessage(
+          chatId,
+          "🌐 ПРОЕКТЫ\n\nhttps://webcraft-studio-v2.vercel.app/"
+        );
+      }
     }
   }
 
