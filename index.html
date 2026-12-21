@@ -17,6 +17,262 @@ window.va = window.va || function () {
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
+
+<!-- WEBCRAFT CLIENT CABINET -->
+<div id="client-auth" class="auth-overlay">
+  <div class="auth-card">
+    <button id="auth-close" class="auth-close">×</button>
+
+    <div class="auth-logo">WEBCRAFT<span>.</span>STUDIO</div>
+    <p class="auth-tag">CLIENT PORTAL</p>
+
+    <h2 id="auth-title">Вход в аккаунт</h2>
+    <p class="auth-description">
+      Управляйте своими проектами в одном месте.
+    </p>
+
+    <form id="auth-form">
+      <input
+        id="auth-name"
+        type="text"
+        placeholder="Ваше имя"
+        maxlength="80"
+        autocomplete="name"
+        style="display:none"
+      >
+
+      <input
+        id="auth-email"
+        type="email"
+        placeholder="Email"
+        autocomplete="email"
+        required
+      >
+
+      <input
+        id="auth-password"
+        type="password"
+        placeholder="Пароль"
+        minlength="6"
+        autocomplete="current-password"
+        required
+      >
+
+      <button class="btn" type="submit" id="auth-submit">
+        Войти ↗
+      </button>
+
+      <p id="auth-message" aria-live="polite"></p>
+    </form>
+
+    <button id="auth-switch" class="auth-switch">
+      Нет аккаунта? Зарегистрироваться
+    </button>
+  </div>
+</div>
+
+<style>
+.auth-overlay {
+  position:fixed;
+  inset:0;
+  z-index:10000;
+  background:#03060bea;
+  backdrop-filter:blur(15px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.auth-overlay.active {display:flex}
+
+.auth-card {
+  position:relative;
+  width:100%;
+  max-width:430px;
+  padding:38px;
+  background:#0b1420;
+  border:1px solid #17425b;
+  border-radius:14px;
+  box-shadow:0 20px 80px #000b;
+  animation:fadeUp .35s both;
+}
+.auth-close {
+  position:absolute;
+  right:18px;
+  top:15px;
+  background:none;
+  border:0;
+  color:#9eafc3;
+  font-size:27px;
+  cursor:pointer;
+}
+.auth-logo {font-weight:900;font-size:19px}
+.auth-logo span {color:#00c8ff}
+.auth-tag {
+  color:#00c8ff;
+  font-size:10px;
+  letter-spacing:4px;
+  margin-top:12px;
+}
+.auth-card h2 {margin-top:30px;font-size:27px}
+.auth-description {
+  color:#91a2b7;
+  font-size:13px;
+  line-height:1.6;
+  margin:12px 0 25px;
+}
+.auth-card form {margin:0}
+.auth-card .btn {width:100%}
+#auth-message {
+  color:#00c8ff;
+  font-size:12px;
+  line-height:1.6;
+}
+.auth-switch {
+  margin-top:20px;
+  background:none;
+  border:0;
+  color:#00c8ff;
+  cursor:pointer;
+  font-size:13px;
+}
+</style>
+
+<script>
+(function () {
+  const client = window.supabaseClient;
+
+  if (!client) {
+    console.error("Supabase client not initialized");
+    return;
+  }
+
+  const overlay = document.getElementById("client-auth");
+  const form = document.getElementById("auth-form");
+  const nameInput = document.getElementById("auth-name");
+  const emailInput = document.getElementById("auth-email");
+  const passwordInput = document.getElementById("auth-password");
+  const title = document.getElementById("auth-title");
+  const submit = document.getElementById("auth-submit");
+  const message = document.getElementById("auth-message");
+  const switchBtn = document.getElementById("auth-switch");
+
+  let mode = "login";
+
+  function showAuth() {
+    overlay.classList.add("active");
+  }
+
+  function closeAuth() {
+    overlay.classList.remove("active");
+  }
+
+  function setMode(nextMode) {
+    mode = nextMode;
+    const registering = mode === "register";
+
+    title.textContent = registering
+      ? "Создание аккаунта"
+      : "Вход в аккаунт";
+
+    nameInput.style.display = registering ? "block" : "none";
+    nameInput.required = registering;
+
+    submit.textContent = registering
+      ? "Зарегистрироваться ↗"
+      : "Войти ↗";
+
+    switchBtn.textContent = registering
+      ? "Уже есть аккаунт? Войти"
+      : "Нет аккаунта? Зарегистрироваться";
+
+    passwordInput.autocomplete = registering
+      ? "new-password"
+      : "current-password";
+
+    message.textContent = "";
+  }
+
+  switchBtn.addEventListener("click", () => {
+    setMode(mode === "login" ? "register" : "login");
+  });
+
+  document.getElementById("auth-close")
+    .addEventListener("click", closeAuth);
+
+  overlay.addEventListener("click", event => {
+    if (event.target === overlay) closeAuth();
+  });
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    submit.disabled = true;
+    message.textContent = "Подождите...";
+
+    try {
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+      let result;
+
+      if (mode === "register") {
+        result = await client.auth.signUp({
+          email,
+          password,
+          options: {
+            data: {
+              full_name: nameInput.value.trim()
+            }
+          }
+        });
+      } else {
+        result = await client.auth.signInWithPassword({
+          email,
+          password
+        });
+      }
+
+      if (result.error) throw result.error;
+
+      if (mode === "register" && !result.data.session) {
+        message.textContent =
+          "Аккаунт создан. Проверьте почту и подтвердите регистрацию.";
+        return;
+      }
+
+      message.textContent = "Вы успешно вошли!";
+      closeAuth();
+      form.reset();
+
+    } catch (error) {
+      message.textContent = error.message || "Ошибка авторизации";
+    } finally {
+      submit.disabled = false;
+    }
+  });
+
+  window.openClientAuth = showAuth;
+
+  client.auth.onAuthStateChange((event, session) => {
+    console.log("CLIENT AUTH:", event, session ? "ACTIVE" : "NO SESSION");
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const nav = document.getElementById("nav");
+    if (!nav) return;
+
+    const button = document.createElement("a");
+    button.href = "#client";
+    button.textContent = "Личный кабинет";
+    button.addEventListener("click", event => {
+      event.preventDefault();
+      showAuth();
+    });
+
+    nav.appendChild(button);
+  });
+})();
+</script>
 body{
   background:#05070c;color:#f4f7ff;
   font-family:Arial,sans-serif;overflow-x:hidden;isolation:isolate
