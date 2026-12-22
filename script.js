@@ -1,5 +1,15 @@
-
 "use strict";
+
+/* =========================
+   ЗАЩИТА ОТ ЗАВИСАНИЯ
+========================= */
+
+// Сразу показываем весь контент сайта
+document.documentElement.classList.remove("js-ready");
+
+document.querySelectorAll(".reveal").forEach(element => {
+  element.classList.add("visible");
+});
 
 /* =========================
    МОБИЛЬНОЕ МЕНЮ
@@ -23,26 +33,26 @@ nav?.querySelectorAll("a").forEach(link => {
 });
 
 /* =========================
-   АНИМАЦИИ ПОЯВЛЕНИЯ
+   АНИМАЦИИ
 ========================= */
 
-document.documentElement.classList.add("js-ready");
+try {
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
 
-const revealElements = document.querySelectorAll(".reveal");
-
-if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
+    document.querySelectorAll(".reveal").forEach(element => {
+      observer.observe(element);
     });
-  }, { threshold: 0.12 });
-
-  revealElements.forEach(element => observer.observe(element));
-} else {
-  revealElements.forEach(element => element.classList.add("visible"));
+  }
+} catch (error) {
+  console.error("Ошибка анимации:", error);
 }
 
 /* =========================
@@ -52,6 +62,8 @@ if ("IntersectionObserver" in window) {
 document.querySelectorAll(".case-toggle").forEach(button => {
   button.addEventListener("click", () => {
     const details = button.nextElementSibling;
+    if (!details) return;
+
     const opened = details.classList.toggle("open");
     button.textContent = opened ? "Скрыть" : "Подробнее";
   });
@@ -73,7 +85,7 @@ function calculatePrice() {
     '#calculator input[type="radio"]:checked, #calculator input[type="checkbox"]:checked'
   ).forEach(input => {
     total += Number(input.value) || 0;
-    selected.push(input.dataset.label);
+    if (input.dataset.label) selected.push(input.dataset.label);
   });
 
   if (calcPrice) {
@@ -93,8 +105,10 @@ calcReset?.addEventListener("click", () => {
   document.querySelectorAll(
     '#calculator input[type="radio"], #calculator input[type="checkbox"]'
   ).forEach(input => {
-    input.checked = input.type === "radio" && input.name === "site" &&
-                    input.value === "3000";
+    input.checked =
+      input.type === "radio" &&
+      input.name === "site" &&
+      input.value === "3000";
   });
 
   calculatePrice();
@@ -105,9 +119,12 @@ calcOrder?.addEventListener("click", () => {
   const service = document.getElementById("client-service");
 
   if (service) {
-    service.value = "Заказ с калькулятора: " +
+    service.value =
+      "Заказ с калькулятора: " +
       result.selected.join(", ") +
-      ". Стоимость: " + result.total + " ₽";
+      ". Стоимость: " +
+      result.total.toLocaleString("ru-RU") +
+      " ₽";
   }
 
   document.getElementById("contact")?.scrollIntoView({
@@ -149,7 +166,6 @@ orderForm?.addEventListener("submit", async event => {
 
   submitBtn.disabled = true;
   submitBtn.textContent = "Отправляем...";
-
   formMessage.textContent = "";
 
   try {
@@ -163,17 +179,16 @@ orderForm?.addEventListener("submit", async event => {
 
     const result = await response.json().catch(() => ({}));
 
-    if (!response.ok || result.success === false) {
+    if (!response.ok || result.success !== true) {
       throw new Error(result.error || "Не удалось отправить заявку");
     }
 
     formMessage.textContent = "✓ Заявка успешно отправлена!";
     formMessage.className = "form-message";
-
     orderForm.reset();
 
   } catch (error) {
-    console.error("Ошибка отправки заявки:", error);
+    console.error("Ошибка отправки:", error);
 
     formMessage.textContent =
       "Ошибка: " + (error.message || "Попробуйте ещё раз.");
@@ -187,12 +202,15 @@ orderForm?.addEventListener("submit", async event => {
 });
 
 /* =========================
-   ПЛАВНАЯ НАВИГАЦИЯ
+   НАВИГАЦИЯ
 ========================= */
 
 document.querySelectorAll('a[href^="#"]').forEach(link => {
   link.addEventListener("click", event => {
-    const target = document.querySelector(link.getAttribute("href"));
+    const selector = link.getAttribute("href");
+    if (!selector || selector === "#") return;
+
+    const target = document.querySelector(selector);
 
     if (target) {
       event.preventDefault();
@@ -201,8 +219,4 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
   });
 });
 
-/* =========================
-   ГОТОВО
-========================= */
-
-console.log("WEBCRAFT.STUDIO: JavaScript загружен.");
+console.log("WEBCRAFT.STUDIO: сайт загружен.");
