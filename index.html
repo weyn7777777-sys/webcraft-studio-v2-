@@ -3,205 +3,608 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f5f2ec">
-<title>Webcraft Studio — сайты для небольшого бизнеса</title>
-<meta name="description" content="Webcraft Studio — делаем лендинги, сайты компаний и портфолио. Называем цену до начала работы.">
+<meta name="theme-color" content="#05070c">
+<title>WEBCRAFT.STUDIO — Digital Experience</title>
+<meta name="description" content="WEBCRAFT.STUDIO — создание современных сайтов, дизайн и цифровые решения для бизнеса.">
+
 <script>
-window.va = window.va || function () {(window.vaq = window.vaq || []).push(arguments);};
+window.va = window.va || function () {
+(window.vaq = window.vaq || []).push(arguments);
+};
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
+
 <style>
-:root{
-  --bg:#f5f2ec;
-  --surface:#fffdf9;
-  --ink:#1f2421;
-  --muted:#5f6661;
-  --line:#ddd6ca;
-  --accent:#2f5d50;
-  --accent-dark:#244a40;
-  --accent-soft:#e7efe9;
-  --danger:#9b3b2e;
-  --serif:Georgia,"Times New Roman",serif;
-  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+:root {
+ --bg:#05070c;
+ --surface:#101722;
+ --surface2:#0b111a;
+ --text:#f4f7fb;
+ --muted:#9aa8b9;
+ --line:rgba(255,255,255,.09);
+ --accent:#00d6a5;
+ --blue:#168bff;
+ --serif:Georgia,serif;
+ --sans:system-ui,-apple-system,"Segoe UI",sans-serif;
 }
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-button,input,textarea,select{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-/* Layout */
-.container{width:100%;max-width:1100px;margin:0 auto;padding:0 24px}
-section{padding:88px 0}
-.section-tag{color:var(--accent);font-size:13px;font-weight:600;margin-bottom:12px}
-.section-title{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.5vw,40px);line-height:1.2;margin-bottom:16px}
-.section-text{color:var(--muted);max-width:640px}
-.alt{background:#efebe3;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+* {box-sizing:border-box;margin:0;padding:0}
 
-/* Header */
-header{position:sticky;top:0;z-index:100;background:#f5f2ee;background:rgba(245,242,236,.96);border-bottom:1px solid var(--line)}
-.header-inner{display:flex;justify-content:space-between;align-items:center;height:68px;position:relative}
-.logo{font-family:var(--serif);font-size:20px;font-weight:700;letter-spacing:.2px}
-nav{display:flex;gap:26px;font-size:15px;color:var(--muted);align-items:center}
-nav a{transition:color .2s}
-nav a:hover{color:var(--ink)}
-#account-nav{color:var(--accent);font-weight:600}
-.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:6px;padding:7px 14px;font-size:14px;cursor:pointer;background:var(--surface)}
-
-/* Buttons */
-.btn{display:inline-block;padding:13px 24px;background:var(--accent);color:#fff;font-weight:600;font-size:15px;border-radius:6px;border:1px solid var(--accent);cursor:pointer;transition:background .2s,border-color .2s;text-align:center}
-.btn:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
-.btn-outline{background:transparent;color:var(--accent)}
-.btn-outline:hover{background:var(--accent-soft);color:var(--accent-dark);border-color:var(--accent)}
-.btn:disabled{opacity:.6;cursor:wait}
-
-/* Hero */
-.hero{padding:96px 0 88px}
-.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(36px,6vw,62px);line-height:1.12;max-width:780px;margin-bottom:24px}
-.hero p{color:var(--muted);font-size:18px;max-width:560px;margin-bottom:32px}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
-.hero-facts{display:flex;gap:32px;flex-wrap:wrap;margin-top:56px;padding-top:28px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-.hero-facts strong{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
-
-/* Cards */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
-.card,.price-card{padding:28px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
-.card h3,.step h3{font-family:var(--serif);font-weight:400;font-size:22px;margin-bottom:10px}
-.card p,.step p{color:var(--muted);font-size:15px}
-.card ul,.price-card ul{list-style:none;margin-top:16px;color:var(--muted);font-size:15px}
-.card li,.price-card li{padding-left:18px;position:relative;margin-top:6px}
-.card li::before,.price-card li::before{content:"";position:absolute;left:0;top:.7em;width:7px;height:2px;background:var(--accent)}
-
-/* Steps */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px}
-.step{padding-top:18px;border-top:2px solid var(--accent)}
-.step-num{font-size:13px;color:var(--accent);font-weight:600;margin-bottom:8px}
-
-/* Pricing */
-.price-name{font-size:14px;font-weight:600;color:var(--accent)}
-.price-value{font-family:var(--serif);font-size:38px;margin:10px 0 4px}
-.price-sub{font-size:14px;color:var(--muted);padding-bottom:18px;border-bottom:1px solid var(--line)}
-.price-card ul{margin-bottom:26px}
-.price-card .btn{width:100%}
-.note{font-size:13px;color:var(--muted);margin-top:24px;max-width:680px}
-
-/* Calculator */
-.calculator-wrap{margin-top:40px}
-.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.calc-group{padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
-.calc-group h3{font-size:16px;margin-bottom:12px}
-.calc-option{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;margin-top:8px;border:1px solid var(--line);border-radius:6px;cursor:pointer;transition:border-color .2s,background .2s}
-.calc-option:hover{border-color:var(--accent)}
-.calc-option:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
-.calc-option .label{display:flex;align-items:center;gap:10px;font-size:15px}
-.calc-option input{width:17px;height:17px;padding:0;accent-color:var(--accent);cursor:pointer;flex-shrink:0}
-.calc-option .cost{font-size:14px;color:var(--muted);white-space:nowrap}
-.calc-total{margin-top:20px;padding:26px 28px;background:var(--surface);border:1px solid var(--accent);border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-.calc-total p{color:var(--muted);font-size:14px}
-.calc-total strong{font-family:var(--serif);font-weight:400;font-size:clamp(30px,5vw,40px);color:var(--accent)}
-.calc-actions{display:flex;gap:12px;flex-wrap:wrap}
-
-/* Concepts */
-.project{margin-top:20px;padding:28px;border:1px solid var(--line);border-radius:8px;background:var(--surface);display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
-.project-body{flex:1}
-.project-label{color:var(--accent);font-size:13px;font-weight:600;margin-bottom:6px}
-.project h3{font-family:var(--serif);font-weight:400;font-size:26px;margin-bottom:8px}
-.project p{color:var(--muted)}
-.case-toggle{margin-top:14px;padding:0;background:none;border:0;color:var(--accent);border-bottom:1px solid var(--accent);cursor:pointer;font-size:14px}
-.case-details{display:none;margin-top:18px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
-.case-details.open{display:block}
-.case-details p+p{margin-top:8px}
-.case-details strong{color:var(--ink)}
-.case-details a{color:var(--accent);text-decoration:underline}
-
-/* About */
-.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
-.about-box{padding:28px;border:1px solid var(--line);background:var(--surface);border-radius:8px}
-.about-box h3{font-family:var(--serif);font-weight:400;font-size:22px;margin-bottom:12px}
-.about-box ul{list-style:none;color:var(--muted)}
-.about-box li{padding-left:18px;position:relative;margin-top:10px}
-.about-box li::before{content:"";position:absolute;left:0;top:.7em;width:7px;height:2px;background:var(--accent)}
-
-/* Forms */
-.contact-wrap{max-width:680px}
-form{display:grid;gap:14px;margin-top:30px}
-.field{width:100%;padding:13px 14px;background:var(--surface);border:1px solid var(--line);border-radius:6px;outline:none;transition:border-color .2s}
-.field:focus{border-color:var(--accent)}
-textarea.field{min-height:130px;resize:vertical}
-.form-label{font-size:14px;font-weight:600;margin-bottom:-6px}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.form-row>div{display:grid;gap:8px}
-.form-note{font-size:13px;color:var(--muted)}
-#form-message{color:var(--accent);font-weight:600}
-#form-message.error{color:var(--danger)}
-
-/* Client area */
-#client-area{display:none}
-.cabinet-box{margin-top:28px;padding:26px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
-.cabinet-head{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}
-.cabinet-actions{display:flex;gap:10px;flex-wrap:wrap}
-.small-btn{padding:8px 14px;background:transparent;border:1px solid var(--line);border-radius:6px;cursor:pointer;font-size:14px}
-.small-btn:hover{border-color:var(--accent);color:var(--accent)}
-.order-list{display:grid;gap:12px;margin-top:20px}
-.order-item{padding:18px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
-.order-item h3{font-size:16px;margin-bottom:6px}
-.order-item p{color:var(--muted);font-size:14px;white-space:pre-line;overflow-wrap:anywhere}
-.order-status{display:inline-block;margin-bottom:8px;padding:3px 10px;border-radius:20px;background:var(--accent-soft);color:var(--accent-dark);font-size:12px;font-weight:600}
-
-/* Auth */
-.auth-overlay{position:fixed;inset:0;z-index:1000;background:rgba(31,36,33,.55);display:none;align-items:center;justify-content:center;padding:20px}
-.auth-overlay.active{display:flex}
-.auth-card{position:relative;width:100%;max-width:410px;padding:34px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
-.auth-close{position:absolute;right:14px;top:10px;background:none;border:0;color:var(--muted);font-size:28px;line-height:1;cursor:pointer}
-.auth-logo{font-family:var(--serif);font-weight:700;font-size:18px}
-.auth-card h2{margin-top:20px;font-family:var(--serif);font-weight:400;font-size:26px}
-.auth-description{color:var(--muted);font-size:14px;margin:8px 0 22px}
-.auth-card form{margin:0}
-.auth-card .btn{width:100%}
-#auth-message{color:var(--danger);font-size:14px;overflow-wrap:anywhere}
-.auth-switch{margin-top:18px;background:none;border:0;color:var(--accent);cursor:pointer;font-size:14px;text-decoration:underline}
-
-/* Footer */
-footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-
-/* Reveal */
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
-.reveal.visible{opacity:1;transform:none}
-
-@media(max-width:820px){
-  section{padding:64px 0}
-  .hero{padding:64px 0 56px}
-  .menu-btn{display:block}
-  nav{display:none;position:absolute;top:68px;left:-24px;right:-24px;background:var(--bg);padding:20px 24px;flex-direction:column;align-items:flex-start;gap:16px;border-bottom:1px solid var(--line)}
-  nav.open{display:flex}
-  .cards,.steps,.about-grid,.calc-grid,.form-row{grid-template-columns:1fr}
-  .project{flex-direction:column}
-  .project .btn{width:100%}
-  .calc-total{flex-direction:column;align-items:flex-start}
-  .calc-actions{width:100%}
-  .calc-actions .btn{flex:1}
-  .hero-facts{gap:20px}
+html {
+ scroll-behavior:smooth;
+ scroll-padding-top:90px;
 }
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
-  .reveal{opacity:1!important;transform:none!important}
+
+body {
+ background:var(--bg);
+ color:var(--text);
+ font-family:var(--sans);
+ line-height:1.6;
+ overflow-x:hidden;
+}
+
+a {color:inherit;text-decoration:none}
+button,input,textarea,select {font:inherit}
+
+.container {
+ width:100%;
+ max-width:1150px;
+ margin:auto;
+ padding:0 24px;
+}
+
+#ambient {
+ position:fixed;
+ inset:0;
+ z-index:-2;
+ overflow:hidden;
+ pointer-events:none;
+ background:#05070c;
+}
+
+.orb {
+ position:absolute;
+ width:550px;
+ height:550px;
+ border-radius:50%;
+ filter:blur(110px);
+ opacity:.17;
+ animation:float 15s ease-in-out infinite alternate;
+}
+
+.orb.one {
+ background:#00d6a5;
+ top:-250px;
+ left:-150px;
+}
+
+.orb.two {
+ background:#126bff;
+ right:-200px;
+ top:35%;
+ animation-delay:-5s;
+}
+
+.orb.three {
+ background:#7c3cff;
+ bottom:-350px;
+ left:30%;
+ animation-delay:-9s;
+}
+
+@keyframes float {
+ from {transform:translate(0,0) scale(.9)}
+ to {transform:translate(100px,80px) scale(1.2)}
+}
+
+#ambient::after {
+ content:"";
+ position:absolute;
+ inset:0;
+ opacity:.15;
+ background-image:radial-gradient(rgba(255,255,255,.35) .7px,transparent .7px);
+ background-size:25px 25px;
+}
+
+header {
+ position:sticky;
+ top:0;
+ z-index:100;
+ background:rgba(5,7,12,.82);
+ border-bottom:1px solid var(--line);
+ backdrop-filter:blur(20px);
+}
+
+.header-inner {
+ height:76px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ position:relative;
+}
+
+.logo {
+ font-family:var(--serif);
+ font-size:21px;
+ font-weight:bold;
+ letter-spacing:1px;
+}
+
+.logo span {color:var(--accent)}
+
+nav {
+ display:flex;
+ align-items:center;
+ gap:23px;
+ color:var(--muted);
+ font-size:14px;
+}
+
+nav a:hover {color:var(--accent)}
+#account-nav {color:var(--accent)}
+
+.menu-btn {
+ display:none;
+ background:var(--surface);
+ color:white;
+ border:1px solid var(--line);
+ border-radius:8px;
+ padding:9px 14px;
+}
+
+section {padding:95px 0}
+
+.hero {
+ min-height:650px;
+ display:flex;
+ align-items:center;
+ padding:105px 0 80px;
+}
+
+.hero-content {max-width:850px}
+
+.eyebrow {
+ display:inline-flex;
+ align-items:center;
+ gap:10px;
+ color:var(--accent);
+ border:1px solid rgba(0,214,165,.25);
+ background:rgba(0,214,165,.06);
+ padding:8px 14px;
+ border-radius:30px;
+ font-size:12px;
+ letter-spacing:1.5px;
+ margin-bottom:28px;
+}
+
+.dot {
+ width:7px;
+ height:7px;
+ border-radius:50%;
+ background:var(--accent);
+ box-shadow:0 0 14px var(--accent);
+}
+
+.hero h1 {
+ font-family:var(--serif);
+ font-size:clamp(43px,7vw,76px);
+ line-height:1.08;
+ font-weight:400;
+ letter-spacing:-2px;
+ margin-bottom:25px;
+}
+
+.gradient {
+ background:linear-gradient(110deg,#00d6a5,#168bff,#9a75ff);
+ background-size:200% auto;
+ color:transparent;
+ background-clip:text;
+ -webkit-background-clip:text;
+ animation:gradient 6s linear infinite;
+}
+
+@keyframes gradient {
+ to {background-position:200% center}
+}
+
+.hero p {
+ color:var(--muted);
+ font-size:18px;
+ max-width:600px;
+ margin-bottom:35px;
+}
+
+.actions {
+ display:flex;
+ gap:14px;
+ flex-wrap:wrap;
+}
+
+.btn {
+ display:inline-flex;
+ justify-content:center;
+ align-items:center;
+ padding:14px 23px;
+ border-radius:8px;
+ background:linear-gradient(110deg,#00cba0,#087cce);
+ color:white;
+ font-weight:650;
+ border:1px solid transparent;
+ cursor:pointer;
+ transition:.3s;
+}
+
+.btn:hover {
+ transform:translateY(-3px);
+ box-shadow:0 10px 35px rgba(0,214,165,.22);
+}
+
+.btn-outline {
+ background:transparent;
+ border-color:rgba(0,214,165,.4);
+ color:var(--accent);
+}
+
+.hero-stats {
+ display:flex;
+ gap:45px;
+ flex-wrap:wrap;
+ margin-top:75px;
+ padding-top:30px;
+ border-top:1px solid var(--line);
+}
+
+.hero-stats strong {
+ display:block;
+ font-size:19px;
+ color:white;
+}
+
+.hero-stats span {
+ font-size:13px;
+ color:var(--muted);
+}
+
+.section-tag {
+ color:var(--accent);
+ font-size:12px;
+ letter-spacing:2px;
+ margin-bottom:13px;
+ text-transform:uppercase;
+}
+
+.section-title {
+ font-family:var(--serif);
+ font-size:clamp(32px,5vw,47px);
+ font-weight:400;
+ line-height:1.2;
+ margin-bottom:16px;
+}
+
+.section-text {
+ color:var(--muted);
+ max-width:650px;
+}
+
+.alt {
+ background:rgba(255,255,255,.025);
+ border-top:1px solid var(--line);
+ border-bottom:1px solid var(--line);
+}
+
+.cards {
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:20px;
+ margin-top:42px;
+}
+
+.card,.price-card,.about-box,.calc-group,.project,.cabinet-box {
+ background:rgba(15,22,33,.8);
+ border:1px solid var(--line);
+ border-radius:13px;
+ padding:27px;
+ backdrop-filter:blur(12px);
+ transition:transform .3s,border-color .3s,box-shadow .3s;
+}
+
+.card:hover,.price-card:hover,.project:hover {
+ transform:translateY(-5px);
+ border-color:rgba(0,214,165,.35);
+ box-shadow:0 15px 40px rgba(0,0,0,.2);
+}
+
+.card h3,.step h3 {
+ font-family:var(--serif);
+ font-size:23px;
+ font-weight:400;
+ margin-bottom:12px;
+}
+
+.card p,.step p,.project p {color:var(--muted);font-size:14px}
+
+.card ul,.price-card ul,.about-box ul {
+ list-style:none;
+ margin-top:18px;
+ color:var(--muted);
+ font-size:14px;
+}
+
+.card li,.price-card li,.about-box li {
+ margin-top:9px;
+ padding-left:18px;
+ position:relative;
+}
+
+.card li:before,.price-card li:before,.about-box li:before {
+ content:"";
+ position:absolute;
+ width:6px;
+ height:6px;
+ border-radius:50%;
+ background:var(--accent);
+ left:0;
+ top:9px;
+}
+
+.steps {
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:25px;
+ margin-top:42px;
+}
+
+.step {
+ border-top:2px solid var(--accent);
+ padding-top:20px;
+}
+
+.step-num {
+ color:var(--accent);
+ font-size:12px;
+ margin-bottom:13px;
+ letter-spacing:1px;
+}
+
+.price-name {color:var(--accent);font-size:14px;font-weight:650}
+.price-value {font-family:var(--serif);font-size:39px;margin:12px 0 5px}
+.price-sub {color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.price-card .btn {width:100%;margin-top:20px}
+.note {color:var(--muted);font-size:13px;margin-top:22px}
+
+.calc-grid {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:20px;
+ margin-top:35px;
+}
+
+.calc-group h3 {margin-bottom:13px;font-size:16px}
+
+.calc-option {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ padding:12px;
+ margin-top:8px;
+ border:1px solid var(--line);
+ border-radius:7px;
+ cursor:pointer;
+ font-size:14px;
+}
+
+.calc-option:has(input:checked) {
+ border-color:var(--accent);
+ background:rgba(0,214,165,.07);
+}
+
+.calc-option input {accent-color:var(--accent)}
+.cost {color:var(--muted);font-size:13px}
+
+.calc-total {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:20px;
+ flex-wrap:wrap;
+ padding:25px;
+ margin-top:20px;
+ border:1px solid rgba(0,214,165,.4);
+ border-radius:12px;
+ background:rgba(0,214,165,.04);
+}
+
+.calc-total strong {
+ display:block;
+ font-family:var(--serif);
+ font-size:38px;
+ color:var(--accent);
+}
+
+.calc-total p {color:var(--muted);font-size:13px}
+.calc-actions {display:flex;gap:10px;flex-wrap:wrap}
+
+.project {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:20px;
+ margin-top:20px;
+}
+
+.project-body {flex:1}
+.project-label {color:var(--accent);font-size:12px}
+.project h3 {font-family:var(--serif);font-size:28px;font-weight:400;margin:5px 0}
+.case-toggle {
+ margin-top:12px;
+ background:none;
+ color:var(--accent);
+ border:0;
+ border-bottom:1px solid var(--accent);
+ cursor:pointer;
+}
+
+.case-details {
+ display:none;
+ margin-top:15px;
+ padding-top:15px;
+ border-top:1px solid var(--line);
+ color:var(--muted);
+ font-size:14px;
+}
+
+.case-details.open {display:block}
+
+.about-grid {
+ display:grid;
+ grid-template-columns:1.1fr .9fr;
+ gap:40px;
+ align-items:center;
+}
+
+.about-box h3 {font-family:var(--serif);font-size:23px;font-weight:400}
+
+.contact-wrap {max-width:700px}
+
+form {display:grid;gap:13px;margin-top:30px}
+.form-label {font-size:13px;font-weight:600}
+.field {
+ width:100%;
+ padding:14px;
+ background:#0b111a;
+ color:white;
+ border:1px solid var(--line);
+ border-radius:7px;
+ outline:none;
+}
+
+.field:focus {border-color:var(--accent)}
+textarea.field {min-height:130px;resize:vertical}
+
+.form-row {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:13px;
+}
+
+.form-row>div {display:grid;gap:8px}
+.form-note {font-size:12px;color:var(--muted)}
+#form-message {color:var(--accent);font-size:14px}
+#form-message.error {color:#ff7373}
+
+#client-area {display:none}
+
+.cabinet-head {
+ display:flex;
+ justify-content:space-between;
+ gap:15px;
+ flex-wrap:wrap;
+ align-items:center;
+}
+
+.small-btn {
+ padding:8px 14px;
+ background:transparent;
+ color:white;
+ border:1px solid var(--line);
+ border-radius:6px;
+ cursor:pointer;
+}
+
+.order-list {display:grid;gap:12px;margin-top:20px}
+.order-item {padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--surface2)}
+.order-item p {white-space:pre-line;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.order-status {display:inline-block;color:var(--accent);font-size:12px;margin:8px 0}
+
+.auth-overlay {
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:1000;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ background:rgba(0,0,0,.8);
+ backdrop-filter:blur(8px);
+}
+
+.auth-overlay.active {display:flex}
+.auth-card {width:100%;max-width:410px;position:relative}
+.auth-close {position:absolute;right:15px;top:10px;background:none;border:0;color:white;font-size:25px;cursor:pointer}
+.auth-card h2 {font-family:var(--serif);font-weight:400;margin-top:15px}
+.auth-description {color:var(--muted);font-size:13px;margin:8px 0 20px}
+.auth-card form {margin:0}
+.auth-card .btn {width:100%}
+#auth-message {font-size:13px;color:#ff7373}
+.auth-switch {margin-top:15px;background:none;border:0;color:var(--accent);cursor:pointer}
+
+footer {padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.footer-inner {display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+
+.reveal {
+ opacity:0;
+ transform:translateY(25px);
+ transition:opacity .7s ease,transform .7s ease;
+}
+.reveal.visible {opacity:1;transform:none}
+
+@media(max-width:850px) {
+ .menu-btn {display:block}
+ nav {
+  display:none;
+  position:absolute;
+  top:76px;
+  left:-24px;
+  right:-24px;
+  background:#080d15;
+  padding:22px;
+  flex-direction:column;
+  align-items:flex-start;
+  border-bottom:1px solid var(--line);
+ }
+ nav.open {display:flex}
+ .cards,.steps,.calc-grid,.about-grid {grid-template-columns:1fr}
+ .hero {min-height:auto;padding:85px 0 65px}
+ .project {align-items:flex-start;flex-direction:column}
+ .project .btn {width:100%}
+}
+
+@media(max-width:550px) {
+ section {padding:65px 0}
+ .hero h1 {letter-spacing:-1px}
+ .hero-stats {gap:20px}
+ .form-row {grid-template-columns:1fr}
+ .calc-total {align-items:flex-start;flex-direction:column}
+ .calc-actions {width:100%}
+ .calc-actions .btn {flex:1}
+}
+
+@media(prefers-reduced-motion:reduce) {
+ *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .reveal {opacity:1;transform:none}
 }
 </style>
 </head>
+
 <body>
+
+<div id="ambient">
+ <div class="orb one"></div>
+ <div class="orb two"></div>
+ <div class="orb three"></div>
+</div>
 
 <header>
  <div class="container header-inner">
-  <a href="#" class="logo">Webcraft Studio</a>
-  <button class="menu-btn" id="menu-btn" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">Меню</button>
+  <a href="#" class="logo">WEBCRAFT<span>.</span>STUDIO</a>
+  <button class="menu-btn" id="menu-btn" aria-expanded="false">Меню</button>
   <nav id="nav">
    <a href="#services">Услуги</a>
-   <a href="#process">Как работаем</a>
+   <a href="#process">Процесс</a>
    <a href="#pricing">Цены</a>
    <a href="#calculator">Калькулятор</a>
-   <a href="#projects">Концепты</a>
+   <a href="#projects">Проекты</a>
    <a href="#about">О нас</a>
    <a href="#contact">Контакты</a>
    <a href="#client-area" id="account-nav">Войти</a>
@@ -210,135 +613,167 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 </header>
 
 <main>
+
 <section class="hero">
- <div class="container">
-  <h1>Делаем понятные сайты для небольшого бизнеса</h1>
-  <p>Лендинги, сайты компаний и портфолио. Объясняем всё простым языком и называем цену до начала работы.</p>
-  <div class="hero-actions">
-   <a href="#contact" class="btn track-click" data-event="hero_order_click">Рассказать о проекте</a>
-   <a href="#pricing" class="btn btn-outline track-click" data-event="hero_pricing_click">Посмотреть цены</a>
+ <div class="container hero-content">
+  <div class="eyebrow"><span class="dot"></span> DIGITAL STUDIO · 2026</div>
+  <h1>Создаём сайты, которые <span class="gradient">выделяют бизнес</span></h1>
+  <p>Современная разработка, продуманный дизайн и цифровые решения. От идеи до готового сайта.</p>
+  <div class="actions">
+   <a href="#contact" class="btn track-click" data-event="hero_order_click">Обсудить проект ↗</a>
+   <a href="#projects" class="btn btn-outline">Наши концепты</a>
   </div>
-  <div class="hero-facts">
-   <div><strong>Цена заранее</strong>Согласуем до старта</div>
-   <div><strong>Удобно с телефона</strong>Адаптивная вёрстка</div>
-   <div><strong>Живой контакт</strong>Отвечаем сами, без шаблонов</div>
+  <div class="hero-stats">
+   <div><strong>01 — 01</strong><span>Индивидуальный подход</span></div>
+   <div><strong>24/7</strong><span>Ваш сайт доступен онлайн</span></div>
+   <div><strong>100%</strong><span>Внимание к деталям</span></div>
   </div>
  </div>
 </section>
 
 <section id="services" class="alt">
  <div class="container">
-  <div class="section-tag reveal">Услуги</div>
-  <h2 class="section-title reveal">Что мы делаем</h2>
-  <p class="section-text reveal">Занимаемся сайтами от идеи и макета до запуска. Без лишних слов и сложных терминов.</p>
+  <div class="section-tag reveal">01 / Услуги</div>
+  <h2 class="section-title reveal">Цифровые решения для вашего бизнеса</h2>
+  <p class="section-text reveal">Разрабатываем современные сайты с вниманием к дизайну, удобству и задачам бизнеса.</p>
   <div class="cards">
-   <div class="card reveal"><h3>Разработка сайтов</h3><p>Делаем сайты, которые одинаково хорошо открываются на телефоне и компьютере.</p><ul><li>Лендинги</li><li>Сайты компаний</li><li>Небольшие многостраничные сайты</li></ul></div>
-   <div class="card reveal"><h3>Дизайн</h3><p>Подбираем аккуратный стиль и продумываем, как посетителю будет удобно пользоваться сайтом.</p><ul><li>Структура страниц</li><li>Шрифты и цвета</li><li>Адаптация под экраны</li></ul></div>
-   <div class="card reveal"><h3>Сайты для бизнеса</h3><p>Помогаем рассказать о ваших услугах и товарах и дать клиентам способ с вами связаться.</p><ul><li>Кафе и рестораны</li><li>Услуги и мастера</li><li>Личные бренды</li></ul></div>
+   <article class="card reveal">
+    <h3>Разработка сайтов</h3>
+    <p>От одностраничных сайтов до многостраничных проектов.</p>
+    <ul><li>Лендинги</li><li>Сайты компаний</li><li>Портфолио</li></ul>
+   </article>
+   <article class="card reveal">
+    <h3>Web-дизайн</h3>
+    <p>Продумываем внешний вид и удобство взаимодействия.</p>
+    <ul><li>Структура страниц</li><li>Типографика</li><li>Цветовые решения</li></ul>
+   </article>
+   <article class="card reveal">
+    <h3>Digital решения</h3>
+    <p>Дополнительные инструменты для развития проекта.</p>
+    <ul><li>Формы заявок</li><li>Интеграции</li><li>Адаптация</li></ul>
+   </article>
   </div>
  </div>
 </section>
 
 <section id="process">
  <div class="container">
-  <div class="section-tag reveal">Процесс</div>
-  <h2 class="section-title reveal">Как мы работаем</h2>
-  <p class="section-text reveal">Четыре простых шага. На каждом из них вы знаете, что происходит.</p>
+  <div class="section-tag reveal">02 / Процесс</div>
+  <h2 class="section-title reveal">От идеи до результата</h2>
   <div class="steps">
-   <div class="step reveal"><div class="step-num">Шаг 1</div><h3>Знакомимся</h3><p>Вы описываете задачу в форме, мы уточняем детали и пожелания.</p></div>
-   <div class="step reveal"><div class="step-num">Шаг 2</div><h3>Договариваемся</h3><p>Называем итоговую цену и сроки. Начинаем работу после вашего согласия.</p></div>
-   <div class="step reveal"><div class="step-num">Шаг 3</div><h3>Делаем</h3><p>Показываем промежуточный результат и вносим правки.</p></div>
-   <div class="step reveal"><div class="step-num">Шаг 4</div><h3>Запускаем</h3><p>Публикуем сайт и объясняем, как им пользоваться.</p></div>
+   <div class="step reveal"><div class="step-num">STEP 01</div><h3>Обсуждение</h3><p>Узнаём вашу задачу и пожелания.</p></div>
+   <div class="step reveal"><div class="step-num">STEP 02</div><h3>Планирование</h3><p>Согласуем стоимость и сроки.</p></div>
+   <div class="step reveal"><div class="step-num">STEP 03</div><h3>Разработка</h3><p>Создаём сайт и показываем результат.</p></div>
+   <div class="step reveal"><div class="step-num">STEP 04</div><h3>Запуск</h3><p>Публикуем готовый проект.</p></div>
   </div>
  </div>
 </section>
 
 <section id="pricing" class="alt">
  <div class="container">
-  <div class="section-tag reveal">Цены</div>
-  <h2 class="section-title reveal">Сколько это стоит</h2>
-  <p class="section-text reveal">Мы только начинаем, поэтому цены невысокие. Точную стоимость назовём после обсуждения задачи.</p>
+  <div class="section-tag reveal">03 / Стоимость</div>
+  <h2 class="section-title reveal">Прозрачные цены</h2>
+  <p class="section-text reveal">Стоимость согласуется до начала разработки.</p>
   <div class="cards">
-   <div class="price-card reveal"><div class="price-name">Лендинг</div><div class="price-value">3 000 ₽</div><div class="price-sub">Одна страница</div><ul style="margin-top:18px"><li>Одностраничный сайт</li><li>Удобно на телефоне</li><li>Аккуратный дизайн</li><li>Кнопки связи</li></ul><a href="#contact" class="btn track-click" data-event="start_tariff_click">Заказать лендинг</a></div>
-   <div class="price-card reveal"><div class="price-name">Сайт до 5 страниц</div><div class="price-value">6 000 ₽</div><div class="price-sub">Для компаний и услуг</div><ul style="margin-top:18px"><li>До 5 страниц</li><li>Индивидуальный дизайн</li><li>Простые анимации</li><li>Форма заявок</li></ul><a href="#contact" class="btn track-click" data-event="pro_tariff_click">Заказать сайт</a></div>
-   <div class="price-card reveal"><div class="price-name">Индивидуальный проект</div><div class="price-value">от 12 000 ₽</div><div class="price-sub">Под вашу задачу</div><ul style="margin-top:18px"><li>Продуманный дизайн</li><li>Расширенная структура</li><li>Подключение сервисов</li><li>Нестандартные функции</li></ul><a href="#contact" class="btn track-click" data-event="ultra_tariff_click">Обсудить проект</a></div>
+   <div class="price-card reveal">
+    <div class="price-name">LANDING PAGE</div>
+    <div class="price-value">3 000 ₽</div>
+    <div class="price-sub">Одна страница</div>
+    <ul><li>Одностраничный сайт</li><li>Адаптация под телефон</li><li>Современный дизайн</li><li>Кнопки связи</li></ul>
+    <a href="#contact" class="btn">Заказать</a>
+   </div>
+   <div class="price-card reveal">
+    <div class="price-name">BUSINESS WEBSITE</div>
+    <div class="price-value">6 000 ₽</div>
+    <div class="price-sub">До пяти страниц</div>
+    <ul><li>Индивидуальный дизайн</li><li>До 5 страниц</li><li>Анимации</li><li>Форма заявок</li></ul>
+    <a href="#contact" class="btn">Заказать</a>
+   </div>
+   <div class="price-card reveal">
+    <div class="price-name">CUSTOM PROJECT</div>
+    <div class="price-value">от 12 000 ₽</div>
+    <div class="price-sub">Индивидуальная разработка</div>
+    <ul><li>Уникальный дизайн</li><li>Расширенная структура</li><li>Интеграции</li><li>Дополнительные функции</li></ul>
+    <a href="#contact" class="btn">Обсудить</a>
+   </div>
   </div>
-  <p class="note">Цены ориентировочные и не являются публичной офертой. Окончательная стоимость фиксируется после согласования задачи.</p>
  </div>
 </section>
 
 <section id="calculator">
  <div class="container">
-  <div class="section-tag reveal">Калькулятор</div>
-  <h2 class="section-title reveal">Прикиньте стоимость</h2>
-  <p class="section-text reveal">Выберите, что нужно, и увидите примерную цену. Это не окончательная сумма, а ориентир для разговора.</p>
-  <div class="calculator-wrap">
-   <div class="calc-grid">
-    <div class="calc-group reveal"><h3>1. Тип сайта</h3>
-     <label class="calc-option"><span class="label"><input type="radio" name="site" value="3000" data-label="Лендинг" checked> Лендинг</span><span class="cost">3 000 ₽</span></label>
-     <label class="calc-option"><span class="label"><input type="radio" name="site" value="6000" data-label="Сайт компании"> Сайт компании</span><span class="cost">6 000 ₽</span></label>
-     <label class="calc-option"><span class="label"><input type="radio" name="site" value="4000" data-label="Портфолио"> Портфолио</span><span class="cost">4 000 ₽</span></label>
-     <label class="calc-option"><span class="label"><input type="radio" name="site" value="12000" data-label="Индивидуальный проект"> Индивидуальный проект</span><span class="cost">12 000 ₽</span></label>
-    </div>
-    <div class="calc-group reveal"><h3>2. Дизайн</h3>
-     <label class="calc-option"><span class="label"><input type="radio" name="design" value="0" data-label="Стандартный" checked> Стандартный</span><span class="cost">включено</span></label>
-     <label class="calc-option"><span class="label"><input type="radio" name="design" value="2000" data-label="Индивидуальный"> Индивидуальный</span><span class="cost">+2 000 ₽</span></label>
-    </div>
-    <div class="calc-group reveal"><h3>3. Анимации</h3>
-     <label class="calc-option"><span class="label"><input type="radio" name="animation" value="0" data-label="Базовые" checked> Базовые</span><span class="cost">включено</span></label>
-     <label class="calc-option"><span class="label"><input type="radio" name="animation" value="1000" data-label="Расширенные"> Расширенные</span><span class="cost">+1 000 ₽</span></label>
-     <label class="calc-option"><span class="label"><input type="radio" name="animation" value="3000" data-label="Сложные"> Сложные</span><span class="cost">+3 000 ₽</span></label>
-    </div>
-    <div class="calc-group reveal"><h3>4. Дополнительно</h3>
-     <label class="calc-option"><span class="label"><input type="checkbox" name="extra" value="1000" data-label="Форма заявок"> Форма заявок</span><span class="cost">+1 000 ₽</span></label>
-     <label class="calc-option"><span class="label"><input type="checkbox" name="extra" value="1500" data-label="Базовая SEO-настройка"> Базовая SEO-настройка</span><span class="cost">+1 500 ₽</span></label>
-     <label class="calc-option"><span class="label"><input type="checkbox" name="extra" value="1000" data-label="Подключение сервисов"> Подключение сервисов</span><span class="cost">+1 000 ₽</span></label>
-     <label class="calc-option"><span class="label"><input type="checkbox" name="extra" value="1500" data-label="Дополнительные страницы"> Дополнительные страницы</span><span class="cost">+1 500 ₽</span></label>
-    </div>
+  <div class="section-tag reveal">04 / Калькулятор</div>
+  <h2 class="section-title reveal">Рассчитайте стоимость</h2>
+  <p class="section-text reveal">Выберите нужные параметры проекта.</p>
+  <div class="calc-grid">
+   <div class="calc-group reveal">
+    <h3>Тип сайта</h3>
+    <label class="calc-option"><span><input type="radio" name="site" value="3000" data-label="Лендинг" checked> Лендинг</span><span class="cost">3 000 ₽</span></label>
+    <label class="calc-option"><span><input type="radio" name="site" value="6000" data-label="Сайт компании"> Сайт компании</span><span class="cost">6 000 ₽</span></label>
+    <label class="calc-option"><span><input type="radio" name="site" value="4000" data-label="Портфолио"> Портфолио</span><span class="cost">4 000 ₽</span></label>
+    <label class="calc-option"><span><input type="radio" name="site" value="12000" data-label="Индивидуальный проект"> Индивидуальный проект</span><span class="cost">12 000 ₽</span></label>
    </div>
-   <div class="calc-total reveal">
-    <div><p>Ориентировочная стоимость</p><strong id="calc-price">3 000 ₽</strong></div>
-    <div class="calc-actions"><button class="btn" type="button" id="calc-order">Обсудить проект</button><button class="btn btn-outline" type="button" id="calc-reset">Сбросить</button></div>
+   <div class="calc-group reveal">
+    <h3>Дизайн</h3>
+    <label class="calc-option"><span><input type="radio" name="design" value="0" data-label="Стандартный" checked> Стандартный</span><span class="cost">Включено</span></label>
+    <label class="calc-option"><span><input type="radio" name="design" value="2000" data-label="Индивидуальный"> Индивидуальный</span><span class="cost">+2 000 ₽</span></label>
    </div>
-   <p class="note">Расчёт предварительный. Итоговая цена зависит от задачи и согласуется до начала работы.</p>
+   <div class="calc-group reveal">
+    <h3>Анимации</h3>
+    <label class="calc-option"><span><input type="radio" name="animation" value="0" data-label="Базовые" checked> Базовые</span><span class="cost">Включено</span></label>
+    <label class="calc-option"><span><input type="radio" name="animation" value="1000" data-label="Расширенные"> Расширенные</span><span class="cost">+1 000 ₽</span></label>
+    <label class="calc-option"><span><input type="radio" name="animation" value="3000" data-label="Сложные"> Сложные</span><span class="cost">+3 000 ₽</span></label>
+   </div>
+   <div class="calc-group reveal">
+    <h3>Дополнительно</h3>
+    <label class="calc-option"><span><input type="checkbox" name="extra" value="1000" data-label="Форма заявок"> Форма заявок</span><span class="cost">+1 000 ₽</span></label>
+    <label class="calc-option"><span><input type="checkbox" name="extra" value="1500" data-label="SEO"> SEO-настройка</span><span class="cost">+1 500 ₽</span></label>
+    <label class="calc-option"><span><input type="checkbox" name="extra" value="1000" data-label="Интеграции"> Интеграции</span><span class="cost">+1 000 ₽</span></label>
+    <label class="calc-option"><span><input type="checkbox" name="extra" value="1500" data-label="Дополнительные страницы"> Дополнительные страницы</span><span class="cost">+1 500 ₽</span></label>
+   </div>
+  </div>
+  <div class="calc-total reveal">
+   <div><p>Примерная стоимость</p><strong id="calc-price">3 000 ₽</strong></div>
+   <div class="calc-actions">
+    <button class="btn" type="button" id="calc-order">Обсудить проект</button>
+    <button class="btn btn-outline" type="button" id="calc-reset">Сбросить</button>
+   </div>
   </div>
  </div>
 </section>
 
 <section id="projects" class="alt">
  <div class="container">
-  <div class="section-tag reveal">Концепты</div>
-  <h2 class="section-title reveal">Учебные концепты</h2>
-  <p class="section-text reveal">Реальных клиентских проектов у нас пока нет. Ниже две наши собственные демонстрационные работы, чтобы можно было оценить подход к дизайну.</p>
+  <div class="section-tag reveal">05 / Портфолио</div>
+  <h2 class="section-title reveal">Наши концепты</h2>
+  <p class="section-text reveal">Демонстрационные проекты студии.</p>
 
   <div class="project reveal">
    <div class="project-body">
-    <div class="project-label">Сайт ресторана</div>
+    <div class="project-label">RESTAURANT WEBSITE</div>
     <h3>NOIR</h3>
-    <p>Концепт сайта ресторана в тёмной гамме с акцентом на атмосферу и типографику.</p>
-    <button class="case-toggle" type="button" aria-expanded="false">Подробнее</button>
+    <p>Концепт сайта ресторана в тёмной гамме.</p>
+    <button class="case-toggle" type="button">Подробнее</button>
     <div class="case-details">
-     <p><strong>Идея:</strong> показать ресторан через настроение и выразительный текст.</p>
-     <p><strong>Содержание:</strong> презентация заведения, меню, контакты.</p>
-     <p><strong>Статус:</strong> демонстрационная работа, не заказ реального клиента.</p>
+     <p>Концепция: атмосфера, меню и презентация ресторана.</p>
+     <p>Демонстрационная работа студии.</p>
     </div>
    </div>
-   <a class="btn btn-outline track-click" data-event="noir_project_open" href="https://noir-restaurant-puce.vercel.app" target="_blank" rel="noopener">Открыть сайт</a>
+   <a class="btn btn-outline" href="https://noir-restaurant-puce.vercel.app" target="_blank" rel="noopener">Открыть сайт ↗</a>
   </div>
 
   <div class="project reveal">
    <div class="project-body">
-    <div class="project-label">Сайт архитектурной студии</div>
+    <div class="project-label">ARCHITECTURE WEBSITE</div>
     <h3>ATELIER NOIR</h3>
-    <p>Концепт сайта архитектурной студии в сдержанном минималистичном стиле.</p>
-    <button class="case-toggle" type="button" aria-expanded="false">Подробнее</button>
+    <p>Концепт сайта архитектурной студии.</p>
+    <button class="case-toggle" type="button">Подробнее</button>
     <div class="case-details">
-     <p><strong>Идея:</strong> лаконичная подача проектов и услуг без лишних элементов.</p>
-     <p><strong>Содержание:</strong> портфолио работ и описание услуг.</p>
-     <p><strong>Статус:</strong> демонстрационная работа, не заказ реального клиента.</p>
+     <p>Минималистичная подача проектов и услуг.</p>
+     <p>Демонстрационная работа студии.</p>
     </div>
    </div>
-   <a class="btn btn-outline track-click" data-event="atelier_project_open" href="https://atelier-noir-portfolio.vercel.app" target="_blank" rel="noopener">Открыть сайт</a>
+   <a class="btn btn-outline" href="https://atelier-noir-portfolio.vercel.app" target="_blank" rel="noopener">Открыть сайт ↗</a>
   </div>
  </div>
 </section>
@@ -346,17 +781,17 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 <section id="about">
  <div class="container about-grid">
   <div class="reveal">
-   <div class="section-tag">О нас</div>
-   <h2 class="section-title">Небольшая студия, которая только начинает</h2>
-   <p class="section-text">Мы делаем сайты внимательно и без лишней суеты. Пока у нас нет громкого портфолио, но есть желание сделать хорошую работу и показать это на вашем проекте.</p>
+   <div class="section-tag">06 / О студии</div>
+   <h2 class="section-title">WEBCRAFT.STUDIO</h2>
+   <p class="section-text">Небольшая команда, которая создаёт современные сайты, уделяя внимание деталям и удобству каждого проекта.</p>
   </div>
   <div class="about-box reveal">
    <h3>Наши принципы</h3>
    <ul>
-    <li>Честно говорим, что можем сделать, а что нет</li>
-    <li>Называем цену и сроки до начала работы</li>
-    <li>Показываем промежуточный результат</li>
-    <li>Объясняем простым языком</li>
+    <li>Честная стоимость</li>
+    <li>Понятное общение</li>
+    <li>Индивидуальный подход</li>
+    <li>Внимание к деталям</li>
    </ul>
   </div>
  </div>
@@ -364,34 +799,59 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 
 <section id="contact" class="alt">
  <div class="container contact-wrap">
-  <div class="section-tag reveal">Контакты</div>
-  <h2 class="section-title reveal">Расскажите о проекте</h2>
-  <p class="section-text reveal">Заполните короткую форму. Мы изучим задачу и свяжемся с вами по указанному контакту.</p>
+  <div class="section-tag reveal">07 / Контакты</div>
+  <h2 class="section-title reveal">Обсудим ваш проект?</h2>
+  <p class="section-text reveal">Заполните форму, и мы свяжемся с вами.</p>
+
   <form id="order-form" class="reveal">
    <label class="form-label" for="client-name">Ваше имя *</label>
-   <input class="field" id="client-name" name="name" placeholder="Например, Алексей" autocomplete="name" required maxlength="80">
+   <input class="field" id="client-name" name="name" required maxlength="80" placeholder="Ваше имя">
 
-   <label class="form-label" for="client-contact">Как с вами связаться *</label>
-   <input class="field" id="client-contact" name="contact" placeholder="Telegram, телефон или почта" required maxlength="150">
+   <label class="form-label" for="client-contact">Контакт для связи *</label>
+   <input class="field" id="client-contact" name="contact" required maxlength="150" placeholder="Telegram, телефон или email">
 
-   <label class="form-label" for="client-service">Что нужно сделать *</label>
+   <label class="form-label" for="client-service">Тип проекта *</label>
    <select class="field" id="client-service" name="service" required>
-    <option value="">Выберите тип проекта</option>
-    <option>Лендинг</option><option>Сайт компании</option><option>Портфолио</option><option>Сайт ресторана</option><option>Интернет-магазин</option><option>Web-дизайн</option><option>Индивидуальный проект</option><option>Другое</option>
+    <option value="">Выберите проект</option>
+    <option>Лендинг</option>
+    <option>Сайт компании</option>
+    <option>Портфолио</option>
+    <option>Сайт ресторана</option>
+    <option>Интернет-магазин</option>
+    <option>Web-дизайн</option>
+    <option>Индивидуальный проект</option>
+    <option>Другое</option>
    </select>
 
    <div class="form-row">
-    <div><label class="form-label" for="client-budget">Примерный бюджет</label>
-     <select class="field" id="client-budget" name="budget"><option>Пока не определён</option><option>До 3 000 ₽</option><option>3 000–6 000 ₽</option><option>6 000–12 000 ₽</option><option>12 000–25 000 ₽</option><option>Более 25 000 ₽</option></select></div>
-    <div><label class="form-label" for="client-deadline">Желаемые сроки</label>
-     <select class="field" id="client-deadline" name="deadline"><option>Не определены</option><option>Как можно скорее</option><option>В течение 2 недель</option><option>В течение месяца</option><option>Срок не важен</option></select></div>
+    <div>
+     <label class="form-label" for="client-budget">Бюджет</label>
+     <select class="field" id="client-budget" name="budget">
+      <option>Пока не определён</option>
+      <option>До 3 000 ₽</option>
+      <option>3 000–6 000 ₽</option>
+      <option>6 000–12 000 ₽</option>
+      <option>12 000–25 000 ₽</option>
+      <option>Более 25 000 ₽</option>
+     </select>
+    </div>
+    <div>
+     <label class="form-label" for="client-deadline">Сроки</label>
+     <select class="field" id="client-deadline" name="deadline">
+      <option>Не определены</option>
+      <option>Как можно скорее</option>
+      <option>В течение 2 недель</option>
+      <option>В течение месяца</option>
+      <option>Срок не важен</option>
+     </select>
+    </div>
    </div>
 
    <label class="form-label" for="client-description">Описание проекта</label>
-   <textarea class="field" id="client-description" name="description" placeholder="Какой сайт нужен? Есть ли примеры, которые вам нравятся?" maxlength="3000"></textarea>
+   <textarea class="field" id="client-description" name="description" maxlength="3000" placeholder="Расскажите, какой сайт вам нужен..."></textarea>
 
-   <p class="form-note">Отправляя заявку, вы соглашаетесь на использование указанных контактов для ответа на ваш запрос. Не указывайте пароли и другую конфиденциальную информацию.</p>
-   <button class="btn" type="submit" id="submit-btn">Отправить заявку</button>
+   <p class="form-note">Указывайте только контактные данные, необходимые для ответа. Не отправляйте пароли.</p>
+   <button class="btn" id="submit-btn" type="submit">Отправить заявку ↗</button>
    <p id="form-message" aria-live="polite"></p>
   </form>
  </div>
@@ -399,233 +859,509 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 
 <section id="client-area">
  <div class="container">
-  <div class="section-tag">Личный кабинет</div>
-  <h2 class="section-title">Ваши заявки</h2>
-  <p class="section-text">Здесь отображаются отправленные заявки и их статусы.</p>
+  <div class="section-tag">CLIENT AREA</div>
+  <h2 class="section-title">Личный кабинет</h2>
   <div class="cabinet-box">
    <div class="cabinet-head">
-    <div><strong id="client-greeting">Ваш аккаунт</strong><p class="form-note" id="client-email"></p></div>
-    <div class="cabinet-actions"><button class="small-btn" id="refresh-orders" type="button">Обновить</button><button class="small-btn" id="logout-btn" type="button">Выйти</button></div>
+    <div>
+     <strong id="client-greeting">Ваш аккаунт</strong>
+     <p class="form-note" id="client-email"></p>
+    </div>
+    <div>
+     <button class="small-btn" id="refresh-orders" type="button">Обновить</button>
+     <button class="small-btn" id="logout-btn" type="button">Выйти</button>
+    </div>
    </div>
-   <div id="orders-message" class="form-note" style="margin-top:20px">Загружаем ваши заявки...</div>
+   <div id="orders-message" class="form-note" style="margin-top:20px">Загрузка...</div>
    <div id="order-list" class="order-list"></div>
   </div>
  </div>
 </section>
+
 </main>
 
 <footer>
  <div class="container footer-inner">
-  <div>© 2026 Webcraft Studio</div>
-  <div>Сайты для небольшого бизнеса</div>
+  <div>© 2026 WEBCRAFT.STUDIO</div>
+  <div>Digital Experience · Web Development</div>
  </div>
 </footer>
 
-<div id="client-auth" class="auth-overlay" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+<div id="client-auth" class="auth-overlay" role="dialog" aria-modal="true">
  <div class="auth-card">
-  <button id="auth-close" class="auth-close" type="button" aria-label="Закрыть">×</button>
-  <div class="auth-logo">Webcraft Studio</div>
+  <button id="auth-close" class="auth-close" type="button">×</button>
+  <div class="logo">WEBCRAFT<span>.</span>STUDIO</div>
   <h2 id="auth-title">Вход в аккаунт</h2>
-  <p class="auth-description">Следите за своими заявками в одном месте.</p>
+  <p class="auth-description">Следите за своими проектами.</p>
   <form id="auth-form">
-   <input class="field" id="auth-name" type="text" placeholder="Ваше имя" maxlength="80" autocomplete="name" style="display:none">
-   <input class="field" id="auth-email" type="email" placeholder="Email" autocomplete="email" required>
-   <input class="field" id="auth-password" type="password" placeholder="Пароль (не менее 6 символов)" minlength="6" autocomplete="current-password" required>
+   <input class="field" id="auth-name" placeholder="Ваше имя" maxlength="80" style="display:none">
+   <input class="field" id="auth-email" type="email" placeholder="Email" required>
+   <input class="field" id="auth-password" type="password" placeholder="Пароль" minlength="6" required>
    <button class="btn" type="submit" id="auth-submit">Войти</button>
-   <p id="auth-message" aria-live="polite"></p>
+   <p id="auth-message"></p>
   </form>
-  <button id="auth-switch" class="auth-switch" type="button">Нет аккаунта? Зарегистрироваться</button>
+  <button class="auth-switch" id="auth-switch" type="button">Нет аккаунта? Зарегистрироваться</button>
  </div>
 </div>
 
-<!-- Supabase SDK and project config -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/supabase-config.js"></script>
+
 <script>
-/* Base UI */
-function trackEvent(name){if(typeof window.va==="function")window.va("event",{name});}
-document.querySelectorAll(".track-click").forEach(el=>el.addEventListener("click",()=>{if(el.dataset.event)trackEvent(el.dataset.event)}));
+"use strict";
 
-const menuBtn=document.getElementById("menu-btn"),nav=document.getElementById("nav");
-function closeMenu(){nav.classList.remove("open");menuBtn.setAttribute("aria-expanded","false");menuBtn.textContent="Меню"}
-menuBtn.addEventListener("click",()=>{const open=nav.classList.toggle("open");menuBtn.setAttribute("aria-expanded",String(open));menuBtn.textContent=open?"Закрыть":"Меню"});
-nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeMenu));
+/* BASIC UI */
 
-const revealElements=document.querySelectorAll(".reveal");
-if("IntersectionObserver" in window){
- const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target)}}),{threshold:.1});
- revealElements.forEach(el=>observer.observe(el));
-}else revealElements.forEach(el=>el.classList.add("visible"));
+function trackEvent(name) {
+ if (typeof window.va === "function") {
+  window.va("event",{name});
+ }
+}
 
-document.querySelectorAll(".case-toggle").forEach(b=>b.addEventListener("click",()=>{
- const d=b.nextElementSibling,open=d.classList.toggle("open");
- b.setAttribute("aria-expanded",String(open));
- b.textContent=open?"Скрыть":"Подробнее";
-}));
+document.querySelectorAll(".track-click").forEach(el => {
+ el.addEventListener("click",() => {
+  if(el.dataset.event) trackEvent(el.dataset.event);
+ });
+});
 
-/* Calculator */
-const calcPrice=document.getElementById("calc-price");
-function formatPrice(n){return n.toLocaleString("ru-RU")+" ₽"}
-function calculatePrice(){
- let total=0;
- ["site","design","animation"].forEach(n=>{const el=document.querySelector(`input[name="${n}"]:checked`);if(el)total+=Number(el.value)});
- document.querySelectorAll('input[name="extra"]:checked').forEach(el=>total+=Number(el.value));
- calcPrice.textContent=formatPrice(total);
+const menuBtn = document.getElementById("menu-btn");
+const nav = document.getElementById("nav");
+
+menuBtn.addEventListener("click",() => {
+ const open = nav.classList.toggle("open");
+ menuBtn.textContent = open ? "Закрыть" : "Меню";
+ menuBtn.setAttribute("aria-expanded",String(open));
+});
+
+nav.querySelectorAll("a").forEach(a => {
+ a.addEventListener("click",() => {
+  nav.classList.remove("open");
+  menuBtn.textContent = "Меню";
+  menuBtn.setAttribute("aria-expanded","false");
+ });
+});
+
+/* REVEAL */
+
+const revealObserver = "IntersectionObserver" in window
+ ? new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+     if(entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+     }
+    });
+   },{threshold:.08})
+ : null;
+
+document.querySelectorAll(".reveal").forEach(el => {
+ if(revealObserver) revealObserver.observe(el);
+ else el.classList.add("visible");
+});
+
+/* CASES */
+
+document.querySelectorAll(".case-toggle").forEach(button => {
+ button.addEventListener("click",() => {
+  const details = button.nextElementSibling;
+  const open = details.classList.toggle("open");
+  button.textContent = open ? "Скрыть" : "Подробнее";
+ });
+});
+
+/* CALCULATOR */
+
+const calcPrice = document.getElementById("calc-price");
+
+function formatPrice(value) {
+ return value.toLocaleString("ru-RU") + " ₽";
+}
+
+function calculatePrice() {
+ let total = 0;
+
+ ["site","design","animation"].forEach(name => {
+  const selected = document.querySelector(
+   `input[name="${name}"]:checked`
+  );
+  if(selected) total += Number(selected.value);
+ });
+
+ document.querySelectorAll('input[name="extra"]:checked')
+ .forEach(el => total += Number(el.value));
+
+ calcPrice.textContent = formatPrice(total);
  return total;
 }
-document.querySelectorAll("#calculator input").forEach(el=>el.addEventListener("change",()=>{calculatePrice();trackEvent("calculator_change")}));
-document.getElementById("calc-reset").addEventListener("click",()=>{
- document.querySelector('input[name="site"]').checked=true;
- document.querySelector('input[name="design"]').checked=true;
- document.querySelector('input[name="animation"]').checked=true;
- document.querySelectorAll('input[name="extra"]').forEach(x=>x.checked=false);
+
+document.querySelectorAll("#calculator input").forEach(input => {
+ input.addEventListener("change",calculatePrice);
+});
+
+document.getElementById("calc-reset").addEventListener("click",() => {
+ document.querySelector('input[name="site"]').checked = true;
+ document.querySelector('input[name="design"]').checked = true;
+ document.querySelector('input[name="animation"]').checked = true;
+ document.querySelectorAll('input[name="extra"]').forEach(el => {
+  el.checked = false;
+ });
  calculatePrice();
 });
-document.getElementById("calc-order").addEventListener("click",()=>{
- const total=calculatePrice();
- const site=document.querySelector('input[name="site"]:checked'),design=document.querySelector('input[name="design"]:checked'),animation=document.querySelector('input[name="animation"]:checked');
- const extras=[...document.querySelectorAll('input[name="extra"]:checked')].map(x=>x.dataset.label);
- document.getElementById("client-service").value=site.dataset.label;
- document.getElementById("client-description").value=
-  "Заявка через калькулятор на сайте\n"+
-  "Тип сайта: "+site.dataset.label+"\n"+
-  "Дизайн: "+design.dataset.label+"\n"+
-  "Анимации: "+animation.dataset.label+"\n"+
-  "Дополнительно: "+(extras.join(", ")||"не выбрано")+"\n"+
-  "Ориентировочная стоимость: "+formatPrice(total);
- trackEvent("calculator_order_click");
- document.getElementById("contact").scrollIntoView({behavior:"smooth"});
- setTimeout(()=>document.getElementById("client-name").focus({preventScroll:true}),700);
+
+document.getElementById("calc-order").addEventListener("click",() => {
+ const total = calculatePrice();
+ const site = document.querySelector('input[name="site"]:checked');
+ const design = document.querySelector('input[name="design"]:checked');
+ const animation = document.querySelector('input[name="animation"]:checked');
+ const extras = [...document.querySelectorAll('input[name="extra"]:checked')]
+  .map(el => el.dataset.label);
+
+ document.getElementById("client-service").value = site.dataset.label;
+ document.getElementById("client-description").value =
+  "Заявка через калькулятор\n" +
+  "Тип сайта: " + site.dataset.label + "\n" +
+  "Дизайн: " + design.dataset.label + "\n" +
+  "Анимации: " + animation.dataset.label + "\n" +
+  "Дополнительно: " + (extras.join(", ") || "Не выбрано") + "\n" +
+  "Ориентировочная стоимость: " + formatPrice(total);
+
+ document.getElementById("contact").scrollIntoView({
+  behavior:"smooth"
+ });
+
+ setTimeout(() => {
+  document.getElementById("client-name").focus({preventScroll:true});
+ },700);
 });
+
 calculatePrice();
 
-/* Auth and client cabinet */
-(function(){
- const client=window.supabaseClient;
- const overlay=document.getElementById("client-auth"),authForm=document.getElementById("auth-form");
- const authName=document.getElementById("auth-name"),authEmail=document.getElementById("auth-email"),authPassword=document.getElementById("auth-password");
- const authTitle=document.getElementById("auth-title"),authSubmit=document.getElementById("auth-submit"),authMessage=document.getElementById("auth-message"),authSwitch=document.getElementById("auth-switch");
- const accountNav=document.getElementById("account-nav"),clientArea=document.getElementById("client-area");
- const orderList=document.getElementById("order-list"),ordersMessage=document.getElementById("orders-message");
- let mode="login";
+/* SUPABASE CLIENT */
 
- function openAuth(){overlay.classList.add("active");setTimeout(()=>authEmail.focus(),50)}
- function closeAuth(){overlay.classList.remove("active")}
- function setMode(next){
-  mode=next;const reg=mode==="register";
-  authTitle.textContent=reg?"Создание аккаунта":"Вход в аккаунт";
-  authName.style.display=reg?"block":"none";authName.required=reg;
-  authSubmit.textContent=reg?"Зарегистрироваться":"Войти";
-  authSwitch.textContent=reg?"Уже есть аккаунт? Войти":"Нет аккаунта? Зарегистрироваться";
-  authPassword.autocomplete=reg?"new-password":"current-password";
-  authMessage.textContent="";
- }
- authSwitch.addEventListener("click",()=>setMode(mode==="login"?"register":"login"));
- document.getElementById("auth-close").addEventListener("click",closeAuth);
- overlay.addEventListener("click",e=>{if(e.target===overlay)closeAuth()});
- document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAuth()});
+(function() {
+ const client = window.supabaseClient;
 
- async function loadOrders(){
-  if(!client)return;
-  ordersMessage.textContent="Загружаем ваши заявки...";orderList.replaceChildren();
-  const {data:{user}}=await client.auth.getUser();
-  if(!user){ordersMessage.textContent="Войдите в аккаунт, чтобы увидеть заявки.";return}
-  const {data,error}=await client.from("leads").select('id, "имя", "контакт", "сообщение", status, created_at, service, budget, deadline').order("created_at",{ascending:false});
-  if(error){ordersMessage.textContent="Не удалось загрузить заявки: "+error.message;return}
-  if(!data||!data.length){ordersMessage.textContent="Пока заявок нет. Отправьте форму на сайте, и она появится здесь.";return}
-  ordersMessage.textContent="Заявок: "+data.length;
-  data.forEach(item=>{
-   const card=document.createElement("article");card.className="order-item";
-   const h=document.createElement("h3");h.textContent="Заявка WC-"+String(item.id).padStart(6,"0");
-   const status=document.createElement("span");status.className="order-status";status.textContent=item.status||"Новая";
-   const p=document.createElement("p");
-   p.textContent=[
-    item.service||"Тип проекта не указан",
-    item["сообщение"]||"Описание не указано",
-    item.budget?"Бюджет: "+item.budget:"",
-    item.deadline?"Сроки: "+item.deadline:"",
-    item.created_at?"Дата: "+new Date(item.created_at).toLocaleString("ru-RU"):""
-   ].filter(Boolean).join("\n");
-   card.append(h,status,p);orderList.appendChild(card);
-  });
- }
- function showSignedIn(session){
-  accountNav.textContent="Мой кабинет";accountNav.href="#client-area";clientArea.style.display="block";
-  const user=session.user;
-  document.getElementById("client-greeting").textContent="Здравствуйте"+(user.user_metadata?.full_name?", "+user.user_metadata.full_name:"")+"!";
-  document.getElementById("client-email").textContent=user.email||"";
-  loadOrders();
- }
- function showSignedOut(){accountNav.textContent="Войти";accountNav.href="#client-auth";clientArea.style.display="none";orderList.replaceChildren()}
+ const overlay = document.getElementById("client-auth");
+ const authForm = document.getElementById("auth-form");
+ const authName = document.getElementById("auth-name");
+ const authEmail = document.getElementById("auth-email");
+ const authPassword = document.getElementById("auth-password");
+ const authTitle = document.getElementById("auth-title");
+ const authSubmit = document.getElementById("auth-submit");
+ const authMessage = document.getElementById("auth-message");
+ const authSwitch = document.getElementById("auth-switch");
 
- if(!client){
-  console.error("Supabase client not initialized. Check /supabase-config.js");
-  accountNav.addEventListener("click",e=>{e.preventDefault();alert("Вход временно недоступен.")});
-  return;
+ const accountNav = document.getElementById("account-nav");
+ const clientArea = document.getElementById("client-area");
+ const orderList = document.getElementById("order-list");
+ const ordersMessage = document.getElementById("orders-message");
+
+ let mode = "login";
+
+ function openAuth() {
+  overlay.classList.add("active");
  }
- accountNav.addEventListener("click",async e=>{
-  e.preventDefault();
-  const {data:{session}}=await client.auth.getSession();
-  if(session){clientArea.style.display="block";clientArea.scrollIntoView({behavior:"smooth"});loadOrders()}
-  else openAuth();
+
+ function closeAuth() {
+  overlay.classList.remove("active");
+ }
+
+ function setMode(next) {
+  mode = next;
+  const register = mode === "register";
+
+  authTitle.textContent = register
+   ? "Создание аккаунта"
+   : "Вход в аккаунт";
+
+  authName.style.display = register ? "block" : "none";
+  authName.required = register;
+
+  authSubmit.textContent = register
+   ? "Зарегистрироваться"
+   : "Войти";
+
+  authSwitch.textContent = register
+   ? "Уже есть аккаунт? Войти"
+   : "Нет аккаунта? Зарегистрироваться";
+
+  authPassword.autocomplete = register
+   ? "new-password"
+   : "current-password";
+
+  authMessage.textContent = "";
+ }
+
+ authSwitch.addEventListener("click",() => {
+  setMode(mode === "login" ? "register" : "login");
  });
- authForm.addEventListener("submit",async e=>{
-  e.preventDefault();authSubmit.disabled=true;authMessage.style.color="";authMessage.textContent="Подождите...";
-  try{
-   let result;
-   if(mode==="register"){
-    result=await client.auth.signUp({email:authEmail.value.trim(),password:authPassword.value,options:{data:{full_name:authName.value.trim()}}});
-   }else{
-    result=await client.auth.signInWithPassword({email:authEmail.value.trim(),password:authPassword.value});
-   }
-   if(result.error)throw result.error;
-   if(mode==="register"&&!result.data.session){
-    authMessage.style.color="var(--accent)";
-    authMessage.textContent="Аккаунт создан. Подтвердите почту по ссылке из письма, затем войдите.";
+
+ document.getElementById("auth-close").addEventListener("click",closeAuth);
+
+ overlay.addEventListener("click",event => {
+  if(event.target === overlay) closeAuth();
+ });
+
+ async function loadOrders() {
+  if(!client) return;
+
+  ordersMessage.textContent = "Загружаем заявки...";
+  orderList.replaceChildren();
+
+  try {
+   const {data:{user},error:userError} = await client.auth.getUser();
+   if(userError) throw userError;
+
+   if(!user) {
+    ordersMessage.textContent = "Войдите в аккаунт.";
     return;
    }
-   closeAuth();authForm.reset();setMode("login");
-   if(result.data.session){showSignedIn(result.data.session);clientArea.scrollIntoView({behavior:"smooth"})}
-  }catch(err){authMessage.style.color="";authMessage.textContent=err.message||"Не удалось войти"}
-  finally{authSubmit.disabled=false}
+
+   const {data,error} = await client
+    .from("leads")
+    .select('id, "имя", "контакт", "сообщение", "статус", created_at, service, budget, deadline')
+    .eq("user_id",user.id)
+    .order("created_at",{ascending:false});
+
+   if(error) throw error;
+
+   if(!data || !data.length) {
+    ordersMessage.textContent = "Пока заявок нет.";
+    return;
+   }
+
+   ordersMessage.textContent = "Ваших заявок: " + data.length;
+
+   data.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "order-item";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Заявка WC-" +
+     String(item.id).padStart(6,"0");
+
+    const status = document.createElement("span");
+    status.className = "order-status";
+    status.textContent = item["статус"] || "Новая";
+
+    const details = document.createElement("p");
+    details.textContent = [
+     item.service || "Тип проекта не указан",
+     item["сообщение"] || "",
+     item.budget ? "Бюджет: " + item.budget : "",
+     item.deadline ? "Сроки: " + item.deadline : "",
+     item.created_at
+      ? new Date(item.created_at).toLocaleString("ru-RU")
+      : ""
+    ].filter(Boolean).join("\n");
+
+    card.append(heading,status,details);
+    orderList.appendChild(card);
+   });
+
+  } catch(error) {
+   ordersMessage.textContent =
+    "Ошибка загрузки: " + error.message;
+  }
+ }
+
+ function showSignedIn(session) {
+  accountNav.textContent = "Мой кабинет";
+  accountNav.href = "#client-area";
+  clientArea.style.display = "block";
+
+  const user = session.user;
+
+  document.getElementById("client-greeting").textContent =
+   "Здравствуйте" +
+   (user.user_metadata?.full_name
+    ? ", " + user.user_metadata.full_name
+    : "") + "!";
+
+  document.getElementById("client-email").textContent =
+   user.email || "";
+
+  loadOrders();
+ }
+
+ function showSignedOut() {
+  accountNav.textContent = "Войти";
+  accountNav.href = "#client-auth";
+  clientArea.style.display = "none";
+  orderList.replaceChildren();
+ }
+
+ if(!client) {
+  console.error("Supabase client not initialized");
+  accountNav.addEventListener("click",event => {
+   event.preventDefault();
+   alert("Вход временно недоступен.");
+  });
+  return;
+ }
+
+ accountNav.addEventListener("click",async event => {
+  event.preventDefault();
+
+  const {data:{session}} = await client.auth.getSession();
+
+  if(session) {
+   clientArea.style.display = "block";
+   clientArea.scrollIntoView({behavior:"smooth"});
+   loadOrders();
+  } else {
+   openAuth();
+  }
  });
- document.getElementById("logout-btn").addEventListener("click",async()=>{await client.auth.signOut();showSignedOut()});
+
+ authForm.addEventListener("submit",async event => {
+  event.preventDefault();
+
+  authSubmit.disabled = true;
+  authMessage.textContent = "Подождите...";
+
+  try {
+   let result;
+
+   if(mode === "register") {
+    result = await client.auth.signUp({
+     email:authEmail.value.trim(),
+     password:authPassword.value,
+     options:{
+      data:{full_name:authName.value.trim()}
+     }
+    });
+   } else {
+    result = await client.auth.signInWithPassword({
+     email:authEmail.value.trim(),
+     password:authPassword.value
+    });
+   }
+
+   if(result.error) throw result.error;
+
+   if(mode === "register" && !result.data.session) {
+    authMessage.style.color = "var(--accent)";
+    authMessage.textContent =
+     "Аккаунт создан. Подтвердите почту.";
+    return;
+   }
+
+   closeAuth();
+   authForm.reset();
+   setMode("login");
+
+   if(result.data.session) {
+    showSignedIn(result.data.session);
+    clientArea.scrollIntoView({behavior:"smooth"});
+   }
+
+  } catch(error) {
+   authMessage.style.color = "#ff7373";
+   authMessage.textContent = error.message || "Ошибка входа";
+  } finally {
+   authSubmit.disabled = false;
+  }
+ });
+
+ document.getElementById("logout-btn").addEventListener("click",async () => {
+  await client.auth.signOut();
+  showSignedOut();
+ });
+
  document.getElementById("refresh-orders").addEventListener("click",loadOrders);
- client.auth.onAuthStateChange((_event,session)=>{if(session)showSignedIn(session);else showSignedOut()});
- client.auth.getSession().then(({data})=>{if(data.session)showSignedIn(data.session);else showSignedOut()});
+
+ client.auth.onAuthStateChange((_event,session) => {
+  if(session) showSignedIn(session);
+  else showSignedOut();
+ });
+
+ client.auth.getSession().then(({data}) => {
+  if(data.session) showSignedIn(data.session);
+  else showSignedOut();
+ });
 })();
 
-/* Order form */
-const orderForm=document.getElementById("order-form"),formMessage=document.getElementById("form-message"),submitBtn=document.getElementById("submit-btn");
-orderForm.addEventListener("submit",async event=>{
+/* ORDER FORM */
+
+const orderForm = document.getElementById("order-form");
+const formMessage = document.getElementById("form-message");
+const submitBtn = document.getElementById("submit-btn");
+
+orderForm.addEventListener("submit",async event => {
  event.preventDefault();
- submitBtn.disabled=true;submitBtn.textContent="Отправляем...";formMessage.textContent="";formMessage.classList.remove("error");
- const data=Object.fromEntries(new FormData(orderForm).entries());
- try{
-  const supabase=window.supabaseClient;
-  const headers={"Content-Type":"application/json"};
-  if(supabase){
-   const {data:{session}}=await supabase.auth.getSession();
-   if(session?.access_token)headers.Authorization="Bearer "+session.access_token;
+
+ if(submitBtn.disabled) return;
+
+ submitBtn.disabled = true;
+ submitBtn.textContent = "Отправляем...";
+ formMessage.textContent = "";
+ formMessage.classList.remove("error");
+
+ const data = Object.fromEntries(
+  new FormData(orderForm).entries()
+ );
+
+ try {
+  const supabase = window.supabaseClient;
+  const headers = {"Content-Type":"application/json"};
+
+  if(supabase) {
+   const {data:{session}} = await supabase.auth.getSession();
+
+   if(session?.access_token) {
+    headers.Authorization = "Bearer " + session.access_token;
+   }
   }
-  const response=await fetch("/api/send-order",{method:"POST",headers,body:JSON.stringify(data)});
-  const result=await response.json().catch(()=>({}));
-  if(!response.ok)throw new Error(result.error||"Не удалось отправить заявку");
-  formMessage.textContent="Спасибо! Заявка №"+result.orderId+" получена. Мы свяжемся с вами по указанному контакту."+(result.telegramSent===false?" Уведомление команде придёт чуть позже.":"");
+
+  const response = await fetch("/api/send-order",{
+   method:"POST",
+   headers,
+   body:JSON.stringify(data)
+  });
+
+  const result = await response.json().catch(() => ({}));
+
+  if(!response.ok) {
+   throw new Error(
+    result.details
+     ? result.error + ": " + result.details
+     : result.error || "Не удалось отправить заявку"
+   );
+  }
+
+  formMessage.textContent =
+   "Спасибо! Заявка " + result.orderId +
+   " получена." +
+   (result.telegramSent === false
+    ? " Уведомление команде пока не отправлено."
+    : "");
+
   trackEvent("order_form_success");
   orderForm.reset();
-  if(window.supabaseClient){
-   const {data:{session}}=await window.supabaseClient.auth.getSession();
-   if(session){document.getElementById("client-area").style.display="block";document.getElementById("refresh-orders").click()}
+
+  if(supabase) {
+   const {data:{session}} = await supabase.auth.getSession();
+
+   if(session) {
+    document.getElementById("client-area").style.display = "block";
+    document.getElementById("refresh-orders").click();
+   }
   }
- }catch(err){
+
+ } catch(error) {
   formMessage.classList.add("error");
-  formMessage.textContent=err.message||"Что-то пошло не так. Попробуйте ещё раз.";
+  formMessage.textContent =
+   error.message || "Ошибка отправки. Попробуйте ещё раз.";
+
   trackEvent("order_form_error");
- }finally{
-  submitBtn.disabled=false;submitBtn.textContent="Отправить заявку";
+
+ } finally {
+  submitBtn.disabled = false;
+  submitBtn.textContent = "Отправить заявку ↗";
  }
 });
 </script>
+
 </body>
 </html>
