@@ -13,7 +13,6 @@ export default async function handler(req, res) {
       contact,
       service,
       description,
-      message,
       budget,
       deadline
     } = req.body || {};
@@ -22,17 +21,13 @@ export default async function handler(req, res) {
     const clientContact = typeof contact === "string" ? contact.trim() : "";
     const clientService = typeof service === "string" ? service.trim() : "";
     const clientDescription =
-      typeof description === "string"
-        ? description.trim()
-        : typeof message === "string"
-          ? message.trim()
-          : "";
+      typeof description === "string" ? description.trim() : "";
 
     const clientBudget =
       typeof budget === "string" ? budget.trim() : "Не указан";
 
     const clientDeadline =
-      typeof deadline === "string" ? deadline.trim() : "Не указаны";
+      typeof deadline === "string" ? deadline.trim() : "Не указан";
 
     if (!clientName || !clientContact) {
       return res.status(400).json({
@@ -55,13 +50,12 @@ export default async function handler(req, res) {
       });
     }
 
-    // SUPABASE
     const supabaseUrl = process.env.SUPABASE_URL;
     const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
     const publishableKey = process.env.SUPABASE_PUBLISHABLE_KEY;
 
     if (!supabaseUrl || !serviceKey) {
-      console.error("Missing Supabase server configuration");
+      console.error("Missing Supabase configuration");
 
       return res.status(500).json({
         success: false,
@@ -69,9 +63,7 @@ export default async function handler(req, res) {
       });
     }
 
-    // Проверка авторизации
     let userId = null;
-
     const authorization = req.headers.authorization || "";
 
     if (authorization) {
@@ -112,8 +104,13 @@ export default async function handler(req, res) {
       }
     }
 
-    // СОХРАНЕНИЕ ЗАЯВКИ
-    // ВАЖНО: используем русское название колонки "статус"
+    const fullMessage = [
+      clientDescription,
+      "",
+      "Услуга: " + (clientService || "Не указана"),
+      "Бюджет: " + clientBudget,
+      "Сроки: " + clientDeadline
+    ].join("\n").trim();
 
     const leadResponse = await fetch(
       `${supabaseUrl}/rest/v1/leads`,
@@ -126,14 +123,11 @@ export default async function handler(req, res) {
           Prefer: "return=representation"
         },
         body: JSON.stringify({
-          "имя": clientName,
-          "контакт": clientContact,
-          "сообщение": clientDescription,
-          "статус": "Новая заявка",
-          user_id: userId,
-          service: clientService,
-          budget: clientBudget,
-          deadline: clientDeadline
+          "ИМЯ": clientName,
+          "КОНТАКТ": clientContact,
+          "СООБЩЕНИЕ": fullMessage,
+          "СТАТУС": "Новая заявка",
+          user_id: userId
         })
       }
     );
@@ -141,14 +135,17 @@ export default async function handler(req, res) {
     const leadText = await leadResponse.text();
 
     let leadResult;
-
     try {
       leadResult = JSON.parse(leadText);
     } catch {
       leadResult = leadText;
     }
 
-    if (!leadResponse.ok || !Array.isArray(leadResult) || !leadResult[0]?.id) {
+    if (
+      !leadResponse.ok ||
+      !Array.isArray(leadResult) ||
+      !leadResult[0]?.id
+    ) {
       console.error("SUPABASE INSERT ERROR:", {
         status: leadResponse.status,
         response: leadResult
@@ -159,7 +156,10 @@ export default async function handler(req, res) {
         error: "Не удалось сохранить заявку",
         details:
           typeof leadResult === "object"
-            ? leadResult.message || leadResult.hint || leadResult.details
+            ? leadResult.message ||
+              leadResult.hint ||
+              leadResult.details ||
+              leadResult.code
             : undefined
       });
     }
@@ -167,14 +167,13 @@ export default async function handler(req, res) {
     const orderId =
       "WC-" + String(leadResult[0].id).padStart(6, "0");
 
-    // TELEGRAM
     const token = process.env.TELEGRAM_BOT_TOKEN;
     const chatId = process.env.TELEGRAM_GROUP_ID;
 
     let telegramSent = false;
 
     if (token && chatId) {
-      const escapeHTML = (value) =>
+      const escapeHTML = value =>
         String(value).replace(/[&<>"']/g, char => ({
           "&": "&amp;",
           "<": "&lt;",
@@ -196,13 +195,12 @@ export default async function handler(req, res) {
         `👤 Клиент: ${escapeHTML(clientName)}`,
         `📞 Контакт: ${escapeHTML(clientContact)}`,
         `💼 Услуга: ${escapeHTML(clientService || "Не указана")}`,
+        `💰 Бюджет: ${escapeHTML(clientBudget)}`,
+        `⏳ Сроки: ${escapeHTML(clientDeadline)}`,
         `👤 Аккаунт: ${userId ? "Авторизован" : "Гость"}`,
         "",
         "📝 <b>Описание проекта:</b>",
         escapeHTML(clientDescription || "Не указано"),
-        "",
-        `💰 Бюджет: ${escapeHTML(clientBudget)}`,
-        `⏳ Сроки: ${escapeHTML(clientDeadline)}`,
         "",
         `🕒 Дата: ${date}`,
         "━━━━━━━━━━━━━━━━",
@@ -226,7 +224,6 @@ export default async function handler(req, res) {
         );
 
         const telegramResult = await telegramResponse.json();
-
         telegramSent = telegramResponse.ok && telegramResult.ok;
 
         if (!telegramSent) {
