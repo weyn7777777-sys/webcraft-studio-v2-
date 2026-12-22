@@ -4,80 +4,263 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#07090d">
+<meta name="description" content="WEBCRAFT.STUDIO — сайты, Telegram-боты и цифровые решения.">
 <title>WEBCRAFT.STUDIO</title>
+
 <style>
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
 margin:0;
-min-height:100vh;
 background:#07090d;
 color:#fff;
 font-family:Arial,sans-serif;
-display:flex;
-align-items:center;
-justify-content:center;
-text-align:center;
-overflow:hidden;
+overflow-x:hidden;
 }
 body:before{
 content:"";
 position:fixed;
-width:600px;height:600px;
-background:radial-gradient(circle,#b8ff7520,transparent 70%);
-top:10%;left:50%;
+width:650px;height:650px;
+background:radial-gradient(circle,#b8ff751b,transparent 70%);
+top:-100px;left:50%;
 transform:translateX(-50%);
+pointer-events:none;
+z-index:-1;
 }
-main{width:90%;max-width:480px;position:relative}
-.logo{font-size:15px;font-weight:900;letter-spacing:2px}
+.container{width:90%;max-width:950px;margin:auto}
+
+/* LOADER */
+#loader{
+position:fixed;inset:0;z-index:999999;
+background:#07090d;
+display:flex;align-items:center;justify-content:center;
+transition:opacity .7s ease,visibility .7s ease;
+}
+#loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.loader-content{width:min(320px,80%);text-align:center}
+.loader-logo{font-size:23px;font-weight:900;letter-spacing:2px;margin-bottom:35px;animation:pulse 1.5s ease-in-out infinite alternate}
+.loader-logo span{color:#b8ff75}
+.loader-line{height:2px;background:#ffffff18;overflow:hidden}
+#loader-progress{height:100%;width:0;background:#b8ff75;box-shadow:0 0 15px #b8ff75;transition:width .15s linear}
+.loader-bottom{display:flex;justify-content:space-between;margin-top:12px;color:#929ba8;font-size:9px;letter-spacing:2px}
+@keyframes pulse{from{opacity:.55}to{opacity:1}}
+
+/* HEADER */
+header{padding:25px 0;border-bottom:1px solid #ffffff12}
+.logo{font-size:17px;font-weight:900;letter-spacing:2px}
 .logo span{color:#b8ff75}
-.small{color:#b8ff75;letter-spacing:4px;font-size:11px;margin-top:65px}
-h1{font-size:clamp(43px,10vw,75px);letter-spacing:-4px;margin:18px 0}
+
+/* HERO */
+.hero{text-align:center;padding:85px 0 65px}
+.small{color:#b8ff75;letter-spacing:4px;font-size:11px}
+h1{font-size:clamp(43px,10vw,76px);letter-spacing:-4px;margin:20px 0}
 h1 span{color:transparent;-webkit-text-stroke:1px #fff}
-p{color:#929ba8;line-height:1.8;font-size:14px;margin-bottom:38px}
-a{
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:20px;
-margin:13px 0;
-border:1px solid #ffffff20;
-border-radius:16px;
-background:#ffffff08;
-color:white;
-text-decoration:none;
+p{color:#929ba8;line-height:1.8;font-size:14px}
+
+/* SECTIONS */
+.section-title{text-align:center;margin:30px 0 35px}
+.section-title h2{font-size:34px;letter-spacing:-1.5px;margin:10px 0}
+.section-title span{color:#b8ff75}
+
+/* PRICES */
+.prices{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.card{
+padding:25px;
+border:1px solid #ffffff19;
+border-radius:18px;
+background:linear-gradient(145deg,#ffffff0c,#ffffff03);
 transition:.3s;
 }
-a:hover{border-color:#b8ff75;transform:translateY(-3px)}
-.name{font-weight:bold}
-.desc{color:#929ba8;font-size:11px;margin-top:6px}
-.arrow{color:#b8ff75;font-size:22px}
-footer{margin-top:60px;color:#59616e;font-size:10px;letter-spacing:2px}
+.card:hover{transform:translateY(-5px);border-color:#b8ff7566}
+.number{color:#b8ff75;font-size:11px;letter-spacing:2px}
+.card h3{font-size:19px;margin:18px 0 8px}
+.price{color:#b8ff75;font-size:27px;font-weight:900;margin:17px 0}
+.card p{font-size:12px;min-height:42px}
+.order{
+display:inline-block;padding:12px 17px;
+background:#b8ff75;color:#10150d;
+border-radius:30px;font-size:12px;
+font-weight:bold;text-decoration:none;
+transition:.2s;
+}
+.order:hover{transform:scale(1.04)}
+
+/* SOCIALS */
+.socials{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:70px}
+.social{
+display:flex;align-items:center;justify-content:space-between;
+padding:20px;border:1px solid #ffffff20;
+border-radius:15px;color:white;text-decoration:none;
+background:#ffffff08;transition:.3s;
+}
+.social:hover{border-color:#b8ff75;transform:translateY(-3px)}
+.social strong{font-size:14px}
+.social small{display:block;color:#929ba8;font-size:11px;letter-spacing:0;margin-top:5px}
+.arrow{color:#b8ff75;font-size:21px}
+
+footer{
+text-align:center;padding:25px;
+border-top:1px solid #ffffff12;
+color:#59616e;font-size:10px;letter-spacing:2px;
+}
+
+/* MOBILE */
+@media(max-width:600px){
+.hero{padding:65px 0 45px}
+.prices{grid-template-columns:1fr}
+.socials{grid-template-columns:1fr}
+.card{padding:23px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
 </style>
 </head>
+
 <body>
-<main>
-<div class="logo">WEBCRAFT<span>.</span>STUDIO</div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-content">
+    <div class="loader-logo">WEBCRAFT<span>.</span>STUDIO</div>
+    <div class="loader-line"><div id="loader-progress"></div></div>
+    <div class="loader-bottom">
+      <span>LOADING EXPERIENCE</span>
+      <span id="loader-percent">0%</span>
+    </div>
+  </div>
+</div>
+
+<header>
+<div class="container logo">
+WEBCRAFT<span>.</span>STUDIO
+</div>
+</header>
+
+<main class="container">
+
+<section class="hero">
+<div class="small">DIGITAL EXPERIENCE</div>
+<h1>WEBCRAFT <span>STUDIO.</span></h1>
+<p>
+Создаём современные сайты, Telegram-боты
+и цифровые решения для вашего бизнеса.
+</p>
+</section>
+
+<section>
+<div class="section-title">
+<div class="small">OUR SERVICES</div>
+<h2>Наши <span>цены</span></h2>
+<p>Выбери услугу, которая тебе нужна.</p>
+</div>
+
+<div class="prices">
+
+<div class="card">
+<div class="number">01 / WEBSITE</div>
+<h3>Разработка сайта</h3>
+<p>Современный сайт с индивидуальным дизайном.</p>
+<div class="price">от 1 800 ₽</div>
+<a class="order" href="https://t.me/weynyy_weqyy" target="_blank" rel="noopener">Заказать ↗</a>
+</div>
+
+<div class="card">
+<div class="number">02 / TELEGRAM</div>
+<h3>Telegram-бот</h3>
+<p>Боты для автоматизации и взаимодействия с клиентами.</p>
+<div class="price">от 1 200 ₽</div>
+<a class="order" href="https://t.me/weynyy_weqyy" target="_blank" rel="noopener">Заказать ↗</a>
+</div>
+
+<div class="card">
+<div class="number">03 / E-COMMERCE</div>
+<h3>Интернет-магазин</h3>
+<p>Удобная площадка для продажи товаров онлайн.</p>
+<div class="price">от 5 000 ₽</div>
+<a class="order" href="https://t.me/weynyy_weqyy" target="_blank" rel="noopener">Заказать ↗</a>
+</div>
+
+<div class="card">
+<div class="number">04 / BUSINESS</div>
+<h3>Сайт для бизнеса</h3>
+<p>Представительство компании в интернете.</p>
+<div class="price">от 3 000 ₽</div>
+<a class="order" href="https://t.me/weynyy_weqyy" target="_blank" rel="noopener">Заказать ↗</a>
+</div>
+
+</div>
+</section>
+
+<section>
+<div class="section-title">
 <div class="small">STAY CONNECTED</div>
-<h1>OUR <span>SOCIALS.</span></h1>
-<p>Наши официальные социальные сети.<br>Подписывайся и следи за обновлениями.</p>
+<h2>Наши <span>соцсети</span></h2>
+<p>Следи за нашими работами и обновлениями.</p>
+</div>
 
-<a href="https://t.me/weynyy_weqyy" target="_blank">
+<div class="socials">
+
+<a class="social" href="https://t.me/weynyy_weqyy" target="_blank" rel="noopener">
 <div>
-<div class="name">Telegram</div>
-<div class="desc">Наш Telegram-канал</div>
+<strong>Telegram</strong>
+<small>Наш Telegram-канал</small>
 </div>
 <div class="arrow">↗</div>
 </a>
 
-<a href="https://www.instagram.com/webcraft__1studio?evlk=MTB5OTh2bDQwc21kag==" target="_blank">
+<a class="social" href="https://www.instagram.com/webcraft__1studio?evlk=MTB5OTh2bDQwc21kag==" target="_blank" rel="noopener">
 <div>
-<div class="name">Instagram</div>
-<div class="desc">@webcraft__1studio</div>
+<strong>Instagram</strong>
+<small>@webcraft__1studio</small>
 </div>
 <div class="arrow">↗</div>
 </a>
 
-<footer>© 2026 WEBCRAFT.STUDIO</footer>
+</div>
+</section>
+
 </main>
+
+<footer>
+© 2026 WEBCRAFT.STUDIO · ALL RIGHTS RESERVED
+</footer>
+
+<script>
+(() => {
+const loader = document.getElementById("loader");
+const progress = document.getElementById("loader-progress");
+const percent = document.getElementById("loader-percent");
+
+let value = 0;
+let finished = false;
+
+function finishLoading(){
+if(finished)return;
+finished=true;
+clearInterval(interval);
+progress.style.width="100%";
+percent.textContent="100%";
+setTimeout(()=>{
+loader.classList.add("hidden");
+},350);
+}
+
+const interval=setInterval(()=>{
+value=Math.min(value+Math.ceil(Math.random()*8),90);
+progress.style.width=value+"%";
+percent.textContent=value+"%";
+},100);
+
+if(document.readyState==="complete"){
+finishLoading();
+}else{
+window.addEventListener("load",finishLoading,{once:true});
+}
+
+setTimeout(finishLoading,8000);
+})();
+</script>
+
 </body>
 </html>
