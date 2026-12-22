@@ -2,533 +2,82 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090909">
-<meta name="description" content="WEBCRAFT.STUDIO — создание премиальных сайтов и цифровых продуктов.">
-<title>WEBCRAFT.STUDIO — Digital Atelier</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07090d">
+<title>WEBCRAFT.STUDIO</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
-
-:root{
- --bg:#090909;
- --panel:#111;
- --white:#f5f3ef;
- --muted:#85837f;
- --line:rgba(255,255,255,.12);
- --accent:#d6b98c;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+*{box-sizing:border-box}
 body{
- background:var(--bg);color:var(--white);
- font-family:'DM Sans',sans-serif;
- overflow-x:hidden;
+margin:0;
+min-height:100vh;
+background:#07090d;
+color:#fff;
+font-family:Arial,sans-serif;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+overflow:hidden;
 }
-a{color:inherit;text-decoration:none}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-.container{width:min(1200px,90%);margin:auto}
-header{
- position:fixed;top:0;left:0;width:100%;z-index:100;
- background:rgba(9,9,9,.78);
- backdrop-filter:blur(20px);
- border-bottom:1px solid var(--line);
+body:before{
+content:"";
+position:fixed;
+width:600px;height:600px;
+background:radial-gradient(circle,#b8ff7520,transparent 70%);
+top:10%;left:50%;
+transform:translateX(-50%);
 }
-.navbar{
- min-height:82px;display:flex;align-items:center;
- justify-content:space-between;gap:25px;
+main{width:90%;max-width:480px;position:relative}
+.logo{font-size:15px;font-weight:900;letter-spacing:2px}
+.logo span{color:#b8ff75}
+.small{color:#b8ff75;letter-spacing:4px;font-size:11px;margin-top:65px}
+h1{font-size:clamp(43px,10vw,75px);letter-spacing:-4px;margin:18px 0}
+h1 span{color:transparent;-webkit-text-stroke:1px #fff}
+p{color:#929ba8;line-height:1.8;font-size:14px;margin-bottom:38px}
+a{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:20px;
+margin:13px 0;
+border:1px solid #ffffff20;
+border-radius:16px;
+background:#ffffff08;
+color:white;
+text-decoration:none;
+transition:.3s;
 }
-.logo{font-size:19px;font-weight:800;letter-spacing:2px}
-.logo span{color:var(--accent)}
-nav{display:flex;gap:32px}
-nav a{
- font-size:12px;letter-spacing:1px;
- color:#aaa;transition:.3s;
-}
-nav a:hover{color:var(--accent)}
-.menu{
- display:none;background:none;border:1px solid var(--line);
- color:white;padding:10px 15px;
-}
-.hero{
- min-height:850px;display:flex;align-items:center;
- position:relative;overflow:hidden;padding:150px 0 100px;
-}
-.hero:before{
- content:"";position:absolute;width:700px;height:700px;
- right:-200px;top:40px;border-radius:50%;
- background:radial-gradient(circle,rgba(180,143,93,.15),transparent 68%);
- pointer-events:none;
-}
-.hero-content{position:relative;z-index:2;max-width:900px}
-.eyebrow{
- color:var(--accent);font-size:11px;
- letter-spacing:4px;text-transform:uppercase;
- margin-bottom:35px;
-}
-h1{
- font-family:Manrope,sans-serif;
- font-size:clamp(54px,9vw,112px);
- line-height:.99;letter-spacing:-7px;
- font-weight:600;
-}
-h1 span{color:var(--accent)}
-.hero-description{
- max-width:490px;color:var(--muted);
- font-size:16px;line-height:1.9;margin-top:35px;
-}
-.hero-bottom{
- display:flex;align-items:center;gap:30px;
- flex-wrap:wrap;margin-top:42px;
-}
-.button{
- display:inline-flex;align-items:center;justify-content:center;
- background:var(--accent);color:#111;
- padding:17px 27px;border:1px solid var(--accent);
- font-size:12px;font-weight:800;letter-spacing:1px;
- transition:.3s;
-}
-.button:hover{background:transparent;color:var(--accent);transform:translateY(-3px)}
-.button-outline{background:transparent;color:white;border-color:var(--line)}
-.button-outline:hover{border-color:var(--accent)}
-.hero-note{font-size:11px;color:var(--muted);letter-spacing:1px}
-.hero-index{
- position:absolute;right:5%;bottom:65px;
- color:#555;font-size:12px;letter-spacing:3px;
-}
-section{padding:120px 0}
-.section-top{
- display:flex;justify-content:space-between;
- align-items:end;gap:30px;margin-bottom:55px;
-}
-.kicker{
- color:var(--accent);font-size:10px;
- letter-spacing:4px;text-transform:uppercase;
-}
-h2{
- font-family:Manrope,sans-serif;
- font-size:clamp(37px,6vw,65px);
- line-height:1.1;letter-spacing:-3px;
- font-weight:600;margin-top:17px;
-}
-.section-description{max-width:330px;color:var(--muted);font-size:13px;line-height:1.9}
-.services-grid{
- display:grid;grid-template-columns:repeat(3,1fr);
- border-top:1px solid var(--line);
- border-left:1px solid var(--line);
-}
-.service{
- min-height:285px;padding:35px;
- border-right:1px solid var(--line);
- border-bottom:1px solid var(--line);
- transition:.35s;
-}
-.service:hover{background:#15130f}
-.service-number{font-size:11px;color:var(--accent);letter-spacing:2px}
-.service h3{font-size:22px;margin-top:48px;font-weight:600}
-.service p{font-size:13px;color:var(--muted);line-height:1.8;margin-top:12px}
-.service-price{color:var(--accent);font-size:13px;margin-top:23px}
-.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
-.work{
- position:relative;overflow:hidden;
- background:#151515;min-height:370px;
- border:1px solid var(--line);
-}
-.work-visual{
- height:300px;display:flex;align-items:center;
- justify-content:center;overflow:hidden;
- background:radial-gradient(circle at 50% 40%,#5a4935,#171512 65%);
- transition:.6s;
-}
-.work:nth-child(2) .work-visual{
- background:radial-gradient(circle at 50% 40%,#3d4c50,#101415 65%);
-}
-.work:nth-child(3) .work-visual{
- background:radial-gradient(circle at 50% 40%,#594b59,#151218 65%);
-}
-.work:nth-child(4) .work-visual{
- background:radial-gradient(circle at 50% 40%,#514a3c,#14130f 65%);
-}
-.work:hover .work-visual{transform:scale(1.025)}
-.work-visual span{
- font-family:Manrope,sans-serif;
- font-size:clamp(28px,5vw,58px);
- letter-spacing:7px;font-weight:800;
-}
-.work-info{
- display:flex;justify-content:space-between;
- align-items:center;padding:23px;gap:15px;
-}
-.work-info h3{font-size:16px}
-.work-info p{font-size:11px;color:var(--muted);margin-top:5px}
-.work-arrow{color:var(--accent);font-size:25px}
-.process-grid{
- display:grid;grid-template-columns:repeat(4,1fr);
- gap:20px;margin-top:50px;
-}
-.process-item{border-top:1px solid var(--line);padding-top:23px}
-.process-item span{color:var(--accent);font-size:11px;letter-spacing:2px}
-.process-item h3{font-size:18px;margin:27px 0 12px}
-.process-item p{font-size:12px;color:var(--muted);line-height:1.8}
-.calculator{
- display:grid;grid-template-columns:1fr .8fr;
- border:1px solid var(--line);
- background:#10100f;
-}
-.calc-options{padding:40px}
-.calc-block{padding:23px 0;border-bottom:1px solid var(--line)}
-.calc-block h3{font-size:14px;margin-bottom:15px}
-.choice{
- display:flex;align-items:center;gap:11px;
- padding:9px 0;color:#aaa;font-size:13px;
-}
-.choice input{accent-color:var(--accent);width:16px;height:16px}
-.calc-result{
- background:#171613;padding:45px;
- display:flex;flex-direction:column;justify-content:center;
-}
-.calc-result small{color:var(--muted);letter-spacing:2px;font-size:10px}
-.calc-result strong{
- font-family:Manrope,sans-serif;
- color:var(--accent);font-size:48px;
- margin:15px 0 30px;
-}
-.calc-result p{font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:25px}
-.contact-grid{
- display:grid;grid-template-columns:.8fr 1.2fr;gap:65px;
-}
-.contact-copy h2{margin-bottom:25px}
-.contact-copy p{color:var(--muted);font-size:14px;line-height:1.9}
-.contact-copy .email{color:var(--accent);display:inline-block;margin-top:30px}
-.form{
- padding:35px;background:#111;border:1px solid var(--line);
-}
-.form h3{font-size:20px;margin-bottom:25px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.field{display:flex;flex-direction:column;gap:9px}
-.field.full{grid-column:1/-1}
-.field label{font-size:11px;color:#aaa}
-.field input,.field textarea,.field select{
- background:#090909;border:1px solid var(--line);
- padding:15px;color:white;outline:none;width:100%;
-}
-.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent)}
-.field textarea{min-height:120px;resize:vertical}
-.field select option{background:#111}
-.form button{margin-top:20px;width:100%}
-#form-message{font-size:13px;margin-top:15px;min-height:20px;color:var(--accent)}
-footer{border-top:1px solid var(--line);padding:35px 0}
-.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.footer-inner p{font-size:11px;color:var(--muted)}
-.reveal{animation:appear .8s both}
-@keyframes appear{
- from{opacity:0;transform:translateY(22px)}
- to{opacity:1;transform:translateY(0)}
-}
-@media(max-width:800px){
- nav{
-  display:none;position:absolute;top:82px;left:0;width:100%;
-  background:#101010;padding:25px;
-  flex-direction:column;gap:22px;
- }
- nav.open{display:flex}
- .menu{display:block}
- .hero{min-height:730px}
- h1{letter-spacing:-4px}
- .section-top{display:block}
- .section-description{margin-top:20px}
- .services-grid{grid-template-columns:1fr}
- .work-grid{grid-template-columns:1fr}
- .process-grid{grid-template-columns:1fr 1fr}
- .calculator{grid-template-columns:1fr}
- .contact-grid{grid-template-columns:1fr;gap:35px}
-}
-@media(max-width:500px){
- section{padding:85px 0}
- .form-grid{grid-template-columns:1fr}
- .field.full{grid-column:auto}
- .calc-options,.calc-result,.form{padding:23px}
- .process-grid{grid-template-columns:1fr}
- .hero-index{display:none}
-}
+a:hover{border-color:#b8ff75;transform:translateY(-3px)}
+.name{font-weight:bold}
+.desc{color:#929ba8;font-size:11px;margin-top:6px}
+.arrow{color:#b8ff75;font-size:22px}
+footer{margin-top:60px;color:#59616e;font-size:10px;letter-spacing:2px}
 </style>
 </head>
-
 <body>
-
-<header>
- <div class="container navbar">
-  <a class="logo" href="#home">WEBCRAFT<span>.</span>STUDIO</a>
-  <nav id="nav">
-   <a href="#services">УСЛУГИ</a>
-   <a href="#work">ПРОЕКТЫ</a>
-   <a href="#process">ПРОЦЕСС</a>
-   <a href="#calculator">КАЛЬКУЛЯТОР</a>
-   <a href="#contact">КОНТАКТЫ</a>
-  </nav>
-  <button class="menu" id="menu">МЕНЮ</button>
- </div>
-</header>
-
 <main>
-<section class="hero" id="home">
- <div class="container hero-content reveal">
-  <div class="eyebrow">INDEPENDENT DIGITAL STUDIO · 2026</div>
-  <h1>Digital<br>experience.<br><span>Без компромиссов.</span></h1>
-  <p class="hero-description">
-   Создаём цифровые продукты с характером.
-   Стратегия, эстетика и технологии объединяются
-   в одном продуманном решении.
-  </p>
-  <div class="hero-bottom">
-   <a class="button" href="#contact">ОБСУДИТЬ ПРОЕКТ ↗</a>
-   <a class="button button-outline" href="#work">НАШИ ПРОЕКТЫ</a>
-   <span class="hero-note">DESIGN · DEVELOPMENT · DIGITAL</span>
-  </div>
- </div>
- <div class="hero-index">EST. 2026 — WEBCRAFT</div>
-</section>
+<div class="logo">WEBCRAFT<span>.</span>STUDIO</div>
+<div class="small">STAY CONNECTED</div>
+<h1>OUR <span>SOCIALS.</span></h1>
+<p>Наши официальные социальные сети.<br>Подписывайся и следи за обновлениями.</p>
 
-<section id="services">
- <div class="container">
-  <div class="section-top">
-   <div><div class="kicker">01 / WHAT WE DO</div><h2>Наши услуги</h2></div>
-   <p class="section-description">Каждая деталь работает на общую идею. Создаём не просто страницы, а цельный цифровой опыт.</p>
-  </div>
-  <div class="services-grid">
-   <article class="service">
-    <span class="service-number">01 — DEVELOPMENT</span>
-    <h3>Разработка сайтов</h3>
-    <p>Современные сайты, адаптивная верстка и функциональность под задачи проекта.</p>
-    <div class="service-price">от 3 000 ₽</div>
-   </article>
-   <article class="service">
-    <span class="service-number">02 — DESIGN</span>
-    <h3>UI / UX дизайн</h3>
-    <p>Визуальные системы, удобные интерфейсы и внимание к каждой детали.</p>
-    <div class="service-price">от 2 000 ₽</div>
-   </article>
-   <article class="service">
-    <span class="service-number">03 — MOTION</span>
-    <h3>Motion & Animation</h3>
-    <p>Интерактивные элементы, плавные переходы и выразительная динамика.</p>
-    <div class="service-price">от 1 000 ₽</div>
-   </article>
-  </div>
- </div>
-</section>
+<a href="https://t.me/weynyy_weqyy" target="_blank">
+<div>
+<div class="name">Telegram</div>
+<div class="desc">Наш Telegram-канал</div>
+</div>
+<div class="arrow">↗</div>
+</a>
 
-<section id="work">
- <div class="container">
-  <div class="section-top">
-   <div><div class="kicker">02 / SELECTED WORK</div><h2>Избранные проекты</h2></div>
-   <p class="section-description">Концепции цифровых продуктов. Каждый проект — отдельная визуальная история.</p>
-  </div>
-  <div class="work-grid">
-   <article class="work">
-    <div class="work-visual"><span>NOIR</span></div>
-    <div class="work-info"><div><h3>NOIR / DIGITAL STORE</h3><p>E-COMMERCE CONCEPT</p></div><span class="work-arrow">↗</span></div>
-   </article>
-   <article class="work">
-    <div class="work-visual"><span>ATELIER</span></div>
-    <div class="work-info"><div><h3>ATELIER NOIR</h3><p>FASHION / BRAND EXPERIENCE</p></div><span class="work-arrow">↗</span></div>
-   </article>
-   <article class="work">
-    <div class="work-visual"><span>MONO</span></div>
-    <div class="work-info"><div><h3>MONO / STUDIO</h3><p>CREATIVE PORTFOLIO</p></div><span class="work-arrow">↗</span></div>
-   </article>
-   <article class="work">
-    <div class="work-visual"><span>WEBCRAFT</span></div>
-    <div class="work-info"><div><h3>WEBCRAFT.STUDIO</h3><p>DIGITAL STUDIO</p></div><span class="work-arrow">↗</span></div>
-   </article>
-  </div>
- </div>
-</section>
+<a href="https://www.instagram.com/webcraft__1studio?evlk=MTB5OTh2bDQwc21kag==" target="_blank">
+<div>
+<div class="name">Instagram</div>
+<div class="desc">@webcraft__1studio</div>
+</div>
+<div class="arrow">↗</div>
+</a>
 
-<section id="process">
- <div class="container">
-  <div class="kicker">03 / OUR APPROACH</div>
-  <h2>От идеи до результата.</h2>
-  <div class="process-grid">
-   <article class="process-item"><span>01 / DISCOVER</span><h3>Погружение</h3><p>Изучаем задачу, аудиторию и цели будущего проекта.</p></article>
-   <article class="process-item"><span>02 / DESIGN</span><h3>Концепция</h3><p>Продумываем структуру, стиль и пользовательский опыт.</p></article>
-   <article class="process-item"><span>03 / DEVELOP</span><h3>Разработка</h3><p>Создаём адаптивный сайт и подключаем нужные функции.</p></article>
-   <article class="process-item"><span>04 / LAUNCH</span><h3>Запуск</h3><p>Проверяем работу и передаём готовый проект.</p></article>
-  </div>
- </div>
-</section>
-
-<section id="calculator">
- <div class="container">
-  <div class="section-top">
-   <div><div class="kicker">04 / PROJECT ESTIMATE</div><h2>Рассчитайте проект</h2></div>
-   <p class="section-description">Предварительная оценка стоимости. Итоговая цена зависит от деталей задачи.</p>
-  </div>
-  <div class="calculator">
-   <div class="calc-options">
-    <div class="calc-block">
-     <h3>ТИП ПРОЕКТА</h3>
-     <label class="choice"><input type="radio" name="type" value="3000" data-name="Лендинг" checked> Лендинг</label>
-     <label class="choice"><input type="radio" name="type" value="6000" data-name="Многостраничный сайт"> Многостраничный сайт</label>
-     <label class="choice"><input type="radio" name="type" value="12000" data-name="Интернет-магазин"> Интернет-магазин</label>
-    </div>
-    <div class="calc-block">
-     <h3>ДОПОЛНИТЕЛЬНЫЕ ВОЗМОЖНОСТИ</h3>
-     <label class="choice"><input type="checkbox" value="2000" data-name="Индивидуальный дизайн"> Индивидуальный дизайн +2 000 ₽</label>
-     <label class="choice"><input type="checkbox" value="1500" data-name="Анимации"> Анимации +1 500 ₽</label>
-     <label class="choice"><input type="checkbox" value="2000" data-name="Форма заявок"> Форма заявок +2 000 ₽</label>
-     <label class="choice"><input type="checkbox" value="2500" data-name="База данных"> База данных +2 500 ₽</label>
-    </div>
-   </div>
-   <div class="calc-result">
-    <small>ПРЕДВАРИТЕЛЬНАЯ СТОИМОСТЬ</small>
-    <strong id="price">3 000 ₽</strong>
-    <p>Оставьте заявку, чтобы обсудить детали и получить точную оценку проекта.</p>
-    <button class="button" id="order-calc">ОБСУДИТЬ ПРОЕКТ ↗</button>
-   </div>
-  </div>
- </div>
-</section>
-
-<section id="contact">
- <div class="container contact-grid">
-  <div class="contact-copy">
-   <div class="kicker">05 / START A PROJECT</div>
-   <h2>Есть идея?<br><span style="color:var(--accent)">Создадим её.</span></h2>
-   <p>Расскажите о своей задаче. Мы изучим запрос и свяжемся с вами для обсуждения проекта.</p>
-   <a class="email" href="#contact">WEBCRAFT.STUDIO ↗</a>
-  </div>
-  <form class="form" id="order-form">
-   <h3>Расскажите о проекте</h3>
-   <div class="form-grid">
-    <div class="field">
-     <label for="name">ВАШЕ ИМЯ *</label>
-     <input id="name" name="name" required maxlength="80" placeholder="Имя">
-    </div>
-    <div class="field">
-     <label for="contact">КОНТАКТ *</label>
-     <input id="contact" name="contact" required maxlength="150" placeholder="Telegram / Email">
-    </div>
-    <div class="field">
-     <label for="service">ТИП ПРОЕКТА</label>
-     <select id="service" name="service">
-      <option value="Разработка сайта">Разработка сайта</option>
-      <option value="Интернет-магазин">Интернет-магазин</option>
-      <option value="Дизайн">Дизайн</option>
-      <option value="Анимации">Анимации</option>
-      <option value="Другое">Другое</option>
-     </select>
-    </div>
-    <div class="field">
-     <label for="budget">БЮДЖЕТ</label>
-     <input id="budget" name="budget" maxlength="100" placeholder="Например, 10 000 ₽">
-    </div>
-    <div class="field full">
-     <label for="description">ОПИСАНИЕ ПРОЕКТА</label>
-     <textarea id="description" name="description" maxlength="3000" placeholder="Расскажите, что хотите создать..."></textarea>
-    </div>
-   </div>
-   <button class="button" type="submit" id="submit-btn">ОТПРАВИТЬ ЗАЯВКУ ↗</button>
-   <p id="form-message" aria-live="polite"></p>
-  </form>
- </div>
-</section>
+<footer>© 2026 WEBCRAFT.STUDIO</footer>
 </main>
-
-<footer>
- <div class="container footer-inner">
-  <a class="logo" href="#home">WEBCRAFT<span>.</span>STUDIO</a>
-  <p>© 2026 WEBCRAFT.STUDIO — DIGITAL ATELIER</p>
-  <p>DESIGN WITH INTENTION.</p>
- </div>
-</footer>
-
-<script>
-"use strict";
-
-const menu = document.getElementById("menu");
-const nav = document.getElementById("nav");
-
-menu.addEventListener("click",()=>{
- const opened=nav.classList.toggle("open");
- menu.textContent=opened?"ЗАКРЫТЬ":"МЕНЮ";
-});
-
-nav.querySelectorAll("a").forEach(a=>{
- a.addEventListener("click",()=>{
-  nav.classList.remove("open");
-  menu.textContent="МЕНЮ";
- });
-});
-
-const price=document.getElementById("price");
-
-function calculate(){
- let total=0;
- const selected=[];
- document.querySelectorAll('#calculator input:checked').forEach(input=>{
-  total+=Number(input.value)||0;
-  if(input.dataset.name) selected.push(input.dataset.name);
- });
- price.textContent=total.toLocaleString("ru-RU")+" ₽";
- return {total,selected};
-}
-
-document.querySelectorAll("#calculator input").forEach(input=>{
- input.addEventListener("change",calculate);
-});
-
-document.getElementById("order-calc").addEventListener("click",()=>{
- const result=calculate();
- document.getElementById("service").value="Разработка сайта";
- document.getElementById("description").value=
- "Заказ из калькулятора: "+result.selected.join(", ")+
- ". Предварительная стоимость: "+result.total.toLocaleString("ru-RU")+" ₽.";
- document.getElementById("contact").scrollIntoView({behavior:"smooth"});
-});
-
-const form=document.getElementById("order-form");
-const message=document.getElementById("form-message");
-const submit=document.getElementById("submit-btn");
-
-form.addEventListener("submit",async event=>{
- event.preventDefault();
-
- if(!form.reportValidity()) return;
-
- const data=Object.fromEntries(new FormData(form).entries());
-
- submit.disabled=true;
- submit.textContent="ОТПРАВЛЯЕМ...";
- message.textContent="";
-
- try{
-  const response=await fetch("/api/send-order",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify(data)
-  });
-
-  const result=await response.json();
-
-  if(!response.ok||!result.success){
-   throw new Error(result.error||"Не удалось отправить заявку");
-  }
-
-  message.textContent="✓ Заявка отправлена! Мы свяжемся с вами.";
-  form.reset();
-
- }catch(error){
-  console.error(error);
-  message.textContent="Не удалось отправить заявку: "+error.message;
- }finally{
-  submit.disabled=false;
-  submit.textContent="ОТПРАВИТЬ ЗАЯВКУ ↗";
- }
-});
-
-calculate();
-</script>
 </body>
 </html>
