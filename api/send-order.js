@@ -1,133 +1,87 @@
-"use strict";
-
 export default async function handler(req, res) {
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
+
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     return res.status(405).json({
       success: false,
-      error: "Метод не поддерживается"
+      error: "Method not allowed"
     });
   }
 
   try {
-    const {
-      name,
-      contact,
-      service,
-      budget,
-      deadline,
-      description
-    } = req.body || {};
+    const url = process.env.SUPABASE_URL;
+    const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-    if (!name || !contact) {
-      return res.status(400).json({
+    if (!url || !key) {
+      return res.status(500).json({
         success: false,
-        error: "Заполните имя и контакт"
+        error: "Не настроены переменные Supabase в Vercel"
       });
     }
 
-    const supabaseUrl = process.env.SUPABASE_URL;
-    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    const {
+      name,
+      contact,
+      service = "",
+      budget = "",
+      description = ""
+    } = req.body || {};
 
-    if (!supabaseUrl || !supabaseKey) {
-      console.error("Не настроены переменные Supabase");
-
-      return res.status(500).json({
+    if (
+      typeof name !== "string" ||
+      typeof contact !== "string" ||
+      !name.trim() ||
+      !contact.trim()
+    ) {
+      return res.status(400).json({
         success: false,
-        error: "Сервер базы данных не настроен"
+        error: "Укажите имя и контакт"
       });
     }
 
     const message = [
-      service ? "Услуга: " + service : "",
-      budget ? "Бюджет: " + budget : "",
-      deadline ? "Сроки: " + deadline : "",
-      description ? "Описание: " + description : ""
-    ].filter(Boolean).join("\n");
+      "Услуга: " + String(service).slice(0, 100),
+      "Бюджет: " + String(budget).slice(0, 100),
+      "Описание: " + String(description).slice(0, 3000)
+    ].join("\n");
 
-    const orderData = {
-      "ИМЯ": String(name).trim(),
-      "КОНТАКТ": String(contact).trim(),
-      "СООБЩЕНИЕ": message
-    };
-
-    const response = await fetch(
-      supabaseUrl.replace(/\/+$/, "") + "/rest/v1/leads",
+    const databaseResponse = await fetch(
+      `${url.replace(/\/$/, "")}/rest/v1/leads`,
       {
         method: "POST",
         headers: {
-          "apikey": supabaseKey,
-          "Authorization": "Bearer " + supabaseKey,
           "Content-Type": "application/json",
+          "apikey": key,
+          "Authorization": `Bearer ${key}`,
           "Prefer": "return=representation"
         },
-        body: JSON.stringify(orderData)
+        body: JSON.stringify({
+          "ИМЯ": name.trim().slice(0, 80),
+          "КОНТАКТ": contact.trim().slice(0, 150),
+          "СООБЩЕНИЕ": message
+        })
       }
     );
 
-    const result = await response.json().catch(() => null);
+    const responseText = await databaseResponse.text();
 
-    if (!response.ok) {
-      console.error("Supabase error:", result);
+    if (!databaseResponse.ok) {
+      console.error("Supabase error:", responseText);
 
       return res.status(500).json({
         success: false,
-        error: "Не удалось сохранить заявку в базе данных"
+        error: "Ошибка сохранения заявки в базе данных"
       });
-    }
-
-    const order = Array.isArray(result) ? result[0] : null;
-
-    // Уведомление в Telegram, если настройки указаны
-    const botToken = process.env.TELEGRAM_BOT_TOKEN;
-    const groupId = process.env.TELEGRAM_GROUP_ID;
-
-    if (botToken && groupId) {
-      const telegramText = [
-        "НОВАЯ ЗАЯВКА WEBCRAFT.STUDIO",
-        "",
-        "Номер: WC-" + (order?.id || "NEW"),
-        "Имя: " + String(name),
-        "Контакт: " + String(contact),
-        "Услуга: " + String(service || "Не указана"),
-        "Бюджет: " + String(budget || "Не указан"),
-        "Сроки: " + String(deadline || "Не указаны"),
-        "Описание: " + String(description || "Не указано")
-      ].join("\n");
-
-      try {
-        const telegramResponse = await fetch(
-          "https://api.telegram.org/bot" +
-          botToken +
-          "/sendMessage",
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-              chat_id: groupId,
-              text: telegramText
-            })
-          }
-        );
-
-        if (!telegramResponse.ok) {
-          console.error("Telegram notification failed");
-        }
-      } catch (telegramError) {
-        console.error("Telegram error:", telegramError);
-      }
     }
 
     return res.status(200).json({
       success: true,
-      message: "Заявка успешно отправлена",
-      orderId: order?.id || null
+      message: "Заявка сохранена"
     });
 
   } catch (error) {
-    console.error("Send order error:", error);
+    console.error("API error:", error);
 
     return res.status(500).json({
       success: false,
