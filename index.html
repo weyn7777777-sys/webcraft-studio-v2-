@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#05070c">
 <title>WEBCRAFT.STUDIO — Digital Experience</title>
-<meta name="description" content="WEBCRAFT.STUDIO — создание современных сайтов, дизайн и цифровые решения для бизнеса.">
+<meta name="description" content="Создание современных сайтов и цифровых решений для бизнеса.">
 
 <script>
 window.va = window.va || function () {
@@ -18,575 +18,141 @@ window.va = window.va || function () {
 :root {
  --bg:#05070c;
  --surface:#101722;
- --surface2:#0b111a;
  --text:#f4f7fb;
  --muted:#9aa8b9;
  --line:rgba(255,255,255,.09);
  --accent:#00d6a5;
  --blue:#168bff;
- --serif:Georgia,serif;
- --sans:system-ui,-apple-system,"Segoe UI",sans-serif;
 }
-
-* {box-sizing:border-box;margin:0;padding:0}
-
-html {
- scroll-behavior:smooth;
- scroll-padding-top:90px;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+.container{max-width:1150px;width:100%;margin:auto;padding:0 24px}
+#ambient{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#05070c}
+.orb{position:absolute;width:550px;height:550px;border-radius:50%;filter:blur(110px);opacity:.17;animation:float 15s ease-in-out infinite alternate}
+.orb.one{background:#00d6a5;top:-250px;left:-150px}
+.orb.two{background:#126bff;right:-200px;top:35%;animation-delay:-5s}
+.orb.three{background:#7c3cff;bottom:-350px;left:30%;animation-delay:-9s}
+@keyframes float{to{transform:translate(100px,80px) scale(1.2)}}
+#ambient:after{content:"";position:absolute;inset:0;opacity:.15;background-image:radial-gradient(rgba(255,255,255,.35) .7px,transparent .7px);background-size:25px 25px}
+header{position:sticky;top:0;z-index:100;background:rgba(5,7,12,.85);border-bottom:1px solid var(--line);backdrop-filter:blur(20px)}
+.header-inner{height:76px;display:flex;justify-content:space-between;align-items:center;position:relative}
+.logo{font-family:Georgia,serif;font-size:21px;font-weight:bold;letter-spacing:1px}
+.logo span{color:var(--accent)}
+nav{display:flex;align-items:center;gap:20px;color:var(--muted);font-size:13px}
+nav a:hover,#account-nav{color:var(--accent)}
+.menu-btn{display:none;background:var(--surface);color:white;border:1px solid var(--line);border-radius:8px;padding:9px 14px}
+section{padding:90px 0}
+.hero{min-height:640px;display:flex;align-items:center;padding:100px 0 75px}
+.hero-content{max-width:850px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--accent);border:1px solid rgba(0,214,165,.25);background:rgba(0,214,165,.06);padding:8px 14px;border-radius:30px;font-size:12px;letter-spacing:1.5px;margin-bottom:28px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+h1{font-family:Georgia,serif;font-size:clamp(43px,7vw,76px);line-height:1.08;font-weight:400;letter-spacing:-2px;margin-bottom:25px}
+.gradient{background:linear-gradient(110deg,#00d6a5,#168bff,#9a75ff);background-size:200% auto;color:transparent;background-clip:text;-webkit-background-clip:text;animation:gradient 6s linear infinite}
+@keyframes gradient{to{background-position:200% center}}
+.hero p{color:var(--muted);font-size:18px;max-width:600px;margin-bottom:35px}
+.actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;justify-content:center;align-items:center;padding:14px 23px;border-radius:8px;background:linear-gradient(110deg,#00cba0,#087cce);color:white;font-weight:650;border:1px solid transparent;cursor:pointer;transition:.3s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 35px rgba(0,214,165,.22)}
+.btn-outline{background:transparent;border-color:rgba(0,214,165,.4);color:var(--accent)}
+.hero-stats{display:flex;gap:45px;flex-wrap:wrap;margin-top:70px;padding-top:30px;border-top:1px solid var(--line)}
+.hero-stats strong{display:block;font-size:19px}
+.hero-stats span{font-size:13px;color:var(--muted)}
+.alt{background:rgba(255,255,255,.025);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.section-tag{color:var(--accent);font-size:12px;letter-spacing:2px;margin-bottom:13px}
+.section-title{font-family:Georgia,serif;font-size:clamp(32px,5vw,47px);font-weight:400;line-height:1.2;margin-bottom:16px}
+.section-text{color:var(--muted);max-width:650px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:42px}
+.card,.price-card,.about-box,.calc-group,.project,.cabinet-box{background:rgba(15,22,33,.85);border:1px solid var(--line);border-radius:13px;padding:27px;backdrop-filter:blur(12px);transition:.3s}
+.card:hover,.price-card:hover,.project:hover{transform:translateY(-5px);border-color:rgba(0,214,165,.35)}
+.card h3,.step h3{font-family:Georgia,serif;font-size:23px;font-weight:400;margin-bottom:12px}
+.card p,.step p,.project p{color:var(--muted);font-size:14px}
+.card ul,.price-card ul,.about-box ul{list-style:none;margin-top:18px;color:var(--muted);font-size:14px}
+.card li,.price-card li,.about-box li{margin-top:9px;padding-left:18px;position:relative}
+.card li:before,.price-card li:before,.about-box li:before{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:var(--accent);left:0;top:9px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:25px;margin-top:42px}
+.step{border-top:2px solid var(--accent);padding-top:20px}
+.step-num{color:var(--accent);font-size:12px;margin-bottom:13px}
+.price-name{color:var(--accent);font-size:14px;font-weight:650}
+.price-value{font-family:Georgia,serif;font-size:39px;margin:12px 0 5px}
+.price-sub{color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.price-card .btn{width:100%;margin-top:20px}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:35px}
+.calc-group h3{margin-bottom:13px;font-size:16px}
+.calc-option{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;margin-top:8px;border:1px solid var(--line);border-radius:7px;cursor:pointer;font-size:14px}
+.calc-option:has(input:checked){border-color:var(--accent);background:rgba(0,214,165,.07)}
+.calc-option input{accent-color:var(--accent)}
+.cost{color:var(--muted);font-size:13px}
+.calc-total{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:25px;margin-top:20px;border:1px solid rgba(0,214,165,.4);border-radius:12px;background:rgba(0,214,165,.04)}
+.calc-total strong{display:block;font-family:Georgia,serif;font-size:38px;color:var(--accent)}
+.calc-total p{color:var(--muted);font-size:13px}
+.calc-actions{display:flex;gap:10px;flex-wrap:wrap}
+.project{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:20px}
+.project-body{flex:1}
+.project-label{color:var(--accent);font-size:12px}
+.project h3{font-family:Georgia,serif;font-size:28px;font-weight:400;margin:5px 0}
+.case-toggle{margin-top:12px;background:none;color:var(--accent);border:0;border-bottom:1px solid var(--accent);cursor:pointer}
+.case-details{display:none;margin-top:15px;padding-top:15px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.case-details.open{display:block}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.contact-wrap{max-width:700px}
+form{display:grid;gap:13px;margin-top:30px}
+.form-label{font-size:13px;font-weight:600}
+.field{width:100%;padding:14px;background:#0b111a;color:white;border:1px solid var(--line);border-radius:7px;outline:none}
+.field:focus{border-color:var(--accent)}
+textarea.field{min-height:130px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.form-row>div{display:grid;gap:8px}
+.form-note{font-size:12px;color:var(--muted)}
+#form-message{color:var(--accent);font-size:14px}
+#form-message.error{color:#ff7373}
+#client-area{display:none}
+.cabinet-head{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;align-items:center}
+.small-btn{padding:8px 14px;background:transparent;color:white;border:1px solid var(--line);border-radius:6px;cursor:pointer}
+.order-list{display:grid;gap:12px;margin-top:20px}
+.order-item{padding:16px;border:1px solid var(--line);border-radius:8px;background:#0b111a}
+.order-item p{white-space:pre-line;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.order-status{display:inline-block;color:var(--accent);font-size:12px;margin:8px 0}
+.auth-overlay{display:none;position:fixed;inset:0;z-index:1000;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.8);backdrop-filter:blur(8px)}
+.auth-overlay.active{display:flex}
+.auth-card{width:100%;max-width:410px;position:relative}
+.auth-close{position:absolute;right:15px;top:10px;background:none;border:0;color:white;font-size:25px;cursor:pointer}
+.auth-card h2{font-family:Georgia,serif;font-weight:400;margin-top:15px}
+.auth-description{color:var(--muted);font-size:13px;margin:8px 0 20px}
+.auth-card form{margin:0}
+.auth-card .btn{width:100%}
+#auth-message{font-size:13px;color:#ff7373}
+.auth-switch{margin-top:15px;background:none;border:0;color:var(--accent);cursor:pointer}
+footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:850px){
+ .menu-btn{display:block}
+ nav{display:none;position:absolute;top:76px;left:-24px;right:-24px;background:#080d15;padding:22px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}
+ nav.open{display:flex}
+ .cards,.steps,.calc-grid,.about-grid{grid-template-columns:1fr}
+ .hero{min-height:auto;padding:85px 0 65px}
+ .project{align-items:flex-start;flex-direction:column}
+ .project .btn{width:100%}
 }
-
-body {
- background:var(--bg);
- color:var(--text);
- font-family:var(--sans);
- line-height:1.6;
- overflow-x:hidden;
+@media(max-width:550px){
+ section{padding:65px 0}
+ .hero h1{letter-spacing:-1px}
+ .hero-stats{gap:20px}
+ .form-row{grid-template-columns:1fr}
+ .calc-total{align-items:flex-start;flex-direction:column}
+ .calc-actions{width:100%}
+ .calc-actions .btn{flex:1}
 }
-
-a {color:inherit;text-decoration:none}
-button,input,textarea,select {font:inherit}
-
-.container {
- width:100%;
- max-width:1150px;
- margin:auto;
- padding:0 24px;
-}
-
-#ambient {
- position:fixed;
- inset:0;
- z-index:-2;
- overflow:hidden;
- pointer-events:none;
- background:#05070c;
-}
-
-.orb {
- position:absolute;
- width:550px;
- height:550px;
- border-radius:50%;
- filter:blur(110px);
- opacity:.17;
- animation:float 15s ease-in-out infinite alternate;
-}
-
-.orb.one {
- background:#00d6a5;
- top:-250px;
- left:-150px;
-}
-
-.orb.two {
- background:#126bff;
- right:-200px;
- top:35%;
- animation-delay:-5s;
-}
-
-.orb.three {
- background:#7c3cff;
- bottom:-350px;
- left:30%;
- animation-delay:-9s;
-}
-
-@keyframes float {
- from {transform:translate(0,0) scale(.9)}
- to {transform:translate(100px,80px) scale(1.2)}
-}
-
-#ambient::after {
- content:"";
- position:absolute;
- inset:0;
- opacity:.15;
- background-image:radial-gradient(rgba(255,255,255,.35) .7px,transparent .7px);
- background-size:25px 25px;
-}
-
-header {
- position:sticky;
- top:0;
- z-index:100;
- background:rgba(5,7,12,.82);
- border-bottom:1px solid var(--line);
- backdrop-filter:blur(20px);
-}
-
-.header-inner {
- height:76px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- position:relative;
-}
-
-.logo {
- font-family:var(--serif);
- font-size:21px;
- font-weight:bold;
- letter-spacing:1px;
-}
-
-.logo span {color:var(--accent)}
-
-nav {
- display:flex;
- align-items:center;
- gap:23px;
- color:var(--muted);
- font-size:14px;
-}
-
-nav a:hover {color:var(--accent)}
-#account-nav {color:var(--accent)}
-
-.menu-btn {
- display:none;
- background:var(--surface);
- color:white;
- border:1px solid var(--line);
- border-radius:8px;
- padding:9px 14px;
-}
-
-section {padding:95px 0}
-
-.hero {
- min-height:650px;
- display:flex;
- align-items:center;
- padding:105px 0 80px;
-}
-
-.hero-content {max-width:850px}
-
-.eyebrow {
- display:inline-flex;
- align-items:center;
- gap:10px;
- color:var(--accent);
- border:1px solid rgba(0,214,165,.25);
- background:rgba(0,214,165,.06);
- padding:8px 14px;
- border-radius:30px;
- font-size:12px;
- letter-spacing:1.5px;
- margin-bottom:28px;
-}
-
-.dot {
- width:7px;
- height:7px;
- border-radius:50%;
- background:var(--accent);
- box-shadow:0 0 14px var(--accent);
-}
-
-.hero h1 {
- font-family:var(--serif);
- font-size:clamp(43px,7vw,76px);
- line-height:1.08;
- font-weight:400;
- letter-spacing:-2px;
- margin-bottom:25px;
-}
-
-.gradient {
- background:linear-gradient(110deg,#00d6a5,#168bff,#9a75ff);
- background-size:200% auto;
- color:transparent;
- background-clip:text;
- -webkit-background-clip:text;
- animation:gradient 6s linear infinite;
-}
-
-@keyframes gradient {
- to {background-position:200% center}
-}
-
-.hero p {
- color:var(--muted);
- font-size:18px;
- max-width:600px;
- margin-bottom:35px;
-}
-
-.actions {
- display:flex;
- gap:14px;
- flex-wrap:wrap;
-}
-
-.btn {
- display:inline-flex;
- justify-content:center;
- align-items:center;
- padding:14px 23px;
- border-radius:8px;
- background:linear-gradient(110deg,#00cba0,#087cce);
- color:white;
- font-weight:650;
- border:1px solid transparent;
- cursor:pointer;
- transition:.3s;
-}
-
-.btn:hover {
- transform:translateY(-3px);
- box-shadow:0 10px 35px rgba(0,214,165,.22);
-}
-
-.btn-outline {
- background:transparent;
- border-color:rgba(0,214,165,.4);
- color:var(--accent);
-}
-
-.hero-stats {
- display:flex;
- gap:45px;
- flex-wrap:wrap;
- margin-top:75px;
- padding-top:30px;
- border-top:1px solid var(--line);
-}
-
-.hero-stats strong {
- display:block;
- font-size:19px;
- color:white;
-}
-
-.hero-stats span {
- font-size:13px;
- color:var(--muted);
-}
-
-.section-tag {
- color:var(--accent);
- font-size:12px;
- letter-spacing:2px;
- margin-bottom:13px;
- text-transform:uppercase;
-}
-
-.section-title {
- font-family:var(--serif);
- font-size:clamp(32px,5vw,47px);
- font-weight:400;
- line-height:1.2;
- margin-bottom:16px;
-}
-
-.section-text {
- color:var(--muted);
- max-width:650px;
-}
-
-.alt {
- background:rgba(255,255,255,.025);
- border-top:1px solid var(--line);
- border-bottom:1px solid var(--line);
-}
-
-.cards {
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:20px;
- margin-top:42px;
-}
-
-.card,.price-card,.about-box,.calc-group,.project,.cabinet-box {
- background:rgba(15,22,33,.8);
- border:1px solid var(--line);
- border-radius:13px;
- padding:27px;
- backdrop-filter:blur(12px);
- transition:transform .3s,border-color .3s,box-shadow .3s;
-}
-
-.card:hover,.price-card:hover,.project:hover {
- transform:translateY(-5px);
- border-color:rgba(0,214,165,.35);
- box-shadow:0 15px 40px rgba(0,0,0,.2);
-}
-
-.card h3,.step h3 {
- font-family:var(--serif);
- font-size:23px;
- font-weight:400;
- margin-bottom:12px;
-}
-
-.card p,.step p,.project p {color:var(--muted);font-size:14px}
-
-.card ul,.price-card ul,.about-box ul {
- list-style:none;
- margin-top:18px;
- color:var(--muted);
- font-size:14px;
-}
-
-.card li,.price-card li,.about-box li {
- margin-top:9px;
- padding-left:18px;
- position:relative;
-}
-
-.card li:before,.price-card li:before,.about-box li:before {
- content:"";
- position:absolute;
- width:6px;
- height:6px;
- border-radius:50%;
- background:var(--accent);
- left:0;
- top:9px;
-}
-
-.steps {
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:25px;
- margin-top:42px;
-}
-
-.step {
- border-top:2px solid var(--accent);
- padding-top:20px;
-}
-
-.step-num {
- color:var(--accent);
- font-size:12px;
- margin-bottom:13px;
- letter-spacing:1px;
-}
-
-.price-name {color:var(--accent);font-size:14px;font-weight:650}
-.price-value {font-family:var(--serif);font-size:39px;margin:12px 0 5px}
-.price-sub {color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:18px}
-.price-card .btn {width:100%;margin-top:20px}
-.note {color:var(--muted);font-size:13px;margin-top:22px}
-
-.calc-grid {
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:20px;
- margin-top:35px;
-}
-
-.calc-group h3 {margin-bottom:13px;font-size:16px}
-
-.calc-option {
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
- padding:12px;
- margin-top:8px;
- border:1px solid var(--line);
- border-radius:7px;
- cursor:pointer;
- font-size:14px;
-}
-
-.calc-option:has(input:checked) {
- border-color:var(--accent);
- background:rgba(0,214,165,.07);
-}
-
-.calc-option input {accent-color:var(--accent)}
-.cost {color:var(--muted);font-size:13px}
-
-.calc-total {
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:20px;
- flex-wrap:wrap;
- padding:25px;
- margin-top:20px;
- border:1px solid rgba(0,214,165,.4);
- border-radius:12px;
- background:rgba(0,214,165,.04);
-}
-
-.calc-total strong {
- display:block;
- font-family:var(--serif);
- font-size:38px;
- color:var(--accent);
-}
-
-.calc-total p {color:var(--muted);font-size:13px}
-.calc-actions {display:flex;gap:10px;flex-wrap:wrap}
-
-.project {
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:20px;
- margin-top:20px;
-}
-
-.project-body {flex:1}
-.project-label {color:var(--accent);font-size:12px}
-.project h3 {font-family:var(--serif);font-size:28px;font-weight:400;margin:5px 0}
-.case-toggle {
- margin-top:12px;
- background:none;
- color:var(--accent);
- border:0;
- border-bottom:1px solid var(--accent);
- cursor:pointer;
-}
-
-.case-details {
- display:none;
- margin-top:15px;
- padding-top:15px;
- border-top:1px solid var(--line);
- color:var(--muted);
- font-size:14px;
-}
-
-.case-details.open {display:block}
-
-.about-grid {
- display:grid;
- grid-template-columns:1.1fr .9fr;
- gap:40px;
- align-items:center;
-}
-
-.about-box h3 {font-family:var(--serif);font-size:23px;font-weight:400}
-
-.contact-wrap {max-width:700px}
-
-form {display:grid;gap:13px;margin-top:30px}
-.form-label {font-size:13px;font-weight:600}
-.field {
- width:100%;
- padding:14px;
- background:#0b111a;
- color:white;
- border:1px solid var(--line);
- border-radius:7px;
- outline:none;
-}
-
-.field:focus {border-color:var(--accent)}
-textarea.field {min-height:130px;resize:vertical}
-
-.form-row {
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:13px;
-}
-
-.form-row>div {display:grid;gap:8px}
-.form-note {font-size:12px;color:var(--muted)}
-#form-message {color:var(--accent);font-size:14px}
-#form-message.error {color:#ff7373}
-
-#client-area {display:none}
-
-.cabinet-head {
- display:flex;
- justify-content:space-between;
- gap:15px;
- flex-wrap:wrap;
- align-items:center;
-}
-
-.small-btn {
- padding:8px 14px;
- background:transparent;
- color:white;
- border:1px solid var(--line);
- border-radius:6px;
- cursor:pointer;
-}
-
-.order-list {display:grid;gap:12px;margin-top:20px}
-.order-item {padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--surface2)}
-.order-item p {white-space:pre-line;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
-.order-status {display:inline-block;color:var(--accent);font-size:12px;margin:8px 0}
-
-.auth-overlay {
- display:none;
- position:fixed;
- inset:0;
- z-index:1000;
- align-items:center;
- justify-content:center;
- padding:20px;
- background:rgba(0,0,0,.8);
- backdrop-filter:blur(8px);
-}
-
-.auth-overlay.active {display:flex}
-.auth-card {width:100%;max-width:410px;position:relative}
-.auth-close {position:absolute;right:15px;top:10px;background:none;border:0;color:white;font-size:25px;cursor:pointer}
-.auth-card h2 {font-family:var(--serif);font-weight:400;margin-top:15px}
-.auth-description {color:var(--muted);font-size:13px;margin:8px 0 20px}
-.auth-card form {margin:0}
-.auth-card .btn {width:100%}
-#auth-message {font-size:13px;color:#ff7373}
-.auth-switch {margin-top:15px;background:none;border:0;color:var(--accent);cursor:pointer}
-
-footer {padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-.footer-inner {display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-
-.reveal {
- opacity:0;
- transform:translateY(25px);
- transition:opacity .7s ease,transform .7s ease;
-}
-.reveal.visible {opacity:1;transform:none}
-
-@media(max-width:850px) {
- .menu-btn {display:block}
- nav {
-  display:none;
-  position:absolute;
-  top:76px;
-  left:-24px;
-  right:-24px;
-  background:#080d15;
-  padding:22px;
-  flex-direction:column;
-  align-items:flex-start;
-  border-bottom:1px solid var(--line);
- }
- nav.open {display:flex}
- .cards,.steps,.calc-grid,.about-grid {grid-template-columns:1fr}
- .hero {min-height:auto;padding:85px 0 65px}
- .project {align-items:flex-start;flex-direction:column}
- .project .btn {width:100%}
-}
-
-@media(max-width:550px) {
- section {padding:65px 0}
- .hero h1 {letter-spacing:-1px}
- .hero-stats {gap:20px}
- .form-row {grid-template-columns:1fr}
- .calc-total {align-items:flex-start;flex-direction:column}
- .calc-actions {width:100%}
- .calc-actions .btn {flex:1}
-}
-
-@media(prefers-reduced-motion:reduce) {
- *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
- .reveal {opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
-
 <body>
 
 <div id="ambient">
@@ -613,14 +179,13 @@ footer {padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-
 </header>
 
 <main>
-
 <section class="hero">
  <div class="container hero-content">
   <div class="eyebrow"><span class="dot"></span> DIGITAL STUDIO · 2026</div>
   <h1>Создаём сайты, которые <span class="gradient">выделяют бизнес</span></h1>
   <p>Современная разработка, продуманный дизайн и цифровые решения. От идеи до готового сайта.</p>
   <div class="actions">
-   <a href="#contact" class="btn track-click" data-event="hero_order_click">Обсудить проект ↗</a>
+   <a href="#contact" class="btn">Обсудить проект ↗</a>
    <a href="#projects" class="btn btn-outline">Наши концепты</a>
   </div>
   <div class="hero-stats">
@@ -637,21 +202,9 @@ footer {padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-
   <h2 class="section-title reveal">Цифровые решения для вашего бизнеса</h2>
   <p class="section-text reveal">Разрабатываем современные сайты с вниманием к дизайну, удобству и задачам бизнеса.</p>
   <div class="cards">
-   <article class="card reveal">
-    <h3>Разработка сайтов</h3>
-    <p>От одностраничных сайтов до многостраничных проектов.</p>
-    <ul><li>Лендинги</li><li>Сайты компаний</li><li>Портфолио</li></ul>
-   </article>
-   <article class="card reveal">
-    <h3>Web-дизайн</h3>
-    <p>Продумываем внешний вид и удобство взаимодействия.</p>
-    <ul><li>Структура страниц</li><li>Типографика</li><li>Цветовые решения</li></ul>
-   </article>
-   <article class="card reveal">
-    <h3>Digital решения</h3>
-    <p>Дополнительные инструменты для развития проекта.</p>
-    <ul><li>Формы заявок</li><li>Интеграции</li><li>Адаптация</li></ul>
-   </article>
+   <article class="card reveal"><h3>Разработка сайтов</h3><p>От одностраничных сайтов до многостраничных проектов.</p><ul><li>Лендинги</li><li>Сайты компаний</li><li>Портфолио</li></ul></article>
+   <article class="card reveal"><h3>Web-дизайн</h3><p>Продумываем внешний вид и удобство взаимодействия.</p><ul><li>Структура страниц</li><li>Типографика</li><li>Цветовые решения</li></ul></article>
+   <article class="card reveal"><h3>Digital решения</h3><p>Дополнительные инструменты для развития проекта.</p><ul><li>Формы заявок</li><li>Интеграции</li><li>Адаптация</li></ul></article>
   </div>
  </div>
 </section>
@@ -673,29 +226,10 @@ footer {padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-
  <div class="container">
   <div class="section-tag reveal">03 / Стоимость</div>
   <h2 class="section-title reveal">Прозрачные цены</h2>
-  <p class="section-text reveal">Стоимость согласуется до начала разработки.</p>
   <div class="cards">
-   <div class="price-card reveal">
-    <div class="price-name">LANDING PAGE</div>
-    <div class="price-value">3 000 ₽</div>
-    <div class="price-sub">Одна страница</div>
-    <ul><li>Одностраничный сайт</li><li>Адаптация под телефон</li><li>Современный дизайн</li><li>Кнопки связи</li></ul>
-    <a href="#contact" class="btn">Заказать</a>
-   </div>
-   <div class="price-card reveal">
-    <div class="price-name">BUSINESS WEBSITE</div>
-    <div class="price-value">6 000 ₽</div>
-    <div class="price-sub">До пяти страниц</div>
-    <ul><li>Индивидуальный дизайн</li><li>До 5 страниц</li><li>Анимации</li><li>Форма заявок</li></ul>
-    <a href="#contact" class="btn">Заказать</a>
-   </div>
-   <div class="price-card reveal">
-    <div class="price-name">CUSTOM PROJECT</div>
-    <div class="price-value">от 12 000 ₽</div>
-    <div class="price-sub">Индивидуальная разработка</div>
-    <ul><li>Уникальный дизайн</li><li>Расширенная структура</li><li>Интеграции</li><li>Дополнительные функции</li></ul>
-    <a href="#contact" class="btn">Обсудить</a>
-   </div>
+   <div class="price-card reveal"><div class="price-name">LANDING PAGE</div><div class="price-value">3 000 ₽</div><div class="price-sub">Одна страница</div><ul><li>Одностраничный сайт</li><li>Адаптация под телефон</li><li>Современный дизайн</li><li>Кнопки связи</li></ul><a href="#contact" class="btn">Заказать</a></div>
+   <div class="price-card reveal"><div class="price-name">BUSINESS WEBSITE</div><div class="price-value">6 000 ₽</div><div class="price-sub">До пяти страниц</div><ul><li>Индивидуальный дизайн</li><li>До 5 страниц</li><li>Анимации</li><li>Форма заявок</li></ul><a href="#contact" class="btn">Заказать</a></div>
+   <div class="price-card reveal"><div class="price-name">CUSTOM PROJECT</div><div class="price-value">от 12 000 ₽</div><div class="price-sub">Индивидуальная разработка</div><ul><li>Уникальный дизайн</li><li>Расширенная структура</li><li>Интеграции</li><li>Дополнительные функции</li></ul><a href="#contact" class="btn">Обсудить</a></div>
   </div>
  </div>
 </section>
@@ -734,10 +268,7 @@ footer {padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-
   </div>
   <div class="calc-total reveal">
    <div><p>Примерная стоимость</p><strong id="calc-price">3 000 ₽</strong></div>
-   <div class="calc-actions">
-    <button class="btn" type="button" id="calc-order">Обсудить проект</button>
-    <button class="btn btn-outline" type="button" id="calc-reset">Сбросить</button>
-   </div>
+   <div class="calc-actions"><button class="btn" type="button" id="calc-order">Обсудить проект</button><button class="btn btn-outline" type="button" id="calc-reset">Сбросить</button></div>
   </div>
  </div>
 </section>
@@ -747,32 +278,12 @@ footer {padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-
   <div class="section-tag reveal">05 / Портфолио</div>
   <h2 class="section-title reveal">Наши концепты</h2>
   <p class="section-text reveal">Демонстрационные проекты студии.</p>
-
   <div class="project reveal">
-   <div class="project-body">
-    <div class="project-label">RESTAURANT WEBSITE</div>
-    <h3>NOIR</h3>
-    <p>Концепт сайта ресторана в тёмной гамме.</p>
-    <button class="case-toggle" type="button">Подробнее</button>
-    <div class="case-details">
-     <p>Концепция: атмосфера, меню и презентация ресторана.</p>
-     <p>Демонстрационная работа студии.</p>
-    </div>
-   </div>
+   <div class="project-body"><div class="project-label">RESTAURANT WEBSITE</div><h3>NOIR</h3><p>Концепт сайта ресторана в тёмной гамме.</p><button class="case-toggle" type="button">Подробнее</button><div class="case-details"><p>Концепция: атмосфера, меню и презентация ресторана.</p></div></div>
    <a class="btn btn-outline" href="https://noir-restaurant-puce.vercel.app" target="_blank" rel="noopener">Открыть сайт ↗</a>
   </div>
-
   <div class="project reveal">
-   <div class="project-body">
-    <div class="project-label">ARCHITECTURE WEBSITE</div>
-    <h3>ATELIER NOIR</h3>
-    <p>Концепт сайта архитектурной студии.</p>
-    <button class="case-toggle" type="button">Подробнее</button>
-    <div class="case-details">
-     <p>Минималистичная подача проектов и услуг.</p>
-     <p>Демонстрационная работа студии.</p>
-    </div>
-   </div>
+   <div class="project-body"><div class="project-label">ARCHITECTURE WEBSITE</div><h3>ATELIER NOIR</h3><p>Концепт сайта архитектурной студии.</p><button class="case-toggle" type="button">Подробнее</button><div class="case-details"><p>Минималистичная подача проектов и услуг.</p></div></div>
    <a class="btn btn-outline" href="https://atelier-noir-portfolio.vercel.app" target="_blank" rel="noopener">Открыть сайт ↗</a>
   </div>
  </div>
@@ -780,20 +291,8 @@ footer {padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-
 
 <section id="about">
  <div class="container about-grid">
-  <div class="reveal">
-   <div class="section-tag">06 / О студии</div>
-   <h2 class="section-title">WEBCRAFT.STUDIO</h2>
-   <p class="section-text">Небольшая команда, которая создаёт современные сайты, уделяя внимание деталям и удобству каждого проекта.</p>
-  </div>
-  <div class="about-box reveal">
-   <h3>Наши принципы</h3>
-   <ul>
-    <li>Честная стоимость</li>
-    <li>Понятное общение</li>
-    <li>Индивидуальный подход</li>
-    <li>Внимание к деталям</li>
-   </ul>
-  </div>
+  <div class="reveal"><div class="section-tag">06 / О студии</div><h2 class="section-title">WEBCRAFT.STUDIO</h2><p class="section-text">Небольшая команда, которая создаёт современные сайты, уделяя внимание деталям и удобству каждого проекта.</p></div>
+  <div class="about-box reveal"><h3>Наши принципы</h3><ul><li>Честная стоимость</li><li>Понятное общение</li><li>Индивидуальный подход</li><li>Внимание к деталям</li></ul></div>
  </div>
 </section>
 
@@ -802,55 +301,23 @@ footer {padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-
   <div class="section-tag reveal">07 / Контакты</div>
   <h2 class="section-title reveal">Обсудим ваш проект?</h2>
   <p class="section-text reveal">Заполните форму, и мы свяжемся с вами.</p>
-
   <form id="order-form" class="reveal">
    <label class="form-label" for="client-name">Ваше имя *</label>
    <input class="field" id="client-name" name="name" required maxlength="80" placeholder="Ваше имя">
-
    <label class="form-label" for="client-contact">Контакт для связи *</label>
    <input class="field" id="client-contact" name="contact" required maxlength="150" placeholder="Telegram, телефон или email">
-
    <label class="form-label" for="client-service">Тип проекта *</label>
    <select class="field" id="client-service" name="service" required>
     <option value="">Выберите проект</option>
-    <option>Лендинг</option>
-    <option>Сайт компании</option>
-    <option>Портфолио</option>
-    <option>Сайт ресторана</option>
-    <option>Интернет-магазин</option>
-    <option>Web-дизайн</option>
-    <option>Индивидуальный проект</option>
-    <option>Другое</option>
+    <option>Лендинг</option><option>Сайт компании</option><option>Портфолио</option><option>Сайт ресторана</option><option>Интернет-магазин</option><option>Web-дизайн</option><option>Индивидуальный проект</option><option>Другое</option>
    </select>
-
    <div class="form-row">
-    <div>
-     <label class="form-label" for="client-budget">Бюджет</label>
-     <select class="field" id="client-budget" name="budget">
-      <option>Пока не определён</option>
-      <option>До 3 000 ₽</option>
-      <option>3 000–6 000 ₽</option>
-      <option>6 000–12 000 ₽</option>
-      <option>12 000–25 000 ₽</option>
-      <option>Более 25 000 ₽</option>
-     </select>
-    </div>
-    <div>
-     <label class="form-label" for="client-deadline">Сроки</label>
-     <select class="field" id="client-deadline" name="deadline">
-      <option>Не определены</option>
-      <option>Как можно скорее</option>
-      <option>В течение 2 недель</option>
-      <option>В течение месяца</option>
-      <option>Срок не важен</option>
-     </select>
-    </div>
+    <div><label class="form-label" for="client-budget">Бюджет</label><select class="field" id="client-budget" name="budget"><option>Пока не определён</option><option>До 3 000 ₽</option><option>3 000–6 000 ₽</option><option>6 000–12 000 ₽</option><option>12 000–25 000 ₽</option><option>Более 25 000 ₽</option></select></div>
+    <div><label class="form-label" for="client-deadline">Сроки</label><select class="field" id="client-deadline" name="deadline"><option>Не определены</option><option>Как можно скорее</option><option>В течение 2 недель</option><option>В течение месяца</option><option>Срок не важен</option></select></div>
    </div>
-
    <label class="form-label" for="client-description">Описание проекта</label>
    <textarea class="field" id="client-description" name="description" maxlength="3000" placeholder="Расскажите, какой сайт вам нужен..."></textarea>
-
-   <p class="form-note">Указывайте только контактные данные, необходимые для ответа. Не отправляйте пароли.</p>
+   <p class="form-note">Не отправляйте пароли или другие секретные данные.</p>
    <button class="btn" id="submit-btn" type="submit">Отправить заявку ↗</button>
    <p id="form-message" aria-live="polite"></p>
   </form>
@@ -863,29 +330,17 @@ footer {padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-
   <h2 class="section-title">Личный кабинет</h2>
   <div class="cabinet-box">
    <div class="cabinet-head">
-    <div>
-     <strong id="client-greeting">Ваш аккаунт</strong>
-     <p class="form-note" id="client-email"></p>
-    </div>
-    <div>
-     <button class="small-btn" id="refresh-orders" type="button">Обновить</button>
-     <button class="small-btn" id="logout-btn" type="button">Выйти</button>
-    </div>
+    <div><strong id="client-greeting">Ваш аккаунт</strong><p class="form-note" id="client-email"></p></div>
+    <div><button class="small-btn" id="refresh-orders" type="button">Обновить</button> <button class="small-btn" id="logout-btn" type="button">Выйти</button></div>
    </div>
    <div id="orders-message" class="form-note" style="margin-top:20px">Загрузка...</div>
    <div id="order-list" class="order-list"></div>
   </div>
  </div>
 </section>
-
 </main>
 
-<footer>
- <div class="container footer-inner">
-  <div>© 2026 WEBCRAFT.STUDIO</div>
-  <div>Digital Experience · Web Development</div>
- </div>
-</footer>
+<footer><div class="container footer-inner"><div>© 2026 WEBCRAFT.STUDIO</div><div>Digital Experience · Web Development</div></div></footer>
 
 <div id="client-auth" class="auth-overlay" role="dialog" aria-modal="true">
  <div class="auth-card">
@@ -910,31 +365,18 @@ footer {padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-
 <script>
 "use strict";
 
-/* BASIC UI */
-
-function trackEvent(name) {
- if (typeof window.va === "function") {
-  window.va("event",{name});
- }
-}
-
-document.querySelectorAll(".track-click").forEach(el => {
- el.addEventListener("click",() => {
-  if(el.dataset.event) trackEvent(el.dataset.event);
- });
-});
-
+/* NAVIGATION */
 const menuBtn = document.getElementById("menu-btn");
 const nav = document.getElementById("nav");
 
-menuBtn.addEventListener("click",() => {
+menuBtn.addEventListener("click",()=>{
  const open = nav.classList.toggle("open");
  menuBtn.textContent = open ? "Закрыть" : "Меню";
  menuBtn.setAttribute("aria-expanded",String(open));
 });
 
-nav.querySelectorAll("a").forEach(a => {
- a.addEventListener("click",() => {
+nav.querySelectorAll("a").forEach(a=>{
+ a.addEventListener("click",()=>{
   nav.classList.remove("open");
   menuBtn.textContent = "Меню";
   menuBtn.setAttribute("aria-expanded","false");
@@ -942,27 +384,23 @@ nav.querySelectorAll("a").forEach(a => {
 });
 
 /* REVEAL */
+if("IntersectionObserver" in window){
+ const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    entry.target.classList.add("visible");
+    observer.unobserve(entry.target);
+   }
+  });
+ },{threshold:.08});
+ document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+}else{
+ document.querySelectorAll(".reveal").forEach(el=>el.classList.add("visible"));
+}
 
-const revealObserver = "IntersectionObserver" in window
- ? new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-     if(entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      revealObserver.unobserve(entry.target);
-     }
-    });
-   },{threshold:.08})
- : null;
-
-document.querySelectorAll(".reveal").forEach(el => {
- if(revealObserver) revealObserver.observe(el);
- else el.classList.add("visible");
-});
-
-/* CASES */
-
-document.querySelectorAll(".case-toggle").forEach(button => {
- button.addEventListener("click",() => {
+/* PROJECT DETAILS */
+document.querySelectorAll(".case-toggle").forEach(button=>{
+ button.addEventListener("click",()=>{
   const details = button.nextElementSibling;
   const open = details.classList.toggle("open");
   button.textContent = open ? "Скрыть" : "Подробнее";
@@ -970,269 +408,218 @@ document.querySelectorAll(".case-toggle").forEach(button => {
 });
 
 /* CALCULATOR */
-
 const calcPrice = document.getElementById("calc-price");
 
-function formatPrice(value) {
- return value.toLocaleString("ru-RU") + " ₽";
+function formatPrice(value){
+ return value.toLocaleString("ru-RU")+" ₽";
 }
 
-function calculatePrice() {
+function calculatePrice(){
  let total = 0;
-
- ["site","design","animation"].forEach(name => {
-  const selected = document.querySelector(
-   `input[name="${name}"]:checked`
-  );
+ ["site","design","animation"].forEach(name=>{
+  const selected = document.querySelector(`input[name="${name}"]:checked`);
   if(selected) total += Number(selected.value);
  });
-
- document.querySelectorAll('input[name="extra"]:checked')
- .forEach(el => total += Number(el.value));
-
+ document.querySelectorAll('input[name="extra"]:checked').forEach(el=>{
+  total += Number(el.value);
+ });
  calcPrice.textContent = formatPrice(total);
  return total;
 }
 
-document.querySelectorAll("#calculator input").forEach(input => {
+document.querySelectorAll("#calculator input").forEach(input=>{
  input.addEventListener("change",calculatePrice);
 });
 
-document.getElementById("calc-reset").addEventListener("click",() => {
+document.getElementById("calc-reset").addEventListener("click",()=>{
  document.querySelector('input[name="site"]').checked = true;
  document.querySelector('input[name="design"]').checked = true;
  document.querySelector('input[name="animation"]').checked = true;
- document.querySelectorAll('input[name="extra"]').forEach(el => {
-  el.checked = false;
- });
+ document.querySelectorAll('input[name="extra"]').forEach(el=>el.checked=false);
  calculatePrice();
 });
 
-document.getElementById("calc-order").addEventListener("click",() => {
+document.getElementById("calc-order").addEventListener("click",()=>{
  const total = calculatePrice();
  const site = document.querySelector('input[name="site"]:checked');
  const design = document.querySelector('input[name="design"]:checked');
  const animation = document.querySelector('input[name="animation"]:checked');
- const extras = [...document.querySelectorAll('input[name="extra"]:checked')]
-  .map(el => el.dataset.label);
+ const extras = [...document.querySelectorAll('input[name="extra"]:checked')].map(el=>el.dataset.label);
 
  document.getElementById("client-service").value = site.dataset.label;
  document.getElementById("client-description").value =
-  "Заявка через калькулятор\n" +
-  "Тип сайта: " + site.dataset.label + "\n" +
-  "Дизайн: " + design.dataset.label + "\n" +
-  "Анимации: " + animation.dataset.label + "\n" +
-  "Дополнительно: " + (extras.join(", ") || "Не выбрано") + "\n" +
-  "Ориентировочная стоимость: " + formatPrice(total);
+  "Заявка через калькулятор\n"+
+  "Тип сайта: "+site.dataset.label+"\n"+
+  "Дизайн: "+design.dataset.label+"\n"+
+  "Анимации: "+animation.dataset.label+"\n"+
+  "Дополнительно: "+(extras.join(", ")||"Не выбрано")+"\n"+
+  "Ориентировочная стоимость: "+formatPrice(total);
 
- document.getElementById("contact").scrollIntoView({
-  behavior:"smooth"
- });
-
- setTimeout(() => {
-  document.getElementById("client-name").focus({preventScroll:true});
- },700);
+ document.getElementById("contact").scrollIntoView({behavior:"smooth"});
 });
-
 calculatePrice();
 
-/* SUPABASE CLIENT */
+/* SUPABASE */
+const supabase = window.supabaseClient;
+const overlay = document.getElementById("client-auth");
+const authForm = document.getElementById("auth-form");
+const authName = document.getElementById("auth-name");
+const authEmail = document.getElementById("auth-email");
+const authPassword = document.getElementById("auth-password");
+const authTitle = document.getElementById("auth-title");
+const authSubmit = document.getElementById("auth-submit");
+const authMessage = document.getElementById("auth-message");
+const authSwitch = document.getElementById("auth-switch");
+const accountNav = document.getElementById("account-nav");
+const clientArea = document.getElementById("client-area");
+const orderList = document.getElementById("order-list");
+const ordersMessage = document.getElementById("orders-message");
 
-(function() {
- const client = window.supabaseClient;
+let authMode = "login";
 
- const overlay = document.getElementById("client-auth");
- const authForm = document.getElementById("auth-form");
- const authName = document.getElementById("auth-name");
- const authEmail = document.getElementById("auth-email");
- const authPassword = document.getElementById("auth-password");
- const authTitle = document.getElementById("auth-title");
- const authSubmit = document.getElementById("auth-submit");
- const authMessage = document.getElementById("auth-message");
- const authSwitch = document.getElementById("auth-switch");
+function openAuth(){
+ overlay.classList.add("active");
+}
 
- const accountNav = document.getElementById("account-nav");
- const clientArea = document.getElementById("client-area");
- const orderList = document.getElementById("order-list");
- const ordersMessage = document.getElementById("orders-message");
+function closeAuth(){
+ overlay.classList.remove("active");
+}
 
- let mode = "login";
+function setAuthMode(mode){
+ authMode = mode;
+ const register = mode === "register";
+ authTitle.textContent = register ? "Создание аккаунта" : "Вход в аккаунт";
+ authName.style.display = register ? "block" : "none";
+ authName.required = register;
+ authSubmit.textContent = register ? "Зарегистрироваться" : "Войти";
+ authSwitch.textContent = register ? "Уже есть аккаунт? Войти" : "Нет аккаунта? Зарегистрироваться";
+ authMessage.textContent = "";
+}
 
- function openAuth() {
-  overlay.classList.add("active");
- }
+authSwitch.addEventListener("click",()=>{
+ setAuthMode(authMode === "login" ? "register" : "login");
+});
 
- function closeAuth() {
-  overlay.classList.remove("active");
- }
+document.getElementById("auth-close").addEventListener("click",closeAuth);
 
- function setMode(next) {
-  mode = next;
-  const register = mode === "register";
+overlay.addEventListener("click",event=>{
+ if(event.target === overlay) closeAuth();
+});
 
-  authTitle.textContent = register
-   ? "Создание аккаунта"
-   : "Вход в аккаунт";
+async function loadOrders(){
+ if(!supabase) return;
 
-  authName.style.display = register ? "block" : "none";
-  authName.required = register;
+ ordersMessage.textContent = "Загружаем заявки...";
+ orderList.replaceChildren();
 
-  authSubmit.textContent = register
-   ? "Зарегистрироваться"
-   : "Войти";
-
-  authSwitch.textContent = register
-   ? "Уже есть аккаунт? Войти"
-   : "Нет аккаунта? Зарегистрироваться";
-
-  authPassword.autocomplete = register
-   ? "new-password"
-   : "current-password";
-
-  authMessage.textContent = "";
- }
-
- authSwitch.addEventListener("click",() => {
-  setMode(mode === "login" ? "register" : "login");
- });
-
- document.getElementById("auth-close").addEventListener("click",closeAuth);
-
- overlay.addEventListener("click",event => {
-  if(event.target === overlay) closeAuth();
- });
-
- async function loadOrders() {
-  if(!client) return;
-
-  ordersMessage.textContent = "Загружаем заявки...";
-  orderList.replaceChildren();
-
-  try {
-   const {data:{user},error:userError} = await client.auth.getUser();
-   if(userError) throw userError;
-
-   if(!user) {
-    ordersMessage.textContent = "Войдите в аккаунт.";
-    return;
-   }
-
-   const {data,error} = await client
-    .from("leads")
-    .select('id, "имя", "контакт", "сообщение", "статус", created_at, service, budget, deadline')
-    .eq("user_id",user.id)
-    .order("created_at",{ascending:false});
-
-   if(error) throw error;
-
-   if(!data || !data.length) {
-    ordersMessage.textContent = "Пока заявок нет.";
-    return;
-   }
-
-   ordersMessage.textContent = "Ваших заявок: " + data.length;
-
-   data.forEach(item => {
-    const card = document.createElement("article");
-    card.className = "order-item";
-
-    const heading = document.createElement("h3");
-    heading.textContent = "Заявка WC-" +
-     String(item.id).padStart(6,"0");
-
-    const status = document.createElement("span");
-    status.className = "order-status";
-    status.textContent = item["статус"] || "Новая";
-
-    const details = document.createElement("p");
-    details.textContent = [
-     item.service || "Тип проекта не указан",
-     item["сообщение"] || "",
-     item.budget ? "Бюджет: " + item.budget : "",
-     item.deadline ? "Сроки: " + item.deadline : "",
-     item.created_at
-      ? new Date(item.created_at).toLocaleString("ru-RU")
-      : ""
-    ].filter(Boolean).join("\n");
-
-    card.append(heading,status,details);
-    orderList.appendChild(card);
-   });
-
-  } catch(error) {
-   ordersMessage.textContent =
-    "Ошибка загрузки: " + error.message;
+ try{
+  const {data:{user},error:userError} = await supabase.auth.getUser();
+  if(userError) throw userError;
+  if(!user){
+   ordersMessage.textContent = "Войдите в аккаунт.";
+   return;
   }
- }
 
- function showSignedIn(session) {
-  accountNav.textContent = "Мой кабинет";
-  accountNav.href = "#client-area";
-  clientArea.style.display = "block";
+  const {data,error} = await supabase
+   .from("leads")
+   .select('id, "ИМЯ", "КОНТАКТ", "СООБЩЕНИЕ", "СТАТУС", created_at, user_id')
+   .eq("user_id",user.id)
+   .order("created_at",{ascending:false});
 
-  const user = session.user;
+  if(error) throw error;
 
-  document.getElementById("client-greeting").textContent =
-   "Здравствуйте" +
-   (user.user_metadata?.full_name
-    ? ", " + user.user_metadata.full_name
-    : "") + "!";
+  if(!data || !data.length){
+   ordersMessage.textContent = "Пока заявок нет.";
+   return;
+  }
 
-  document.getElementById("client-email").textContent =
-   user.email || "";
+  ordersMessage.textContent = "Ваших заявок: "+data.length;
 
-  loadOrders();
- }
+  data.forEach(item=>{
+   const card = document.createElement("article");
+   card.className = "order-item";
 
- function showSignedOut() {
-  accountNav.textContent = "Войти";
-  accountNav.href = "#client-auth";
-  clientArea.style.display = "none";
-  orderList.replaceChildren();
- }
+   const heading = document.createElement("h3");
+   heading.textContent = "Заявка WC-"+String(item.id).padStart(6,"0");
 
- if(!client) {
-  console.error("Supabase client not initialized");
-  accountNav.addEventListener("click",event => {
-   event.preventDefault();
-   alert("Вход временно недоступен.");
+   const status = document.createElement("span");
+   status.className = "order-status";
+   status.textContent = item["СТАТУС"] || "Новая заявка";
+
+   const details = document.createElement("p");
+   details.textContent = [
+    "Имя: "+(item["ИМЯ"] || "Не указано"),
+    "Контакт: "+(item["КОНТАКТ"] || "Не указан"),
+    item["СООБЩЕНИЕ"] || "Описание отсутствует",
+    item.created_at ? new Date(item.created_at).toLocaleString("ru-RU") : ""
+   ].filter(Boolean).join("\n");
+
+   card.append(heading,status,details);
+   orderList.appendChild(card);
   });
-  return;
+
+ }catch(error){
+  console.error("LOAD ORDERS ERROR:",error);
+  ordersMessage.textContent = "Ошибка загрузки заявок: "+error.message;
  }
+}
 
- accountNav.addEventListener("click",async event => {
+function showSignedIn(session){
+ accountNav.textContent = "Мой кабинет";
+ accountNav.href = "#client-area";
+ clientArea.style.display = "block";
+
+ const user = session.user;
+ document.getElementById("client-greeting").textContent =
+  "Здравствуйте"+(user.user_metadata?.full_name ? ", "+user.user_metadata.full_name : "")+"!";
+ document.getElementById("client-email").textContent = user.email || "";
+
+ loadOrders();
+}
+
+function showSignedOut(){
+ accountNav.textContent = "Войти";
+ accountNav.href = "#client-area";
+ clientArea.style.display = "none";
+ orderList.replaceChildren();
+}
+
+if(!supabase){
+ console.error("Supabase client not initialized. Check supabase-config.js");
+ accountNav.addEventListener("click",event=>{
   event.preventDefault();
-
-  const {data:{session}} = await client.auth.getSession();
-
-  if(session) {
+  alert("Не удалось подключиться к Supabase. Проверьте конфигурацию.");
+ });
+}else{
+ accountNav.addEventListener("click",async event=>{
+  event.preventDefault();
+  const {data:{session}} = await supabase.auth.getSession();
+  if(session){
    clientArea.style.display = "block";
    clientArea.scrollIntoView({behavior:"smooth"});
    loadOrders();
-  } else {
+  }else{
+   setAuthMode("login");
    openAuth();
   }
  });
 
- authForm.addEventListener("submit",async event => {
+ authForm.addEventListener("submit",async event=>{
   event.preventDefault();
-
   authSubmit.disabled = true;
   authMessage.textContent = "Подождите...";
 
-  try {
+  try{
    let result;
 
-   if(mode === "register") {
-    result = await client.auth.signUp({
+   if(authMode === "register"){
+    result = await supabase.auth.signUp({
      email:authEmail.value.trim(),
      password:authPassword.value,
-     options:{
-      data:{full_name:authName.value.trim()}
-     }
+     options:{data:{full_name:authName.value.trim()}}
     });
-   } else {
-    result = await client.auth.signInWithPassword({
+   }else{
+    result = await supabase.auth.signInWithPassword({
      email:authEmail.value.trim(),
      password:authPassword.value
     });
@@ -1240,57 +627,54 @@ calculatePrice();
 
    if(result.error) throw result.error;
 
-   if(mode === "register" && !result.data.session) {
+   if(authMode === "register" && !result.data.session){
     authMessage.style.color = "var(--accent)";
-    authMessage.textContent =
-     "Аккаунт создан. Подтвердите почту.";
+    authMessage.textContent = "Аккаунт создан. Подтвердите почту.";
     return;
    }
 
    closeAuth();
    authForm.reset();
-   setMode("login");
+   setAuthMode("login");
 
-   if(result.data.session) {
+   if(result.data.session){
     showSignedIn(result.data.session);
     clientArea.scrollIntoView({behavior:"smooth"});
    }
 
-  } catch(error) {
+  }catch(error){
    authMessage.style.color = "#ff7373";
-   authMessage.textContent = error.message || "Ошибка входа";
-  } finally {
+   authMessage.textContent = error.message || "Ошибка авторизации";
+  }finally{
    authSubmit.disabled = false;
   }
  });
 
- document.getElementById("logout-btn").addEventListener("click",async () => {
-  await client.auth.signOut();
+ document.getElementById("logout-btn").addEventListener("click",async()=>{
+  await supabase.auth.signOut();
   showSignedOut();
  });
 
  document.getElementById("refresh-orders").addEventListener("click",loadOrders);
 
- client.auth.onAuthStateChange((_event,session) => {
+ supabase.auth.onAuthStateChange((_event,session)=>{
   if(session) showSignedIn(session);
   else showSignedOut();
  });
 
- client.auth.getSession().then(({data}) => {
+ supabase.auth.getSession().then(({data})=>{
   if(data.session) showSignedIn(data.session);
   else showSignedOut();
  });
-})();
+}
 
-/* ORDER FORM */
-
+/* ORDER SUBMISSION */
 const orderForm = document.getElementById("order-form");
 const formMessage = document.getElementById("form-message");
 const submitBtn = document.getElementById("submit-btn");
 
-orderForm.addEventListener("submit",async event => {
+orderForm.addEventListener("submit",async event=>{
  event.preventDefault();
-
  if(submitBtn.disabled) return;
 
  submitBtn.disabled = true;
@@ -1298,19 +682,15 @@ orderForm.addEventListener("submit",async event => {
  formMessage.textContent = "";
  formMessage.classList.remove("error");
 
- const data = Object.fromEntries(
-  new FormData(orderForm).entries()
- );
+ const data = Object.fromEntries(new FormData(orderForm).entries());
 
- try {
-  const supabase = window.supabaseClient;
+ try{
   const headers = {"Content-Type":"application/json"};
 
-  if(supabase) {
+  if(supabase){
    const {data:{session}} = await supabase.auth.getSession();
-
-   if(session?.access_token) {
-    headers.Authorization = "Bearer " + session.access_token;
+   if(session?.access_token){
+    headers.Authorization = "Bearer "+session.access_token;
    }
   }
 
@@ -1320,48 +700,36 @@ orderForm.addEventListener("submit",async event => {
    body:JSON.stringify(data)
   });
 
-  const result = await response.json().catch(() => ({}));
+  const result = await response.json().catch(()=>({}));
 
-  if(!response.ok) {
+  if(!response.ok){
    throw new Error(
     result.details
-     ? result.error + ": " + result.details
+     ? result.error+": "+result.details
      : result.error || "Не удалось отправить заявку"
    );
   }
 
   formMessage.textContent =
-   "Спасибо! Заявка " + result.orderId +
-   " получена." +
-   (result.telegramSent === false
-    ? " Уведомление команде пока не отправлено."
-    : "");
+   "Спасибо! Заявка "+result.orderId+" получена."+
+   (result.telegramSent === false ? " Уведомление в Telegram не отправлено." : "");
 
-  trackEvent("order_form_success");
   orderForm.reset();
 
-  if(supabase) {
+  if(supabase){
    const {data:{session}} = await supabase.auth.getSession();
-
-   if(session) {
-    document.getElementById("client-area").style.display = "block";
-    document.getElementById("refresh-orders").click();
-   }
+   if(session) loadOrders();
   }
 
- } catch(error) {
+ }catch(error){
+  console.error("ORDER FORM ERROR:",error);
   formMessage.classList.add("error");
-  formMessage.textContent =
-   error.message || "Ошибка отправки. Попробуйте ещё раз.";
-
-  trackEvent("order_form_error");
-
- } finally {
+  formMessage.textContent = error.message || "Ошибка отправки. Попробуйте ещё раз.";
+ }finally{
   submitBtn.disabled = false;
   submitBtn.textContent = "Отправить заявку ↗";
  }
 });
 </script>
-
 </body>
 </html>
