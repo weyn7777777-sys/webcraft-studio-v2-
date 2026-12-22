@@ -17,17 +17,15 @@ export default async function handler(req, res) {
       deadline
     } = req.body || {};
 
-    const clientName = typeof name === "string" ? name.trim() : "";
-    const clientContact = typeof contact === "string" ? contact.trim() : "";
-    const clientService = typeof service === "string" ? service.trim() : "";
-    const clientDescription =
-      typeof description === "string" ? description.trim() : "";
+    const clean = value =>
+      typeof value === "string" ? value.trim() : "";
 
-    const clientBudget =
-      typeof budget === "string" ? budget.trim() : "Не указан";
-
-    const clientDeadline =
-      typeof deadline === "string" ? deadline.trim() : "Не указан";
+    const clientName = clean(name);
+    const clientContact = clean(contact);
+    const clientService = clean(service);
+    const clientDescription = clean(description);
+    const clientBudget = clean(budget) || "Не указан";
+    const clientDeadline = clean(deadline) || "Не указан";
 
     if (!clientName || !clientContact) {
       return res.status(400).json({
@@ -55,12 +53,7 @@ export default async function handler(req, res) {
     const publishableKey = process.env.SUPABASE_PUBLISHABLE_KEY;
 
     if (!supabaseUrl || !serviceKey) {
-      console.error("Missing Supabase configuration");
-
-      return res.status(500).json({
-        success: false,
-        error: "Не настроено подключение к базе данных"
-      });
+      throw new Error("Не настроено подключение к Supabase");
     }
 
     let userId = null;
@@ -72,7 +65,7 @@ export default async function handler(req, res) {
       if (!match || !publishableKey) {
         return res.status(401).json({
           success: false,
-          error: "Не удалось проверить авторизацию"
+          error: "Ошибка авторизации"
         });
       }
 
@@ -123,54 +116,39 @@ export default async function handler(req, res) {
           Prefer: "return=representation"
         },
         body: JSON.stringify({
-          "ИМЯ": clientName,
-          "КОНТАКТ": clientContact,
-          "СООБЩЕНИЕ": fullMessage,
-          "СТАТУС": "Новая заявка",
+          "имя": clientName,
+          "контакт": clientContact,
+          "сообщение": fullMessage,
+          "статус": "Новая заявка",
           user_id: userId
         })
       }
     );
 
-    const leadText = await leadResponse.text();
+    const leadResult = await leadResponse.json().catch(() => ({}));
 
-    let leadResult;
-    try {
-      leadResult = JSON.parse(leadText);
-    } catch {
-      leadResult = leadText;
-    }
-
-    if (
-      !leadResponse.ok ||
-      !Array.isArray(leadResult) ||
-      !leadResult[0]?.id
-    ) {
-      console.error("SUPABASE INSERT ERROR:", {
-        status: leadResponse.status,
-        response: leadResult
-      });
+    if (!leadResponse.ok || !leadResult[0]?.id) {
+      console.error("SUPABASE ERROR:", leadResult);
 
       return res.status(500).json({
         success: false,
         error: "Не удалось сохранить заявку",
         details:
-          typeof leadResult === "object"
-            ? leadResult.message ||
-              leadResult.hint ||
-              leadResult.details ||
-              leadResult.code
-            : undefined
+          leadResult.message ||
+          leadResult.hint ||
+          leadResult.details ||
+          leadResult.code ||
+          "Проверьте структуру таблицы leads"
       });
     }
 
     const orderId =
       "WC-" + String(leadResult[0].id).padStart(6, "0");
 
+    let telegramSent = false;
+
     const token = process.env.TELEGRAM_BOT_TOKEN;
     const chatId = process.env.TELEGRAM_GROUP_ID;
-
-    let telegramSent = false;
 
     if (token && chatId) {
       const escapeHTML = value =>
@@ -181,10 +159,6 @@ export default async function handler(req, res) {
           '"': "&quot;",
           "'": "&#39;"
         })[char]);
-
-      const date = new Date().toLocaleString("ru-RU", {
-        timeZone: "Europe/Moscow"
-      });
 
       const telegramText = [
         "🚀 <b>WEBCRAFT.STUDIO</b>",
@@ -202,9 +176,9 @@ export default async function handler(req, res) {
         "📝 <b>Описание проекта:</b>",
         escapeHTML(clientDescription || "Не указано"),
         "",
-        `🕒 Дата: ${date}`,
-        "━━━━━━━━━━━━━━━━",
-        "⚡ <b>DIGITAL EXPERIENCE</b>"
+        `🕒 Дата: ${new Date().toLocaleString("ru-RU", {
+          timeZone: "Europe/Moscow"
+        })}`
       ].join("\n");
 
       try {
@@ -225,12 +199,8 @@ export default async function handler(req, res) {
 
         const telegramResult = await telegramResponse.json();
         telegramSent = telegramResponse.ok && telegramResult.ok;
-
-        if (!telegramSent) {
-          console.error("TELEGRAM ERROR:", telegramResult);
-        }
       } catch (error) {
-        console.error("TELEGRAM REQUEST ERROR:", error);
+        console.error("TELEGRAM ERROR:", error);
       }
     }
 
@@ -246,7 +216,7 @@ export default async function handler(req, res) {
 
     return res.status(500).json({
       success: false,
-      error: "Внутренняя ошибка сервера"
+      error: error.message || "Внутренняя ошибка сервера"
     });
   }
 }
