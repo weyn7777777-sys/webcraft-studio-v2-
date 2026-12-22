@@ -57,9 +57,10 @@ export default async function handler(req, res) {
           "Prefer": "return=representation"
         },
         body: JSON.stringify({
-          "ИМЯ": name.trim().slice(0, 80),
-          "КОНТАКТ": contact.trim().slice(0, 150),
-          "СООБЩЕНИЕ": message
+          "Имя": name.trim().slice(0, 80),
+          "Контакт": contact.trim().slice(0, 150),
+          "Сообщение": message,
+          "Статус": "Новая заявка"
         })
       }
     );
@@ -71,7 +72,7 @@ export default async function handler(req, res) {
 
       return res.status(500).json({
         success: false,
-        error: "Ошибка сохранения заявки в базе данных"
+        error: "Ошибка сохранения заявки: " + responseText
       });
     }
 
